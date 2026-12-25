@@ -38,6 +38,7 @@ a:hover{text-decoration:underline}
 .book h1{font-size:36px;line-height:1.35;margin:26px 0 12px;letter-spacing:1px;font-weight:800}
 .book .sub{font-size:15px;color:#dbe9f8;line-height:1.8;margin:0 0 28px}
 .book .rule{width:72px;height:3px;background:var(--gold);margin:0 0 26px}
+.book .author{font-size:15px;color:#fff;letter-spacing:2px;margin:0 0 22px}
 .book .meta{font-size:12.5px;color:#cfe2f7;line-height:2.0}
 .book .badge{display:inline-block;padding:4px 12px;border:1px solid rgba(255,255,255,.45);
              border-radius:20px;font-size:12px;margin-right:8px;margin-bottom:10px}
@@ -48,7 +49,8 @@ a:hover{text-decoration:underline}
 .titlepage{max-width:590px;width:100%}
 .titlepage .kicker{font-size:11px;letter-spacing:2.5px;color:var(--gold);font-weight:700;text-transform:uppercase}
 .titlepage h2{font-size:25px;margin:10px 0 6px;color:var(--blue);line-height:1.45;letter-spacing:.5px}
-.titlepage .subtitle{font-size:14px;color:var(--muted);margin:0 0 24px;line-height:1.8}
+.titlepage .subtitle{font-size:14px;color:var(--muted);margin:0 0 10px;line-height:1.8}
+.titlepage .byline{font-size:14px;color:var(--ink);font-weight:600;letter-spacing:1px;margin:0 0 24px}
 .titlepage h3{font-size:13px;letter-spacing:1px;color:var(--blue);margin:22px 0 9px;
               padding-bottom:6px;border-bottom:1px solid var(--line)}
 .titlepage p{margin:0;color:var(--muted);font-size:13px;line-height:1.95}
