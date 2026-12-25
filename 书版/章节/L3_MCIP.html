@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L3 · MCIP：把 WRF 的天气翻译成 CMAQ 的气象</title>
+<link rel="stylesheet" href="../book.css"></head><body>
+<header class="topbar">
+<div class="brand">大气颗粒物源模型系统课程 <small>书版 · 脱敏公开教学版</small></div>
+<nav>
+<a href="../../index.html">封面</a>
+<a href="../../00_目录.html">目录</a>
+<a href="L0_先立骨架.html">从 L0 继续</a>
+</nav></header>
+<div class="reader">
+<aside class="sidebar">
+  <h4>本章目录</h4><ol><li><a href="#sec-1">1. 为什么 WRF 输出不能直接给 CCTM</a></li><li><a href="#sec-2">2. 先认识 I/O API 的头字段</a></li><li><a href="#sec-3">3. MCIP 做了什么、产出了什么</a></li><li><a href="#sec-4">4. `exit 103` 五步定位</a></li><li><a href="#sec-5">5. 与前后章节的衔接</a></li><li><a href="#sec-6">6. 常见混淆速纠</a></li><li><a href="#sec-7">7. 动手练习与自测</a></li></ol>
+  <h4>全书章节</h4><ul class="all-ch"><li><a class="" href="L-1_小白起步篇.html">L-1 · 小白起步篇</a></li><li><a class="" href="L0_先立骨架.html">L0 · 先立骨架</a></li><li><a class="" href="L1_气象与化学数据源.html">L1 · 气象与化学数据源</a></li><li><a class="" href="L2_WPS与WRF.html">L2 · WPS → WRF</a></li><li><a class="this" href="L3_MCIP.html">L3 · MCIP</a></li><li><a class="" href="L4_ICON_BCON与排放.html">L4 · ICON/BCON 与排放清单</a></li><li><a class="" href="L5_CCTM与ISAM.html">L5 · CCTM 与 ISAM</a></li><li><a class="" href="L6_CALPUFF体系.html">L6 · CALPUFF 体系</a></li><li><a class="" href="L7_评估核验与迁移.html">L7 · 评估核验与迁移</a></li><li><a class="" href="L8_端到端复盘与考核.html">L8 · 端到端复盘与考核</a></li></ul>
+  <p style="font-size:11.5px;color:var(--muted);margin-top:14px">
+  <a href="../../00_目录.html">完整目录</a> · <a href="../../index.html">封面</a><br>
+  <a href="../../术语缩写速查表.md">术语速查</a> · <a href="../../常见报错与诊断对照表.md">报错对照</a></p>
+</aside>
+<main class="chapter">
+  <div class="eyebrow">第 L3 章 ｜ D12—D15 ｜ 前置：L2</div>
+  <h1>L3 · MCIP：把 WRF 的「天气」翻译成 CMAQ 能读的「气象」</h1>
+<blockquote>
+<p>学习日：D12—D15 ｜ 前置：L2 ｜ 配套：<code>../图/L3_图1_WRF到MCIP格式转换.svg</code>、<code>../图/L3_图2_exit103五步定位.svg</code>、<code>../../图/图5_58x58网格与点位_某区.png</code>
+本章讲清两件事：I/O API 到底是什么样的文件；<code>exit 103</code> 为什么不靠猜、而要按五步定位。</p>
+</blockquote>
+<hr />
+<h2 id="sec-1">1. 为什么 WRF 输出不能直接给 CCTM</h2>
+<p>WRF 输出的 <code>wrfout_d03_*</code> 是 netCDF 格式、35 层、61 帧，坐标与变量命名服从 WRF 习惯；CCTM 需要的是 I/O API 格式、58×58×34、逐小时、含 <code>DENS</code>（空气密度）与 <code>PBL</code>（边界层高度）等派生量的气象场。</p>
+<p>两者之间缺一个「翻译官」——<strong>MCIP（Meteorology-Chemistry Interface Processor）</strong>。它只取 d03、裁剪、补算派生量，并按 CMAQ 约定写出一整套文件。</p>
+<p><img alt="WRF 到 MCIP 格式转换" src="../图/L3_图1_WRF到MCIP格式转换.svg" /></p>
+<hr />
+<h2 id="sec-2">2. 先认识 I/O API 的头字段</h2>
+<p>CMAQ 系列程序读文件时，先看文件头，再读数据。头字段写错，读取阶段就会中止。把这六个字段记住，后面所有 NC 文件都能看懂一半：</p>
+<table>
+<thead>
+<tr>
+<th>头字段</th>
+<th>含义</th>
+<th>样例值 / 判读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TSTEP</code></td>
+<td>时间步长</td>
+<td><code>10000</code> 表示逐小时（前 6 位日期、后 6 位时间，000100 = 1 小时）</td>
+</tr>
+<tr>
+<td><code>SDATE</code> / <code>STIME</code></td>
+<td>起始日期与时间</td>
+<td>如 <code>SDATE=2026350, STIME=10000</code> 表示 2026 年第 350 天 01:00</td>
+</tr>
+<tr>
+<td><code>NLAYS</code></td>
+<td>垂直层数</td>
+<td>MCIP 输出 34 层，与 WRF <code>e_vert=35</code> 不同</td>
+</tr>
+<tr>
+<td><code>VGLVLS</code></td>
+<td>垂直层界面坐标</td>
+<td>必须与 CCTM 配置一致，否则垂直插值错位</td>
+</tr>
+<tr>
+<td><code>GDNAM</code></td>
+<td>网格域名</td>
+<td>样例脱敏域名为 <code>MOUQU3KM</code></td>
+</tr>
+<tr>
+<td><code>VAR-LIST</code></td>
+<td>变量清单</td>
+<td>决定 CCTM 能否找到所需气象变量</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>提示：I/O API 的 <code>TFLAG</code> 变量逐帧记录真实日期时间；<code>fix_ioapi_header.py</code> 的作用就是修补 <code>NLAYS</code>/<code>VGLVLS</code>/<code>GDNAM</code>/<code>VAR-LIST</code> 等头字段，让文件符合 CMAQ 读取约定。</p>
+</blockquote>
+<hr />
+<h2 id="sec-3">3. MCIP 做了什么、产出了什么</h2>
+<table>
+<thead>
+<tr>
+<th>产物</th>
+<th>内容</th>
+<th>谁在读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>METCRO3D.nc</code></td>
+<td>三维交叉点气象场（含 <code>DENS</code> 空气密度）</td>
+<td>CCTM 主网格计算；CAMS 转换时取域平均 <code>DENS</code> 做单位换算</td>
+</tr>
+<tr>
+<td><code>METBDY3D.nc</code></td>
+<td>边界气象场</td>
+<td><code>ICON_v6.exe</code> / <code>BCON_v6.exe</code> 重网格目标边界</td>
+</tr>
+<tr>
+<td><code>GRIDCRO2D.nc</code></td>
+<td>交叉点经纬度（<code>LAT</code>/<code>LON</code>）</td>
+<td>验收受体点是否在域内；读 <code>row=29, col=30</code> 格心</td>
+</tr>
+<tr>
+<td><code>GRIDDESC</code></td>
+<td>网格描述（投影、原点、格距）</td>
+<td>检查 <code>XORIG=-87000</code> 等一致性</td>
+</tr>
+</tbody>
+</table>
+<p>样例中，WRF 输出 61 帧，MCIP 从 <strong>01:00 起共 60 时次</strong>（跳过 spin-up 首帧），水平裁剪为 58×58，垂向 34 层。这与 L-1 图 5 中「58×58 网格与受体格点」完全对应。</p>
+<p><strong>派生量的重要性</strong>：<code>PBL</code> 边界层高度决定污染物在垂直方向能被混合到多厚；<code>DENS</code> 空气密度决定 ppmV 与 μg/m³ 之间的换算。这两个量 WRF 有对应诊断量，但必须经 MCIP 整理为 CMAQ 命名与单位，后续化学模块才能直接使用。</p>
+<hr />
+<h2 id="sec-4">4. <code>exit 103</code> 五步定位</h2>
+<p><img alt="MCIP exit 103 五步定位" src="../图/L3_图2_exit103五步定位.svg" /></p>
+<p>MCIP 退出码 103 并不直接告诉你根因，按顺序排查最省时间：</p>
+<ol>
+<li><strong>看 MCIP 日志末尾</strong>：先定位第一条 ERROR / FATAL，区分「读不到文件」还是「维度不匹配」，不要从最后一行倒推。</li>
+<li><strong>查 <code>GRIDDESC</code> 与 <code>XORIG</code></strong>：确认投影、原点与分辨率一致；样例修正后 <code>XORIG=-87000</code>。</li>
+<li><strong>查 <code>GRIDCRO2D</code> 受体点</strong>：用 <code>LAT</code>/<code>LON</code> 确认受体点落在 d03 域内。这是最高频根因——L2 的域心偏移事故就是在此暴露。</li>
+<li><strong>查时间轴与输入帧</strong>：<code>wrfout</code> 61 帧对应 MCIP 从 01:00 起 60 时次；缺帧或时间窗不一致会中途退出。</li>
+<li><strong>只清独立输出目录</strong>：重跑 MCIP 前，仅清理 MCIP 独立输出目录中的旧 <code>.nc</code> 文件。</li>
+</ol>
+<p><strong>第 5 步的纪律必须重读</strong>：独立输出目录清理与原始数据目录清理是两回事。气象原始数据目录执行全目录清理冻结，禁止删除、移动或覆盖性清理；绝不能为了修 MCIP 而泛化清理。</p>
+<hr />
+<h2 id="sec-5">5. 与前后章节的衔接</h2>
+<ul>
+<li>上游：L1 的 <code>.wrfready</code> 保证 <code>real.exe</code> 不缺变量；L2 的 <code>i/j_parent_start=36</code> 保证 d03 位置正确。</li>
+<li>下游：L4 的 CAMS 转换用 <code>METCRO3D</code> 的域平均 <code>DENS</code> 做气溶胶单位换算，<code>ICON_v6.exe</code>/<code>BCON_v6.exe</code> 以 <code>METCRO3D</code>/<code>METBDY3D</code> 为目标网格与边界；L5 的 CCTM 直接读取整套 MCIP 气象场。</li>
+</ul>
+<p>所以 MCIP 是整条链的「枢纽」：上游任何位置或变量错误，都会在这里以退出码或错维度形式暴露；下游任何单位与网格问题，也都要回到这里核对。</p>
+<hr />
+<h2 id="sec-6">6. 常见混淆速纠</h2>
+<table>
+<thead>
+<tr>
+<th>混淆</th>
+<th>正确口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「MCIP 只是格式转换，不改值」</td>
+<td>它还裁剪网格、跳过 spin-up 首帧、派生 PBL/DENS 等 CMAQ 必需量</td>
+</tr>
+<tr>
+<td>「MCIP 输出 35 层，因为 WRF <code>e_vert=35</code>」</td>
+<td>MCIP 输出 34 层，与 <code>num_metgrid_levels=34</code> 同为 34，但含义不同</td>
+</tr>
+<tr>
+<td>「<code>exit 103</code> 就重跑一次试试」</td>
+<td>按五步定位，尤其先查 <code>GRIDCRO2D</code> 受体点是否在域内</td>
+</tr>
+<tr>
+<td>「重跑前把原始数据目录里的旧文件清掉」</td>
+<td>只清 MCIP 独立输出目录；原始数据目录清理冻结</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="sec-7">7. 动手练习与自测</h2>
+<p><strong>练习（只读）</strong></p>
+<ol>
+<li>只读打开 <code>mcip_out/GRIDCRO2D.nc</code>，读出 <code>row=29, col=30</code> 的 <code>LAT</code>/<code>LON</code>（坐标仅本地核对，不写进公开材料），确认受体点在域内。</li>
+<li>查看 <code>GRIDDESC</code> 中的 <code>XORIG</code> 与域名，与 <code>namelist.wps</code> 的网格设置对照。</li>
+<li>查看 <code>METCRO3D.nc</code> 头部的 <code>TSTEP</code>、<code>NLAYS</code>、<code>GDNAM</code>、<code>VAR-LIST</code>，确认逐小时与 34 层。</li>
+</ol>
+<p><strong>自测（先口答，再展开答案）</strong></p>
+<ol>
+<li>MCIP 从 <code>wrfout_d03</code> 到 I/O API 做了哪些处理？主要产物有哪些？</li>
+<li>说出 I/O API 的 <code>TSTEP</code>、<code>NLAYS</code>、<code>VGLVLS</code>、<code>GDNAM</code>、<code>VAR-LIST</code> 各管什么。</li>
+<li><code>exit 103</code> 的五步定位顺序是什么？为什么第 5 步要强调只清独立输出目录？（总验收 Q3）</li>
+</ol>
+<details>
+<summary>参考答案</summary>
+
+1. 只取 d03、从 01:00 起裁剪为 60 时次、水平 58×58、垂向 34 层、派生 PBL/DENS 等量，写为 I/O API 格式；主要产物为 METCRO3D、METBDY3D、GRIDCRO2D、GRIDDESC。
+2. TSTEP 时间步长（10000=逐小时）、NLAYS 垂直层数（34）、VGLVLS 垂直层界面、GDNAM 网格域名、VAR-LIST 变量清单。
+3. ① 看日志第一条 ERROR ② 查 GRIDDESC/XORIG ③ 查 GRIDCRO2D 受体点是否在域内 ④ 查时间轴与输入帧 ⑤ 只清 MCIP 独立输出目录中的旧 .nc。因为原始数据目录清理冻结，泛化清理会破坏在跑作业与可复现底稿。
+
+</details>
+
+<blockquote>
+<p>下一章进入 <strong>L4 · ICON/BCON 与排放清单</strong>：化学边界到底从哪来、怎么加工，以及排放清单怎样变成模型能读的 EMIS。</p>
+</blockquote>
+  <div class="pager"><a href="L2_WPS与WRF.html"><span>← 上一章</span>L2 · WPS → WRF</a><a href="L4_ICON_BCON与排放.html" style="text-align:right"><span>下一章 →</span>L4 · ICON/BCON 与排放清单</a></div>
+  <div class="mark-done"><button id="doneBtn" type="button">标记本章已学完</button></div>
+</main>
+</div>
+<div class="foot-note">大气颗粒物源模型系统课程 · 书版脱敏公开教学版 ｜ 样例数值仅作方法教学，不进正式报告结论</div>
+<script>
+const KEY='smc_book_done_v1';
+function loadDone(){try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))return v;}catch(e){}
+  return ['L-1'];}
+function saveDone(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+function markDone(id,on){const a=loadDone();const i=a.indexOf(id);
+  if(on&&i<0)a.push(id);if(!on&&i>=0)a.splice(i,1);saveDone(a);}
+</script>
+<script>
+(function(){const id='L3';const btn=document.getElementById('doneBtn');
+  function sync(){btn.textContent=loadDone().includes(id)?'✓ 已学完（点击取消）':'标记本章已学完';}
+  sync();btn.addEventListener('click',()=>{const on=!loadDone().includes(id);markDone(id,on);sync();});
+})();
+</script>
+</body></html>

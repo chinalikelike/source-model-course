@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L8 · 端到端复盘与考核：把八步全链走成一张检查表</title>
+<link rel="stylesheet" href="../book.css"></head><body>
+<header class="topbar">
+<div class="brand">大气颗粒物源模型系统课程 <small>书版 · 脱敏公开教学版</small></div>
+<nav>
+<a href="../../index.html">封面</a>
+<a href="../../00_目录.html">目录</a>
+<a href="L0_先立骨架.html">从 L0 继续</a>
+</nav></header>
+<div class="reader">
+<aside class="sidebar">
+  <h4>本章目录</h4><ol><li><a href="#sec-1">1. 一趟 60 小时全链，每一步交什么</a></li><li><a href="#sec-2">2. 五项能力验收（逐项对照）</a></li><li><a href="#sec-3">3. 安全的实操路径：只读观察与独立副本</a></li><li><a href="#sec-4">4. 结业自测（综合）</a></li><li><a href="#sec-5">5. 结业之后的边界</a></li></ol>
+  <h4>全书章节</h4><ul class="all-ch"><li><a class="" href="L-1_小白起步篇.html">L-1 · 小白起步篇</a></li><li><a class="" href="L0_先立骨架.html">L0 · 先立骨架</a></li><li><a class="" href="L1_气象与化学数据源.html">L1 · 气象与化学数据源</a></li><li><a class="" href="L2_WPS与WRF.html">L2 · WPS → WRF</a></li><li><a class="" href="L3_MCIP.html">L3 · MCIP</a></li><li><a class="" href="L4_ICON_BCON与排放.html">L4 · ICON/BCON 与排放清单</a></li><li><a class="" href="L5_CCTM与ISAM.html">L5 · CCTM 与 ISAM</a></li><li><a class="" href="L6_CALPUFF体系.html">L6 · CALPUFF 体系</a></li><li><a class="" href="L7_评估核验与迁移.html">L7 · 评估核验与迁移</a></li><li><a class="this" href="L8_端到端复盘与考核.html">L8 · 端到端复盘与考核</a></li></ul>
+  <p style="font-size:11.5px;color:var(--muted);margin-top:14px">
+  <a href="../../00_目录.html">完整目录</a> · <a href="../../index.html">封面</a><br>
+  <a href="../../术语缩写速查表.md">术语速查</a> · <a href="../../常见报错与诊断对照表.md">报错对照</a></p>
+</aside>
+<main class="chapter">
+  <div class="eyebrow">第 L8 章 ｜ D28—D31 ｜ 前置：L0—L7</div>
+  <h1>L8 · 端到端复盘与考核：把八步全链走成一张检查表</h1>
+<blockquote>
+<p>学习日：D28—D31 ｜ 前置：L0—L7 全部 ｜ 配套：<code>../图/L8_图1_60小时全链复盘.svg</code>、<code>../../图/图6_60小时全链过关_样例时间线.svg</code>、<code>../../某区案例实操手册.md</code>
+本章不再引入新概念，只做三件事：复盘八步验收物、完成五项能力自测、明确结业后进入真实项目时的边界。</p>
+</blockquote>
+<hr />
+<h2 id="sec-1">1. 一趟 60 小时全链，每一步交什么</h2>
+<p><img alt="八步过关检查表" src="../图/L8_图1_60小时全链复盘.svg" /></p>
+<p>与 L-1 图 6 对照，把每一步的输入、处理、输出与验收物列成一张表：</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入</th>
+<th>处理</th>
+<th>输出与验收物</th>
+<th>章节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① GFS 补帧</td>
+<td><code>.anl</code> 610 + <code>.f000</code> 25 类</td>
+<td>按 <code>.idx</code> 逐帧定位补取、中国区裁剪</td>
+<td><code>.wrfready</code> 635 条，WRF 必需字段缺 0 / 多 0</td>
+<td>L1</td>
+</tr>
+<tr>
+<td>② WPS → WRF</td>
+<td><code>.wrfready</code> + 静态地理</td>
+<td>geogrid/ungrib/metgrid/real/wrf</td>
+<td>三层 61 帧；<code>GRIDCRO2D</code> 确认受体点在 d03 内</td>
+<td>L2</td>
+</tr>
+<tr>
+<td>③ MCIP</td>
+<td><code>wrfout_d03_*</code></td>
+<td>裁剪、派生 PBL/DENS、写 I/O API</td>
+<td>58×58×34、60 时次、<code>XORIG=-87000</code></td>
+<td>L3</td>
+</tr>
+<tr>
+<td>④ CAMS 映射</td>
+<td>ADS gas/aero（surface 未参与）</td>
+<td>239 条映射、单位换算、292 对齐、3h→1h</td>
+<td>逐小时 CAMS 转换浓度场</td>
+<td>L4</td>
+</tr>
+<tr>
+<td>⑤ ICON / BCON</td>
+<td>CAMS 转换场 + MCIP 气象</td>
+<td><code>ICON_v6.exe</code> / <code>BCON_v6.exe</code> 重网格</td>
+<td>1 / 60 时次；O₃ 0.04553 / 0.04966 ppmV</td>
+<td>L4</td>
+</tr>
+<tr>
+<td>⑥ EMIS 排放</td>
+<td>局方 15 粗物种清单</td>
+<td>网格化、小时分配、物种细化</td>
+<td>29 物种 CRACMM3 排放；VOC 分种 84.29%</td>
+<td>L4</td>
+</tr>
+<tr>
+<td>⑦ CCTM + ISAM</td>
+<td>MCIP + ICON/BCON + EMIS</td>
+<td>8 MPI 运行 60 h</td>
+<td>59 h 逐时 <code>ACONC</code>/<code>SA_ACONC</code>，零 NaN/Inf</td>
+<td>L5</td>
+</tr>
+<tr>
+<td>⑧ 核验与评估</td>
+<td>输出 + 空气站观测</td>
+<td>闭合核验 + 性能评估 + 四道门</td>
+<td>闭合偏差 ≤0.016%；MB/ME/RMSE/R/IOA</td>
+<td>L7</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="60 小时全链过关样例时间线" src="../../图/图6_60小时全链过关_样例时间线.svg" /></p>
+<hr />
+<h2 id="sec-2">2. 五项能力验收（逐项对照）</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>能力问题</th>
+<th>判据</th>
+<th>对应章节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Q1</strong></td>
+<td>三类数据各喂给谁</td>
+<td>GFS→WRF；GDAS1→HYSPLIT；CAMS→ICON/BCON；空气站六参→评估，不充当 IC/BC</td>
+<td>L0、L1、L4</td>
+</tr>
+<tr>
+<td><strong>Q2</strong></td>
+<td><code>.anl</code> 为何不能直接用</td>
+<td>仅 610 条高空消息，缺 25 类 2m/10m 与土壤变量；按 <code>.idx</code> 补帧至 635 条</td>
+<td>L1</td>
+</tr>
+<tr>
+<td><strong>Q3</strong></td>
+<td>MCIP <code>exit 103</code> 五步定位</td>
+<td>看日志 → 查 GRIDDESC/XORIG → 查 GRIDCRO2D 受体点 → 查时间轴 → 只清独立输出目录</td>
+<td>L3</td>
+</tr>
+<tr>
+<td><strong>Q4</strong></td>
+<td>CALPUFF 与 CMAQ-ISAM 何时选谁</td>
+<td>少数高架点源影响方位与量级用 CALPUFF；二次来源与区域传输用 CMAQ-ISAM；占比回 PMF</td>
+<td>L0、L6</td>
+</tr>
+<tr>
+<td><strong>Q5</strong></td>
+<td>ISAM 四类标签闭合怎么验</td>
+<td><code>SA_ACONC</code> 四类之和 vs <code>ACONC</code> 总量；样例 O₃/NO₂ 0.0000%、一次 PM −0.0159%</td>
+<td>L5</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>五项能力验收参考答案（自测后再展开）</summary>
+
+**Q1**：GFS 是三维气象，驱动 WPS/WRF；GDAS1 是 1°/3 h 再分析气象，只驱动 HYSPLIT 后向轨迹与 PSCF/CWT；CAMS 是全球化学预报，经映射与重网格生成 ICON/BCON；空气站六参是地面实测，用于独立验证与背景基线，不喂给 CCTM，也不反推 IC/BC。
+
+**Q2**：公共镜像 `.anl` 仅 610 条高空分析消息，缺 Vtable.GFS 必需的 25 类地表/土壤变量，导致 `real.exe` 报 `NUM_METGRID_SOIL_LEVELS = 0` FATAL。按逐帧 `.idx` 精确偏移从 `.f000` 补 25 类并裁剪拼接，得到 635 条 `.wrfready`；固定字节偏移曾造成 116 帧静默漏数，不可使用。
+
+**Q3**：① 看 MCIP 日志第一条 ERROR ② 查 GRIDDESC 与 XORIG 一致性 ③ 查 GRIDCRO2D 受体点是否在 d03 内 ④ 查时间轴与输入帧 ⑤ 只清 MCIP 独立输出目录旧 `.nc`，绝不泛化到原始数据目录清理冻结区。
+
+**Q4**：问「哪根烟囱、烟囱抬升、静稳小风下的局地影响」用 CALPUFF（逐源可分辨，无完整光化学）；问「二次盐归根是谁、区域传输占多少、减排情景」用 CMAQ-ISAM（欧拉网格 + 完整化学 + 源标签）；问「各类源占 PM₂.₅ 百分之几」始终回到 PMF 主口径。
+
+**Q5**：逐时逐格把 `SA_ACONC` 中 `ANTH/BCO/ICO/OTH` 四类标签浓度相加，与 `ACONC` 总浓度比较并算相对偏差；样例 O₃、NO₂ 为 0.0000%，一次 PM 为 −0.0159%（≤0.016%），说明标签账目自洽。
+
+</details>
+
+<hr />
+<h2 id="sec-3">3. 安全的实操路径：只读观察与独立副本</h2>
+<p>课程全程遵守两条作业纪律：<strong>只读优先</strong>、<strong>不干扰在跑作业</strong>。推荐按下面顺序练习：</p>
+<ol>
+<li><strong>只读观察</strong>：看目录、看日志、看文件头与核验数字，不改动任何现网文件；</li>
+<li><strong>独立副本</strong>：需要改参数时，把案例复制到个人练习目录再改。例如 <code>CALPUFF/mouqu_2025_case</code> 独立副本约 30 秒可复现受体峰值 7.47 μg/m³、网格最大 11.42 μg/m³；</li>
+<li><strong>原始数据目录清理冻结</strong>：涉及在跑作业的气象原始数据目录，禁止删除、移动或覆盖性清理；独立输出目录清理与它不是一回事；</li>
+<li><strong>不碰正式结论</strong>：练习中的占位 IC/BC 与排放结果不写进正式报告。</li>
+</ol>
+<p>详细步骤见 <code>../../某区案例实操手册.md</code>，常见错误见 <code>../../常见报错与诊断对照表.md</code>（25 条真实报错与纪律条目）。</p>
+<hr />
+<h2 id="sec-4">4. 结业自测（综合）</h2>
+<ol>
+<li>说出从空气站 106.0 μg/m³ 到「移动源 41.2%」之间，观测事实、过程机理、数值工具、证据口径四层各做了什么。</li>
+<li>画出三条数据输入河，并标出每条河唯一的下游程序与禁止交叉点。</li>
+<li>一次 WRF+MCIP 跑完了，但受体点不在 d03 域内，应该回退到哪一步改哪个参数？怎么验收？</li>
+<li>CAMS 里有地面 PM、空气站也有 PM₂.₅，为什么二者不冲突，也不能互相替代？</li>
+<li>一个 7 点源 CALPUFF 实跑给出「模拟/观测 = 0.65%」，这句话在报告里应如何表述才准确？</li>
+<li>CCTM 输出 59 小时零 NaN/Inf，ISAM 闭合偏差 ≤0.016%，为什么仍不能把 2025 化学评估写进正式结论？</li>
+</ol>
+<details>
+<summary>参考答案</summary>
+
+1. 观测事实给出浓度与组分（主口径原料）；过程机理解释一次/二次、气象与边界层起伏；数值工具以 PMF 反推占比、以 CALPUFF/CMAQ-ISAM 正算空间与过程证据；证据口径用评估指标、闭合核验与四道放行门决定哪些能写进正式结论。
+2. GFS→WPS/WRF→MCIP；GDAS1→HYSPLIT→PSCF/CWT；CAMS→物种映射→ICON/BCON→CCTM；空气站六参→独立验证，不充当 IC/BC。
+3. 回退到 L2 的 `namelist.wps`，将 d03 `i/j_parent_start` 由 16 改为 36；重跑 WRF 与 MCIP 后以 `GRIDCRO2D` 经纬度范围包围受体点为验收条件。
+4. CAMS 是粗网格全球化学模式的区域背景预报场（输入），空气站是单点地面实测（检验）；尺度、用途与误差来源不同，差异由评估指标量化，不得互替或用观测反推 IC/BC。
+5. 应表述为「清单内 7 个点源一次 PM₁₀ 的模拟总量相当于同期空气站 PM₁₀ 实测总量的 0.65%，用于判断点源影响的空间方位与量级」，并注明清单不含移动源、扬尘、民用源、区域背景与二次转化，不构成来源贡献率。
+6. 因为它们只证明数值流程自洽；2025 四季彩排沿用了 2026-12 的 IC/BC 与排放占位，输入不代表目标年份真实条件，未通过「输入非占位」这道放行门，故仅作工程彩排。
+
+</details>
+
+<hr />
+<h2 id="sec-5">5. 结业之后的边界</h2>
+<table>
+<thead>
+<tr>
+<th>可以带走</th>
+<th>不能带走</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分层框架、三条数据去向、八步全链验收表</td>
+<td>某区的来源占比数字与点源清单（项目专属，不迁移）</td>
+</tr>
+<tr>
+<td>五步定位、五项指标、四道放行门</td>
+<td>占位输入下的 2025 化学评估结论</td>
+</tr>
+<tr>
+<td>只读观察与独立副本的作业纪律</td>
+<td>对原始数据目录的清理权限（保持冻结）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>课程完。需要回看某一章时，从 <code>../../00_目录.html</code> 按章节或按问题跳读即可；需要动手时，先读 <code>../../某区案例实操手册.md</code> 的作业纪律。</p>
+</blockquote>
+  <div class="pager"><a href="L7_评估核验与迁移.html"><span>← 上一章</span>L7 · 评估核验与迁移</a></div>
+  <div class="mark-done"><button id="doneBtn" type="button">标记本章已学完</button></div>
+</main>
+</div>
+<div class="foot-note">大气颗粒物源模型系统课程 · 书版脱敏公开教学版 ｜ 样例数值仅作方法教学，不进正式报告结论</div>
+<script>
+const KEY='smc_book_done_v1';
+function loadDone(){try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))return v;}catch(e){}
+  return ['L-1'];}
+function saveDone(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+function markDone(id,on){const a=loadDone();const i=a.indexOf(id);
+  if(on&&i<0)a.push(id);if(!on&&i>=0)a.splice(i,1);saveDone(a);}
+</script>
+<script>
+(function(){const id='L8';const btn=document.getElementById('doneBtn');
+  function sync(){btn.textContent=loadDone().includes(id)?'✓ 已学完（点击取消）':'标记本章已学完';}
+  sync();btn.addEventListener('click',()=>{const on=!loadDone().includes(id);markDone(id,on);sync();});
+})();
+</script>
+</body></html>

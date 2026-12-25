@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 389" width="1200" height="389">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#0b4f8a"/></marker>
+</defs>
+<style>
+    text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+    .tt{font-size:21px;font-weight:700;fill:#0b4f8a}
+    .st{font-size:12.5px;fill:#57606a}
+    .bt{font-size:14px;font-weight:700;fill:#1f2328}
+    .bl{font-size:12px;font-weight:700}
+    .b{font-size:12px;fill:#1f2328}
+    .cb{font-size:12.5px;font-weight:600}
+    .al{font-size:10.5px;font-weight:600;fill:#0b4f8a}
+    .tag{font-size:10.5px;font-weight:700;fill:#57606a}
+    .ft{font-size:10.5px;fill:#57606a}
+    </style>
+<rect x="0" y="0" width="1200" height="389" fill="#ffffff"/>
+<rect x="0" y="0" width="1200" height="96" fill="#0b4f8a"/>
+<rect x="0" y="92" width="1200" height="4" fill="#d29922"/>
+<text x="40" y="44" class="tt" fill="#ffffff">L1 · 三类数据体检表：先分清，再下载</text>
+<text x="40" y="72" class="st" fill="#dbe9f8">每个数据产品都有固定的分辨率、变量集与下游程序；混用之前先查这张表</text>
+<rect x="40.0" y="118.0" width="112.0" height="26.0" rx="13" fill="#eaf2fb" stroke="#b9d4f2" stroke-width="1"/>
+<text x="96.0" y="136.0" text-anchor="middle" class="bl" style="font-size:12px">逐项对照</text>
+<rect x="40.0" y="152.0" width="362.7" height="100.0" rx="8" fill="#eaf2fb" stroke="#b9d4f2" stroke-width="1.3"/>
+<rect x="40.0" y="152.0" width="4.0" height="100.0" rx="2" fill="#0b4f8a" stroke="#0b4f8a" stroke-width="0"/>
+<text x="390.7" y="176.0" text-anchor="end" class="tag" style="font-size:10.5px">驱动 WRF</text>
+<text x="53.0" y="176.0" text-anchor="start" class="bt" style="font-size:14px">GFS · 三维气象</text>
+<text x="53.0" y="198.0" text-anchor="start" class="b" style="font-size:12.0px">0.25° 全球格点，6 h 一帧，中国区裁剪约 87 MB/帧</text>
+<text x="53.0" y="216.0" text-anchor="start" class="b" style="font-size:12.0px">需地表 2m/10m 与 4 层土壤变量，完整分析在 f000</text>
+<text x="53.0" y="234.0" text-anchor="start" class="b" style="font-size:12.0px">格式：GRIB2（.anl / .f000 / .idx / .wrfready）</text>
+<rect x="418.7" y="152.0" width="362.7" height="100.0" rx="8" fill="#e8f6f0" stroke="#a8dcc8" stroke-width="1.3"/>
+<rect x="418.7" y="152.0" width="4.0" height="100.0" rx="2" fill="#0f6b4f" stroke="#0f6b4f" stroke-width="0"/>
+<text x="769.3" y="176.0" text-anchor="end" class="tag" style="font-size:10.5px">驱动 HYSPLIT</text>
+<text x="431.7" y="176.0" text-anchor="start" class="bt" style="font-size:14px">GDAS1 · 轨迹气象</text>
+<text x="431.7" y="198.0" text-anchor="start" class="b" style="font-size:12.0px">1° 全球格点，3 h 一帧，再分析气象场</text>
+<text x="431.7" y="216.0" text-anchor="start" class="b" style="font-size:12.0px">用于 100 / 500 / 1000 m 高度 48 h 后向轨迹</text>
+<text x="431.7" y="234.0" text-anchor="start" class="b" style="font-size:12.0px">输出 PSCF 概率与 CWT 浓度权重，不写成排放量</text>
+<rect x="797.3" y="152.0" width="362.7" height="100.0" rx="8" fill="#fff4e2" stroke="#f0cfa0" stroke-width="1.3"/>
+<rect x="797.3" y="152.0" width="4.0" height="100.0" rx="2" fill="#8a4b08" stroke="#8a4b08" stroke-width="0"/>
+<text x="1148.0" y="176.0" text-anchor="end" class="tag" style="font-size:10.5px">生成 IC/BC</text>
+<text x="810.3" y="176.0" text-anchor="start" class="bt" style="font-size:14px">CAMS · 化学背景</text>
+<text x="810.3" y="198.0" text-anchor="start" class="b" style="font-size:12.0px">gas / aero / surface 三组 GRIB，8 个气压层</text>
+<text x="810.3" y="216.0" text-anchor="start" class="b" style="font-size:12.0px">surface 组地面 PM 已下载但未参与 ICON/BCON 转换</text>
+<text x="810.3" y="234.0" text-anchor="start" class="b" style="font-size:12.0px">aermr 编号按 long_name 核对，与 EAC4 不同</text>
+<rect x="40.0" y="272.0" width="1120.0" height="47.0" rx="8" fill="#eaf2fb" stroke="#b9d4f2" stroke-width="1.2"/>
+<text x="54.0" y="294.0" text-anchor="start" class="cb" style="font-size:12.5px">分辨率直觉：0.25° 约 25 km、1° 约 100 km，而目标 d03 网格只有 3 km。粗网格给的是区域背景与天气形势，局地排放与地形微气象必须由 WRF 与排放清单补上。</text>
+<line x1="40" y1="345" x2="1160" y2="345" stroke="#d0d7de" stroke-width="1"/>
+<text x="40" y="367" class="ft">课程书版 · L1 配图 1 ｜ 数据源与规格以公开版 L1 讲义为准</text>
+</svg>

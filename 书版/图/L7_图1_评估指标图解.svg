@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 473" width="1200" height="473">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#0b4f8a"/></marker>
+</defs>
+<style>
+    text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+    .tt{font-size:21px;font-weight:700;fill:#0b4f8a}
+    .st{font-size:12.5px;fill:#57606a}
+    .bt{font-size:14px;font-weight:700;fill:#1f2328}
+    .bl{font-size:12px;font-weight:700}
+    .b{font-size:12px;fill:#1f2328}
+    .cb{font-size:12.5px;font-weight:600}
+    .al{font-size:10.5px;font-weight:600;fill:#0b4f8a}
+    .tag{font-size:10.5px;font-weight:700;fill:#57606a}
+    .ft{font-size:10.5px;fill:#57606a}
+    </style>
+<rect x="0" y="0" width="1200" height="473" fill="#ffffff"/>
+<rect x="0" y="0" width="1200" height="96" fill="#0b4f8a"/>
+<rect x="0" y="92" width="1200" height="4" fill="#d29922"/>
+<text x="40" y="44" class="tt" fill="#ffffff">L7 · 模型算得准不准：五个评估指标各看什么</text>
+<text x="40" y="72" class="st" fill="#dbe9f8">同一站点、同一小时、同一单位下，把逐时模拟与逐时观测配对</text>
+<rect x="40.0" y="118.0" width="112.0" height="26.0" rx="13" fill="#eaf2fb" stroke="#b9d4f2" stroke-width="1"/>
+<text x="96.0" y="136.0" text-anchor="middle" class="bl" style="font-size:12px">指标分工</text>
+<rect x="40.0" y="152.0" width="362.7" height="82.0" rx="8" fill="#eaf2fb" stroke="#b9d4f2" stroke-width="1.3"/>
+<rect x="40.0" y="152.0" width="4.0" height="82.0" rx="2" fill="#0b4f8a" stroke="#0b4f8a" stroke-width="0"/>
+<text x="390.7" y="176.0" text-anchor="end" class="tag" style="font-size:10.5px">系统偏高/偏低</text>
+<text x="53.0" y="176.0" text-anchor="start" class="bt" style="font-size:14px">MB · 平均偏差</text>
+<text x="53.0" y="198.0" text-anchor="start" class="b" style="font-size:12.0px">Mean Bias = 平均(模拟 − 观测)</text>
+<text x="53.0" y="216.0" text-anchor="start" class="b" style="font-size:12.0px">正值表示整体高估，负值表示整体低估</text>
+<rect x="418.7" y="152.0" width="362.7" height="82.0" rx="8" fill="#e8f6f0" stroke="#a8dcc8" stroke-width="1.3"/>
+<rect x="418.7" y="152.0" width="4.0" height="82.0" rx="2" fill="#0f6b4f" stroke="#0f6b4f" stroke-width="0"/>
+<text x="769.3" y="176.0" text-anchor="end" class="tag" style="font-size:10.5px">平均偏离幅度</text>
+<text x="431.7" y="176.0" text-anchor="start" class="bt" style="font-size:14px">ME · 平均误差</text>
+<text x="431.7" y="198.0" text-anchor="start" class="b" style="font-size:12.0px">Mean Error = 平均|模拟 − 观测|</text>
+<text x="431.7" y="216.0" text-anchor="start" class="b" style="font-size:12.0px">抵消正负号后看平均偏差幅度</text>
+<rect x="797.3" y="152.0" width="362.7" height="82.0" rx="8" fill="#fff4e2" stroke="#f0cfa0" stroke-width="1.3"/>
+<rect x="797.3" y="152.0" width="4.0" height="82.0" rx="2" fill="#8a4b08" stroke="#8a4b08" stroke-width="0"/>
+<text x="1148.0" y="176.0" text-anchor="end" class="tag" style="font-size:10.5px">惩罚大偏差</text>
+<text x="810.3" y="176.0" text-anchor="start" class="bt" style="font-size:14px">RMSE · 均方根误差</text>
+<text x="810.3" y="198.0" text-anchor="start" class="b" style="font-size:12.0px">√平均(模拟 − 观测)²</text>
+<text x="810.3" y="216.0" text-anchor="start" class="b" style="font-size:12.0px">对少数高浓度时次的大偏差更敏感</text>
+<rect x="40.0" y="254.0" width="552.0" height="82.0" rx="8" fill="#f1eefb" stroke="#c9bff0" stroke-width="1.3"/>
+<rect x="40.0" y="254.0" width="4.0" height="82.0" rx="2" fill="#55419a" stroke="#55419a" stroke-width="0"/>
+<text x="580.0" y="278.0" text-anchor="end" class="tag" style="font-size:10.5px">变化同步性</text>
+<text x="53.0" y="278.0" text-anchor="start" class="bt" style="font-size:14px">R · 相关系数</text>
+<text x="53.0" y="300.0" text-anchor="start" class="b" style="font-size:12.0px">看模拟与观测的起伏是否同步</text>
+<text x="53.0" y="318.0" text-anchor="start" class="b" style="font-size:12.0px">同步性好不代表数值准，还须看 MB/RMSE</text>
+<rect x="608.0" y="254.0" width="552.0" height="82.0" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.3"/>
+<rect x="608.0" y="254.0" width="4.0" height="82.0" rx="2" fill="#57606a" stroke="#57606a" stroke-width="0"/>
+<text x="1148.0" y="278.0" text-anchor="end" class="tag" style="font-size:10.5px">综合一致性</text>
+<text x="621.0" y="278.0" text-anchor="start" class="bt" style="font-size:14px">IOA · 一致性指数</text>
+<text x="621.0" y="300.0" text-anchor="start" class="b" style="font-size:12.0px">同时兼顾偏差与方差匹配，取值 0—1</text>
+<text x="621.0" y="318.0" text-anchor="start" class="b" style="font-size:12.0px">越接近 1 表示模拟与观测整体越一致</text>
+<rect x="40.0" y="356.0" width="1120.0" height="47.0" rx="8" fill="#fff0f0" stroke="#f2b8c0" stroke-width="1.2"/>
+<text x="54.0" y="378.0" text-anchor="start" class="cb" style="font-size:12.5px">配对纪律：先统一单位（ppmV→μg/m³ 需按物种分子量与温压换算；CO 用 mg/m³），再按站点、时刻逐条配对；单时次或跨年不同日只能演示算法，不能作为评估结论。</text>
+<line x1="40" y1="429" x2="1160" y2="429" stroke="#d0d7de" stroke-width="1"/>
+<text x="40" y="451" class="ft">课程书版 · L7 配图 1 ｜ 对应 eval 脚本口径</text>
+</svg>

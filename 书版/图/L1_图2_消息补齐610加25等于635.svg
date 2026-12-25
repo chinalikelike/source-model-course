@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 539" width="1200" height="539">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#0b4f8a"/></marker>
+</defs>
+<style>
+    text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+    .tt{font-size:21px;font-weight:700;fill:#0b4f8a}
+    .st{font-size:12.5px;fill:#57606a}
+    .bt{font-size:14px;font-weight:700;fill:#1f2328}
+    .bl{font-size:12px;font-weight:700}
+    .b{font-size:12px;fill:#1f2328}
+    .cb{font-size:12.5px;font-weight:600}
+    .al{font-size:10.5px;font-weight:600;fill:#0b4f8a}
+    .tag{font-size:10.5px;font-weight:700;fill:#57606a}
+    .ft{font-size:10.5px;fill:#57606a}
+    </style>
+<rect x="0" y="0" width="1200" height="539" fill="#ffffff"/>
+<rect x="0" y="0" width="1200" height="96" fill="#0b4f8a"/>
+<rect x="0" y="92" width="1200" height="4" fill="#d29922"/>
+<text x="40" y="44" class="tt" fill="#ffffff">L1 · 一个真实事故：为什么 .anl 不能直接用</text>
+<text x="40" y="72" class="st" fill="#dbe9f8">从 610 条到 635 条：按 .idx 逐帧补齐 25 类 WRF 必需消息</text>
+<rect x="40.0" y="118.0" width="112.0" height="26.0" rx="13" fill="#fff0f0" stroke="#f2b8c0" stroke-width="1"/>
+<text x="96.0" y="136.0" text-anchor="middle" class="bl" style="font-size:12px">故障与修复</text>
+<rect x="40.0" y="152.0" width="362.7" height="100.0" rx="8" fill="#fff0f0" stroke="#f2b8c0" stroke-width="1.3"/>
+<rect x="40.0" y="152.0" width="4.0" height="100.0" rx="2" fill="#a40e26" stroke="#a40e26" stroke-width="0"/>
+<text x="390.7" y="176.0" text-anchor="end" class="tag" style="font-size:10.5px">FATAL</text>
+<text x="53.0" y="176.0" text-anchor="start" class="bt" style="font-size:14px">现象：real.exe 中止</text>
+<text x="53.0" y="198.0" text-anchor="start" class="b" style="font-size:12.0px">namelist 写 num_metgrid_soil_levels = 4</text>
+<text x="53.0" y="216.0" text-anchor="start" class="b" style="font-size:12.0px">met_em 读出 NUM_METGRID_SOIL_LEVELS = 0</text>
+<text x="53.0" y="234.0" text-anchor="start" class="b" style="font-size:12.0px">缺 2m/10m 与 4 层土壤变量（TSOIL、SOILW、TMP:2m 等）</text>
+<rect x="418.7" y="152.0" width="362.7" height="100.0" rx="8" fill="#fff4e2" stroke="#f0cfa0" stroke-width="1.3"/>
+<rect x="418.7" y="152.0" width="4.0" height="100.0" rx="2" fill="#8a4b08" stroke="#8a4b08" stroke-width="0"/>
+<text x="769.3" y="176.0" text-anchor="end" class="tag" style="font-size:10.5px">高空分析</text>
+<text x="431.7" y="176.0" text-anchor="start" class="bt" style="font-size:14px">根因：.anl 只有 610 条</text>
+<text x="431.7" y="198.0" text-anchor="start" class="b" style="font-size:12.0px">公共镜像的 gfs.tHHz.pgrb2.0p25.anl 仅含高空消息</text>
+<text x="431.7" y="216.0" text-anchor="start" class="b" style="font-size:12.0px">完整分析场在同帧 f000（696 条消息，477 MB/帧）</text>
+<text x="431.7" y="234.0" text-anchor="start" class="b" style="font-size:12.0px">Vtable.GFS 所需但 anl 缺失的共 25 类键</text>
+<rect x="797.3" y="152.0" width="362.7" height="100.0" rx="8" fill="#e8f6f0" stroke="#a8dcc8" stroke-width="1.3"/>
+<rect x="797.3" y="152.0" width="4.0" height="100.0" rx="2" fill="#0f6b4f" stroke="#0f6b4f" stroke-width="0"/>
+<text x="1148.0" y="176.0" text-anchor="end" class="tag" style="font-size:10.5px">635 条</text>
+<text x="810.3" y="176.0" text-anchor="start" class="bt" style="font-size:14px">修复：.idx 动态补帧</text>
+<text x="810.3" y="198.0" text-anchor="start" class="b" style="font-size:12.0px">解析逐帧 .idx 精确字节偏移，从 f000 补取 25 类</text>
+<text x="810.3" y="216.0" text-anchor="start" class="b" style="font-size:12.0px">中国区裁剪后与 anl 拼接为 .wrfready（635 条）</text>
+<text x="810.3" y="234.0" text-anchor="start" class="b" style="font-size:12.0px">严格等价校验：WRF 所需字段缺 0 / 多 0</text>
+<line x1="404.7" y1="202.0" x2="415.7" y2="202.0" stroke="#0b4f8a" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="410.2" y="194.0" text-anchor="middle" class="al" style="font-size:10.5px">报错</text>
+<line x1="783.3" y1="202.0" x2="794.3" y2="202.0" stroke="#0b4f8a" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="788.8" y="194.0" text-anchor="middle" class="al" style="font-size:10.5px">补帧</text>
+<rect x="40.0" y="286.0" width="112.0" height="26.0" rx="13" fill="#fff4e2" stroke="#f0cfa0" stroke-width="1"/>
+<text x="96.0" y="304.0" text-anchor="middle" class="bl" style="font-size:12px">为什么不能用固定偏移</text>
+<rect x="40.0" y="320.0" width="552.0" height="82.0" rx="8" fill="#fff0f0" stroke="#f2b8c0" stroke-width="1.3"/>
+<rect x="40.0" y="320.0" width="4.0" height="82.0" rx="2" fill="#a40e26" stroke="#a40e26" stroke-width="0"/>
+<text x="580.0" y="344.0" text-anchor="end" class="tag" style="font-size:10.5px">静默漏数</text>
+<text x="53.0" y="344.0" text-anchor="start" class="bt" style="font-size:14px">固定字节区间（已废弃）</text>
+<text x="53.0" y="366.0" text-anchor="start" class="b" style="font-size:12.0px">单帧严格等价，但各时次 f000 文件大小 477—495 MB 波动</text>
+<text x="53.0" y="384.0" text-anchor="start" class="b" style="font-size:12.0px">145 帧审计：116 帧静默漏掉 1—13 类地表变量，且不报错</text>
+<rect x="608.0" y="320.0" width="552.0" height="82.0" rx="8" fill="#e8f6f0" stroke="#a8dcc8" stroke-width="1.3"/>
+<rect x="608.0" y="320.0" width="4.0" height="82.0" rx="2" fill="#0f6b4f" stroke="#0f6b4f" stroke-width="0"/>
+<text x="1148.0" y="344.0" text-anchor="end" class="tag" style="font-size:10.5px">25/25 命中</text>
+<text x="621.0" y="344.0" text-anchor="start" class="bt" style="font-size:14px">逐帧 .idx 定位（现行）</text>
+<text x="621.0" y="366.0" text-anchor="start" class="b" style="font-size:12.0px">逐帧解析 var:level 键与精确偏移，补后逐条校验 GRIB 头与长度</text>
+<text x="621.0" y="384.0" text-anchor="start" class="b" style="font-size:12.0px">2025-02-06/06 严格对照验证：25/25 命中、缺 0、多 0</text>
+<rect x="40.0" y="422.0" width="1120.0" height="47.0" rx="8" fill="#fff0f0" stroke="#f2b8c0" stroke-width="1.2"/>
+<text x="54.0" y="444.0" text-anchor="start" class="cb" style="font-size:12.5px">可迁移教训：任何基于字节偏移的补数，必须逐帧动态定位并做全量完整性审计；仅凭单帧等价就批量推广，会产生「不报错却漏变量」的静默故障。</text>
+<line x1="40" y1="495" x2="1160" y2="495" stroke="#d0d7de" stroke-width="1"/>
+<text x="40" y="517" class="ft">课程书版 · L1 配图 2 ｜ 对应总验收 Q2 与 L1 自测 L1-2、L1-3</text>
+</svg>

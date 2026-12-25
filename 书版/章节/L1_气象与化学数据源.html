@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L1 · 气象与化学数据源：先分清，再下载</title>
+<link rel="stylesheet" href="../book.css"></head><body>
+<header class="topbar">
+<div class="brand">大气颗粒物源模型系统课程 <small>书版 · 脱敏公开教学版</small></div>
+<nav>
+<a href="../../index.html">封面</a>
+<a href="../../00_目录.html">目录</a>
+<a href="L0_先立骨架.html">从 L0 继续</a>
+</nav></header>
+<div class="reader">
+<aside class="sidebar">
+  <h4>本章目录</h4><ol><li><a href="#sec-1">1. 一个目录里的四组文件</a></li><li><a href="#sec-2">2. 用「看天气」和「看空气成分」来区分</a></li><li><a href="#sec-3">3. 真实事故：`.anl` 为什么不能直接用</a></li><li><a href="#sec-4">4. 从固定偏移到 `.idx` 动态定位：一次静默故障</a></li><li><a href="#sec-5">5. CAMS 数据要点：不是「下载即用」</a></li><li><a href="#sec-6">6. 原始数据目录清理冻结（必须遵守的纪律）</a></li><li><a href="#sec-7">7. 常见混淆速纠</a></li><li><a href="#sec-8">8. 动手练习与自测</a></li></ol>
+  <h4>全书章节</h4><ul class="all-ch"><li><a class="" href="L-1_小白起步篇.html">L-1 · 小白起步篇</a></li><li><a class="" href="L0_先立骨架.html">L0 · 先立骨架</a></li><li><a class="this" href="L1_气象与化学数据源.html">L1 · 气象与化学数据源</a></li><li><a class="" href="L2_WPS与WRF.html">L2 · WPS → WRF</a></li><li><a class="" href="L3_MCIP.html">L3 · MCIP</a></li><li><a class="" href="L4_ICON_BCON与排放.html">L4 · ICON/BCON 与排放清单</a></li><li><a class="" href="L5_CCTM与ISAM.html">L5 · CCTM 与 ISAM</a></li><li><a class="" href="L6_CALPUFF体系.html">L6 · CALPUFF 体系</a></li><li><a class="" href="L7_评估核验与迁移.html">L7 · 评估核验与迁移</a></li><li><a class="" href="L8_端到端复盘与考核.html">L8 · 端到端复盘与考核</a></li></ul>
+  <p style="font-size:11.5px;color:var(--muted);margin-top:14px">
+  <a href="../../00_目录.html">完整目录</a> · <a href="../../index.html">封面</a><br>
+  <a href="../../术语缩写速查表.md">术语速查</a> · <a href="../../常见报错与诊断对照表.md">报错对照</a></p>
+</aside>
+<main class="chapter">
+  <div class="eyebrow">第 L1 章 ｜ D4—D7 ｜ 前置：L0</div>
+  <h1>L1 · 气象与化学数据源：先分清，再下载</h1>
+<blockquote>
+<p>学习日：D4—D7 ｜ 前置：L0 ｜ 配套：<code>../图/L1_图1_三类数据体检表.svg</code>、<code>../图/L1_图2_消息补齐610加25等于635.svg</code>
+本章回答两个具体疑问：三类数据到底有什么不同？为什么下载了 GFS 还不能直接跑 WPS？</p>
+</blockquote>
+<hr />
+<h2 id="sec-1">1. 一个目录里的四组文件</h2>
+<p>假设你打开气象原始数据目录，会看到同名时次下并排躺着几类文件：<code>.anl</code>、<code>.f000</code>、<code>.idx</code>、<code>.wrfready</code>。它们都是 GFS，却不能随便挑一个交给 WPS。再看另一个目录，还有 CAMS 的 <code>gas / aero / surface</code> 三组 GRIB，以及给 HYSPLIT 用的 GDAS1。</p>
+<p>先不要记命令，看这张体检表：</p>
+<p><img alt="三类数据体检表：先分清，再下载" src="../图/L1_图1_三类数据体检表.svg" /></p>
+<p>三类数据来自不同机构、描述不同物理对象、分辨率不同，喂给<strong>完全不同的下游程序</strong>。一旦混用，要么程序直接报错，要么悄悄产出错结论。</p>
+<hr />
+<h2 id="sec-2">2. 用「看天气」和「看空气成分」来区分</h2>
+<p>一个直观类比：</p>
+<ul>
+<li><strong>GFS 与 GDAS1 是「天气预报」</strong>：告诉你风往哪吹、温度多高、气压怎样、地面湿不湿、土壤多潮。它们回答「天气形势」，不回答「空气里有多少 O₃ 或黑碳」。</li>
+<li><strong>CAMS 是「空气成分预报」</strong>：告诉你全球各地不同高度上 O₃、NO₂、SO₂、CO 以及硫酸盐、黑碳、有机气溶胶有多少。它回答「背景空气是什么底色」，不能替代气象场。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>产品</th>
+<th>来源与规格</th>
+<th>包含什么</th>
+<th>唯一去向</th>
+<th>不能做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GFS</strong></td>
+<td>NOAA 全球预报系统；0.25°、6 h 一帧；中国区裁剪后约 87 MB/帧</td>
+<td>三维气象：位势高度、温度、湿度、风、气压、2m/10m、4 层土壤</td>
+<td><code>WPS/ungrib</code> → <code>metgrid</code> → WRF 初边界</td>
+<td>不含气溶胶/O₃ 浓度场，不能生成 CMAQ 的 ICON/BCON</td>
+</tr>
+<tr>
+<td><strong>GDAS1</strong></td>
+<td>NOAA 全球资料同化系统；1°、3 h 一帧</td>
+<td>再分析气象场，供后向轨迹计算</td>
+<td>HYSPLIT 48 h 后向轨迹（100/500/1000 m，每日 4 次）→ PSCF/CWT</td>
+<td>分辨率远粗于 3 km 模型，不驱动 WRF；PSCF 是概率、CWT 是浓度权重，不写成排放量</td>
+</tr>
+<tr>
+<td><strong>CAMS 全球预报</strong></td>
+<td>Copernicus ADS <code>cams-global-atmospheric-composition-forecasts</code>；gas / aero / surface 三组 GRIB</td>
+<td>气体（O₃、NO₂、SO₂、CO 等）与气溶胶（aermr 系列）浓度</td>
+<td>物种映射 → I/O API → <code>ICON</code> / <code>BCON</code> → CCTM</td>
+<td>不是气象场，不能替代 GFS；EAC4 再分析仅覆盖 2003—2025，2026 个例须用全球预报</td>
+</tr>
+</tbody>
+</table>
+<p><strong>分辨率直觉</strong>：0.25° 约 25 km、1° 约 100 km，而最终计算域是 3 km 网格。粗网格给的是区域背景与天气形势，局地排放与地形微气象必须由 WRF 与排放清单补上。</p>
+<hr />
+<h2 id="sec-3">3. 真实事故：<code>.anl</code> 为什么不能直接用</h2>
+<p><img alt="消息补齐：610 条 + 25 类 = 635 条 wrfready" src="../图/L1_图2_消息补齐610加25等于635.svg" /></p>
+<h3>3.1 报错长什么样</h3>
+<p>运行 <code>real.exe</code> 时，日志里出现：</p>
+<pre><code>namelist    : num_metgrid_soil_levels = 4
+input files : NUM_METGRID_SOIL_LEVELS = 0 (from met_em files)
+FATAL CALLED FROM FILE: &lt;stdin&gt; LINE: 1307
+</code></pre>
+<p>翻译成人话：<code>namelist.input</code> 声明需要 4 层土壤变量，但前面的 <code>metgrid</code> 产出的 <code>met_em</code> 文件里一层都没有。这不是 WRF 的 bug，而是上游原料缺消息。</p>
+<h3>3.2 根因：<code>.anl</code> 只装了高空分析</h3>
+<p>公共镜像的 <code>gfs.tHHz.pgrb2.0p25.anl</code> 只有 <strong>610 条高空分析消息</strong>，缺 WRF 所用 CONUS 物理方案必需的 2m/10m 与 4 层土壤变量（<code>TSOIL</code>、<code>SOILW</code>、<code>SNOD</code>、<code>WEASD</code>、<code>TMP:2m</code>、<code>UGRD:10m</code> 等）。完整分析场在同帧的 <code>gfs.tHHz.pgrb2.0p25.f000</code> 里，共 <strong>696 条消息、477 MB/帧</strong>。</p>
+<p>对照 Vtable.GFS 逐条核对，<code>.anl</code> 缺而 WRF 必需的是 <strong>25 类消息（<code>NEEDED_KEYS</code>）</strong>。</p>
+<h3>3.3 解法：不将就，也不整帧重下</h3>
+<p>如果每帧都重下完整的 477 MB f000，全量数据要 1.39 TB。实际采用的做法是：按参考帧逐键比对，只从 f000 精确补取这 25 类消息，再做中国区裁剪（60—150°E / 0—60°N），与已裁剪的 <code>.anl</code> 拼接成 <code>.wrfready</code> 文件。</p>
+<p>严格对照验证结果：</p>
+<pre><code>整帧 f000 裁剪消息 696，anl 610，补消息 25，合并 635
+WRF 所需 25 类字段逐条等价；缺 0 / 多 0
+（另 61 条为非 Vtable.GFS 变量，ungrib 不使用）
+</code></pre>
+<p><strong>这就是「635」的来历</strong>：610 条高空分析 + 25 类地表/土壤补消息，不是凭空多出来的数字。</p>
+<hr />
+<h2 id="sec-4">4. 从固定偏移到 <code>.idx</code> 动态定位：一次静默故障</h2>
+<p>初版补帧脚本用参考帧的 4 个固定字节区间批量补消息。单帧严格等价，看起来完全正确；推广到全量后才暴露问题。</p>
+<p><code>2025-02-06/06</code> 与 <code>/12</code> 两帧显式失败，触发 <code>--audit</code> 全量审计，结果是：</p>
+<ul>
+<li><strong>145 帧中 116 帧静默漏掉 1—13 类 WRF 必需地表变量</strong>（<code>HPBL</code>、<code>FRICV</code>、<code>ICEC</code>、<code>LAND</code>、<code>TMP:surface</code> 等）；</li>
+<li>更麻烦的是<strong>不报错</strong>——<code>real.exe</code> 照样能跑，只是气象场悄悄缺了变量。</li>
+</ul>
+<p>根因：各时次 f000 文件大小与消息偏移随循环变化（477—495 MB），固定字节区间会截断尾部消息。</p>
+<p><strong>根治方案</strong>：GCS 为每帧提供 <code>gfs.tHHz.pgrb2.0p25.f000.idx</code>（约 32 KB），逐条记录消息的精确字节偏移与 <code>var:level</code> 键。脚本改为逐帧解析 <code>.idx</code> → 精确补取 → 逐条校验 <code>GRIB</code> 头、长度与补后 key 集合。复验 <code>2025-02-06/06</code>：<strong>25/25 命中、缺 0、多 0</strong>。</p>
+<blockquote>
+<p><strong>可迁移教训</strong>：所有基于字节偏移的补数，必须逐帧动态定位并做全量完整性审计；仅凭单帧等价就批量推广，会产生「不报错却漏变量」的静默故障。</p>
+</blockquote>
+<hr />
+<h2 id="sec-5">5. CAMS 数据要点：不是「下载即用」</h2>
+<ul>
+<li><strong>ADS 新 Beta API 参数</strong>：<code>date</code> / <code>time</code>(00:00, 12:00) / <code>leadtime_hour</code> / <code>type: forecast</code> / <code>pressure_level</code> 或 <code>model_level</code>；凭据存 <code>~/.cdsapirc</code>，不入仓库。实测浏览器手工下载通道远快于 cdsapi 限速。</li>
+<li><strong>surface 组并未进入 ICON/BCON</strong>：<code>download_cams_icbc.py</code> 下载了 gas / aero / surface 三组，而 <code>grib_to_ioapi_cams.py</code> 实际只读 gas 与 aero 两组。因此 ICON/BCON 中是气态三维场与气溶胶组分映射，不是 CAMS 地面 PM 数值的直接填入。</li>
+<li><strong>aermr 编号必须按 <code>long_name</code> 核对</strong>：全球预报与 EAC4 再分析的编号不同。实测 <code>aermr09</code>=亲水黑碳、<code>aermr10</code>=疏水黑碳、<code>aermr07/08</code>=亲疏水有机质、<code>aermr16/17</code>=细/粗硝酸盐、<code>aermr18</code>=铵盐、<code>aermr04</code>=细尘、<code>aermr01</code>=海盐。</li>
+<li><strong>239 条映射</strong>：<code>build_cams_cracmm3_mapping.py</code> 生成 A 直接 16 / B 模态族分配 12 / C 机理默认零值 211，留痕于 <code>SpecDef_CAMS_to_CRACMM3.csv</code>。</li>
+<li><strong>292 物种对齐与逐小时插值</strong>：三组 GRIB 去重为 49 个 3 h 有效时刻，线性插值至 61 小时逐小时（I/O API <code>TSTEP=10000</code>），按 benchmark ICON 的 292 物种全集对齐，未映射物种填 0；<code>NH₃</code> 给 0.1 ppb 清洁背景，以免 CKSUMMER 在 <code>NR_CKSUM=0</code> 时误判 NaN。</li>
+</ul>
+<p><strong>关于 CAMS 靠什么技术生成</strong>（承接 L4 详述）：CAMS 不是「测」出来的，而是 ECMWF 的 IFS-COMPO 全球化学传输模式，融合卫星遥感反演（TROPOMI、MODIS 等）、地基观测与火点排放，经数据同化生成全球格点分析场，再向前预报。它是三维格点模式场，不是任何单台仪器的测量值。</p>
+<hr />
+<h2 id="sec-6">6. 原始数据目录清理冻结（必须遵守的纪律）</h2>
+<p>按课程与项目约定，气象原始数据目录执行<strong>全目录清理冻结</strong>：</p>
+<ul>
+<li>不得删除、移动或覆盖性清理其中任何文件（包括无 <code>.complete</code> 标记的旧 <code>.wrfready</code>、底稿目录与测试子目录）；</li>
+<li>只读核查可用 <code>scripts/gfs_wrfready.py --audit</code>，输出「完整 N，不完整 0」；</li>
+<li>不得停止、重启或修改正在运行的后台作业及其读写目录；</li>
+<li>解禁需同时满足全年帧完整、彩排全链跑通、正式建模验证通过、清理前列清单备份并逐项书面确认等条件。</li>
+</ul>
+<p>这条纪律与 L3 的「独立输出目录清理」是两回事，不要泛化。</p>
+<hr />
+<h2 id="sec-7">7. 常见混淆速纠</h2>
+<table>
+<thead>
+<tr>
+<th>混淆</th>
+<th>正确口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「GFS、GDAS1、CAMS 都是气象数据」</td>
+<td>只有 GFS/GDAS1 是气象；CAMS 是化学场，三者去向唯一</td>
+</tr>
+<tr>
+<td>「<code>.anl</code> 和 <code>.f000</code> 任选其一」</td>
+<td>旧文档此说法与实测核验不符；<code>.anl</code> 缺 25 类必需消息，须按 <code>.idx</code> 补帧</td>
+</tr>
+<tr>
+<td>「补帧只验一帧等价就能批量跑」</td>
+<td>必须逐帧动态定位 + 全量审计，固定偏移曾造成 116 帧静默漏数</td>
+</tr>
+<tr>
+<td>「CAMS surface 组有 PM₂.₅，能直接给 CCTM」</td>
+<td>该组已下载但未参与 ICON/BCON 转换；空气站六参也不充当 IC/BC</td>
+</tr>
+<tr>
+<td>「aermr 编号照抄 EAC4 就行」</td>
+<td>全球预报与 EAC4 编号不同，必须按 <code>long_name</code> 核对</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="sec-8">8. 动手练习与自测</h2>
+<p><strong>练习（只读，不执行任何补帧或清理）</strong></p>
+<ol>
+<li>只读列出原始数据目录顶层，指出高空底稿目录与 WRF 可用 <code>.wrfready</code> 的职责差别。</li>
+<li>只读查看 <code>auto_rehearsal.log</code> 末尾若干行，辨认「等待当前作业结束」属于守候状态而非错误；<strong>不要停止或重启任何进程</strong>。</li>
+<li>阅读 <code>scripts/gfs_wrfready.py</code> 中 <code>NEEDED_KEYS</code> 与 <code>idx_messages()</code> 的定义，说明为何不能用固定字节区间。</li>
+</ol>
+<p><strong>自测（先口答，再展开答案）</strong></p>
+<ol>
+<li>GFS、GDAS1、CAMS 各喂给谁？为什么不能互换？（总验收 Q1）</li>
+<li><code>.anl</code> 缺什么？<code>real.exe</code> 报什么错？补齐后消息数为什么是 635？（总验收 Q2）</li>
+<li>固定偏移补帧为什么会「不报错却漏变量」？如何根治？</li>
+<li>原始数据目录清理冻结的核心要求是什么？你现在能否清理旧 <code>.wrfready</code>？</li>
+</ol>
+<details>
+<summary>参考答案</summary>
+
+1. GFS → WPS/WRF；GDAS1 → HYSPLIT；CAMS → ICON/BCON；空气站六参 → 独立验证。三者变量集与分辨率不同，混用会报错或产生错误结论。
+2. `.anl` 只有 610 条高空消息，缺 2m/10m 与 4 层土壤等 25 类 Vtable.GFS 必需变量；`real.exe` 报 `NUM_METGRID_SOIL_LEVELS = 0` FATAL。按 `.idx` 从 `.f000` 补 25 类，610 + 25 = 635。
+3. 各时次 f000 文件大小与偏移波动，固定字节区间会截断尾部消息且未必触发报错；逐帧解析 `.idx` 的 `var:level` 与偏移、补后逐条校验并做全量审计可根治。
+4. 全目录禁止删除、移动、覆盖性清理，也不得干扰在跑作业；不能。解禁须满足完整性与正式建模验证等条件并逐项书面确认。
+
+</details>
+
+<blockquote>
+<p>下一章进入 <strong>L2 · WPS → WRF</strong>：原料齐了，怎么把它变成 3 km 城市尺度、逐小时的三维气象场，又怎样避免「跑通了却算错地方」。</p>
+</blockquote>
+  <div class="pager"><a href="L0_先立骨架.html"><span>← 上一章</span>L0 · 先立骨架</a><a href="L2_WPS与WRF.html" style="text-align:right"><span>下一章 →</span>L2 · WPS → WRF</a></div>
+  <div class="mark-done"><button id="doneBtn" type="button">标记本章已学完</button></div>
+</main>
+</div>
+<div class="foot-note">大气颗粒物源模型系统课程 · 书版脱敏公开教学版 ｜ 样例数值仅作方法教学，不进正式报告结论</div>
+<script>
+const KEY='smc_book_done_v1';
+function loadDone(){try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))return v;}catch(e){}
+  return ['L-1'];}
+function saveDone(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+function markDone(id,on){const a=loadDone();const i=a.indexOf(id);
+  if(on&&i<0)a.push(id);if(!on&&i>=0)a.splice(i,1);saveDone(a);}
+</script>
+<script>
+(function(){const id='L1';const btn=document.getElementById('doneBtn');
+  function sync(){btn.textContent=loadDone().includes(id)?'✓ 已学完（点击取消）':'标记本章已学完';}
+  sync();btn.addEventListener('click',()=>{const on=!loadDone().includes(id);markDone(id,on);sync();});
+})();
+</script>
+</body></html>

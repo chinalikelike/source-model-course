@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 442" width="1200" height="442">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#0b4f8a"/></marker>
+</defs>
+<style>
+    text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+    .tt{font-size:21px;font-weight:700;fill:#0b4f8a}
+    .st{font-size:12.5px;fill:#57606a}
+    .bt{font-size:14px;font-weight:700;fill:#1f2328}
+    .bl{font-size:12px;font-weight:700}
+    .b{font-size:12px;fill:#1f2328}
+    .cb{font-size:12.5px;font-weight:600}
+    .al{font-size:10.5px;font-weight:600;fill:#0b4f8a}
+    .tag{font-size:10.5px;font-weight:700;fill:#57606a}
+    .ft{font-size:10.5px;fill:#57606a}
+    </style>
+<rect x="0" y="0" width="1200" height="442" fill="#ffffff"/>
+<rect x="0" y="0" width="1200" height="96" fill="#0b4f8a"/>
+<rect x="0" y="92" width="1200" height="4" fill="#d29922"/>
+<text x="40" y="44" class="tt" fill="#ffffff">L6 · 源型与烟羽抬升：为什么烟囱高度很关键</text>
+<text x="40" y="72" class="st" fill="#dbe9f8">同一排放率，排到 15 m 与 35 m 高处，落地浓度可以差出一个量级</text>
+<rect x="40.0" y="118.0" width="112.0" height="26.0" rx="13" fill="#fff4e2" stroke="#f0cfa0" stroke-width="1"/>
+<text x="96.0" y="136.0" text-anchor="middle" class="bl" style="font-size:12px">四类源型</text>
+<rect x="40.0" y="152.0" width="268.0" height="82.0" rx="8" fill="#fff4e2" stroke="#f0cfa0" stroke-width="1.3"/>
+<rect x="40.0" y="152.0" width="4.0" height="82.0" rx="2" fill="#8a4b08" stroke="#8a4b08" stroke-width="0"/>
+<text x="296.0" y="176.0" text-anchor="end" class="tag" style="font-size:10.5px">烟囱</text>
+<text x="53.0" y="176.0" text-anchor="start" class="bt" style="font-size:14px">点源</text>
+<text x="53.0" y="198.0" text-anchor="start" class="b" style="font-size:12.0px">明确坐标、排放率、排气温度与烟囱高度</text>
+<text x="53.0" y="216.0" text-anchor="start" class="b" style="font-size:12.0px">样例中的 7 个高架/工业点源即属此类</text>
+<rect x="324.0" y="152.0" width="268.0" height="82.0" rx="8" fill="#eaf2fb" stroke="#b9d4f2" stroke-width="1.3"/>
+<rect x="324.0" y="152.0" width="4.0" height="82.0" rx="2" fill="#0b4f8a" stroke="#0b4f8a" stroke-width="0"/>
+<text x="580.0" y="176.0" text-anchor="end" class="tag" style="font-size:10.5px">区域</text>
+<text x="337.0" y="176.0" text-anchor="start" class="bt" style="font-size:14px">面源</text>
+<text x="337.0" y="198.0" text-anchor="start" class="b" style="font-size:12.0px">无组织排放、扬尘片区按面积均摊，需给出范</text>
+<text x="337.0" y="216.0" text-anchor="start" class="b" style="font-size:12.0px">围与高度</text>
+<rect x="608.0" y="152.0" width="268.0" height="64.0" rx="8" fill="#e8f6f0" stroke="#a8dcc8" stroke-width="1.3"/>
+<rect x="608.0" y="152.0" width="4.0" height="64.0" rx="2" fill="#0f6b4f" stroke="#0f6b4f" stroke-width="0"/>
+<text x="864.0" y="176.0" text-anchor="end" class="tag" style="font-size:10.5px">体积</text>
+<text x="621.0" y="176.0" text-anchor="start" class="bt" style="font-size:14px">体源</text>
+<text x="621.0" y="198.0" text-anchor="start" class="b" style="font-size:12.0px">厂房、料场等有一定初始扩散体积的源</text>
+<rect x="892.0" y="152.0" width="268.0" height="64.0" rx="8" fill="#f1eefb" stroke="#c9bff0" stroke-width="1.3"/>
+<rect x="892.0" y="152.0" width="4.0" height="64.0" rx="2" fill="#55419a" stroke="#55419a" stroke-width="0"/>
+<text x="1148.0" y="176.0" text-anchor="end" class="tag" style="font-size:10.5px">道路</text>
+<text x="905.0" y="176.0" text-anchor="start" class="bt" style="font-size:14px">线源</text>
+<text x="905.0" y="198.0" text-anchor="start" class="b" style="font-size:12.0px">道路机动车等沿线段分布，按路段切分</text>
+<rect x="40.0" y="254.0" width="112.0" height="26.0" rx="13" fill="#eaf2fb" stroke="#b9d4f2" stroke-width="1"/>
+<text x="96.0" y="272.0" text-anchor="middle" class="bl" style="font-size:12px">烟羽抬升</text>
+<rect x="40.0" y="288.0" width="552.0" height="82.0" rx="8" fill="#eaf2fb" stroke="#b9d4f2" stroke-width="1.3"/>
+<rect x="40.0" y="288.0" width="4.0" height="82.0" rx="2" fill="#0b4f8a" stroke="#0b4f8a" stroke-width="0"/>
+<text x="580.0" y="312.0" text-anchor="end" class="tag" style="font-size:10.5px">物理直觉</text>
+<text x="53.0" y="312.0" text-anchor="start" class="bt" style="font-size:14px">影响抬升高度的三件事</text>
+<text x="53.0" y="334.0" text-anchor="start" class="b" style="font-size:12.0px">排气温度与出口速度带来的浮力/动量；环境风速越大抬升越受抑制</text>
+<text x="53.0" y="352.0" text-anchor="start" class="b" style="font-size:12.0px">大气稳定度决定烟羽形态：不稳定时快速混合，静稳时抬升后缓慢扩散</text>
+<rect x="608.0" y="288.0" width="552.0" height="82.0" rx="8" fill="#fff0f0" stroke="#f2b8c0" stroke-width="1.3"/>
+<rect x="608.0" y="288.0" width="4.0" height="82.0" rx="2" fill="#a40e26" stroke="#a40e26" stroke-width="0"/>
+<text x="1148.0" y="312.0" text-anchor="end" class="tag" style="font-size:10.5px">易错点</text>
+<text x="621.0" y="312.0" text-anchor="start" class="bt" style="font-size:14px">对落地浓度的影响</text>
+<text x="621.0" y="334.0" text-anchor="start" class="b" style="font-size:12.0px">抬升越高，近处落地浓度通常越低，影响可能转移到更远处</text>
+<text x="621.0" y="352.0" text-anchor="start" class="b" style="font-size:12.0px">因此烟囱高度、排气参数写错，会直接改变受体点估值</text>
+<line x1="40" y1="398" x2="1160" y2="398" stroke="#d0d7de" stroke-width="1"/>
+<text x="40" y="420" class="ft">课程书版 · L6 配图 2 ｜ 四种源型与烟羽抬升的物理直觉</text>
+</svg>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L7 · 评估核验与迁移：模型给了数，凭什么信它</title>
+<link rel="stylesheet" href="../book.css"></head><body>
+<header class="topbar">
+<div class="brand">大气颗粒物源模型系统课程 <small>书版 · 脱敏公开教学版</small></div>
+<nav>
+<a href="../../index.html">封面</a>
+<a href="../../00_目录.html">目录</a>
+<a href="L0_先立骨架.html">从 L0 继续</a>
+</nav></header>
+<div class="reader">
+<aside class="sidebar">
+  <h4>本章目录</h4><ol><li><a href="#sec-1">1. 先分清「能算」和「能信」</a></li><li><a href="#sec-2">2. 五个指标逐个讲透</a></li><li><a href="#sec-3">3. 一个典型的错误示范：拿 ICON 算 RMSE</a></li><li><a href="#sec-4">4. 从「工程彩排」到「正式结论」的四道门</a></li><li><a href="#sec-5">5. 气象评估与化学评估要分开判定</a></li><li><a href="#sec-6">6. 跨城市迁移边界</a></li><li><a href="#sec-7">7. 常见混淆速纠</a></li><li><a href="#sec-8">8. 动手练习与自测</a></li></ol>
+  <h4>全书章节</h4><ul class="all-ch"><li><a class="" href="L-1_小白起步篇.html">L-1 · 小白起步篇</a></li><li><a class="" href="L0_先立骨架.html">L0 · 先立骨架</a></li><li><a class="" href="L1_气象与化学数据源.html">L1 · 气象与化学数据源</a></li><li><a class="" href="L2_WPS与WRF.html">L2 · WPS → WRF</a></li><li><a class="" href="L3_MCIP.html">L3 · MCIP</a></li><li><a class="" href="L4_ICON_BCON与排放.html">L4 · ICON/BCON 与排放清单</a></li><li><a class="" href="L5_CCTM与ISAM.html">L5 · CCTM 与 ISAM</a></li><li><a class="" href="L6_CALPUFF体系.html">L6 · CALPUFF 体系</a></li><li><a class="this" href="L7_评估核验与迁移.html">L7 · 评估核验与迁移</a></li><li><a class="" href="L8_端到端复盘与考核.html">L8 · 端到端复盘与考核</a></li></ul>
+  <p style="font-size:11.5px;color:var(--muted);margin-top:14px">
+  <a href="../../00_目录.html">完整目录</a> · <a href="../../index.html">封面</a><br>
+  <a href="../../术语缩写速查表.md">术语速查</a> · <a href="../../常见报错与诊断对照表.md">报错对照</a></p>
+</aside>
+<main class="chapter">
+  <div class="eyebrow">第 L7 章 ｜ D26—D27 ｜ 前置：L3—L6</div>
+  <h1>L7 · 评估核验与迁移：模型给了数，凭什么信它</h1>
+<blockquote>
+<p>学习日：D26—D27 ｜ 前置：L3—L6 ｜ 配套：<code>../图/L7_图1_评估指标图解.svg</code>、<code>../图/L7_图2_结论放行四道门.svg</code>、<code>../../图/图6_60小时全链过关_样例时间线.svg</code>
+本章讲清两件事：五个评估指标各看什么；从「工程彩排」到「正式结论」要过哪四道门。</p>
+</blockquote>
+<hr />
+<h2 id="sec-1">1. 先分清「能算」和「能信」</h2>
+<p>前面几章已经把全链跑通了：635 条 GFS 消息、三层 WRF、58×58×34 MCIP、239 条 CAMS 映射、ICON/BCON、EMIS、59 小时 CCTM+ISAM 零 NaN/Inf、闭合偏差 ≤0.016%。</p>
+<p>这些只证明<strong>流程自洽</strong>。要回答「模型算得准不准」，必须把模拟结果与空气站实测，在同一站点、同一小时、同一单位下逐条配对，再算指标。</p>
+<p><img alt="五个评估指标各看什么" src="../图/L7_图1_评估指标图解.svg" /></p>
+<hr />
+<h2 id="sec-2">2. 五个指标逐个讲透</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义</th>
+<th>看什么</th>
+<th>易错点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MB</strong>（平均偏差）</td>
+<td>平均(模拟 − 观测)</td>
+<td>系统偏高还是偏低；正值高估、负值低估</td>
+<td>正负偏差会互相抵消，MB 接近 0 不代表每一步都准</td>
+</tr>
+<tr>
+<td><strong>ME</strong>（平均误差）</td>
+<td>平均|模拟 − 观测|</td>
+<td>消除符号后的平均偏离幅度</td>
+<td>对少数极端超标时次不敏感</td>
+</tr>
+<tr>
+<td><strong>RMSE</strong>（均方根误差）</td>
+<td>√平均(模拟 − 观测)²</td>
+<td>综合误差，对大偏差惩罚更重</td>
+<td>受离群高值影响明显，需与 ME 一起看</td>
+</tr>
+<tr>
+<td><strong>R</strong>（相关系数）</td>
+<td>模拟与观测的相关系数</td>
+<td>起伏是否同步，即过程抓得对不对</td>
+<td>同步性好不代表数值准，等比例高估也会 R 很高</td>
+</tr>
+<tr>
+<td><strong>IOA</strong>（一致性指数）</td>
+<td>0—1 的一致性度量</td>
+<td>同时兼顾偏差与方差匹配</td>
+<td>不能替代分项偏差诊断</td>
+</tr>
+</tbody>
+</table>
+<p><strong>配对纪律</strong>：先统一单位再计算。ICON 中的气态浓度是 ppmV，换算为 μg/m³ 需按物种分子量与温压条件进行（25 ℃、101.325 kPa 下乘 <code>MW×1000/24.45</code>；CO 换算为 mg/m³ 乘 <code>MW/24.45</code>）；PM 没有单一总量变量，需按组分与模态汇总，口径另行确认。</p>
+<hr />
+<h2 id="sec-3">3. 一个典型的错误示范：拿 ICON 算 RMSE</h2>
+<p>有一个很容易踩的坑，值得完整写下来：</p>
+<ul>
+<li><code>ICON_MOUQU3KM.nc</code> 的时间戳是 <strong>2026-12-16 01:00</strong>，且<strong>只有 1 个时次</strong>；</li>
+<li>空气站逐时六参样例覆盖 <strong>2025 全年</strong>，2026 对应时段实测尚未到位；</li>
+<li>把单时次 ICON 当作恒定背景，与 2025 年同期 22 个小时的实测算「RMSE」，跨年、不同日、物理量不配对——<strong>只能演示公式，不能作为评估结论</strong>；</li>
+<li>更根本的是，评估对象应是 <strong>CCTM 逐时输出 <code>ACONC</code></strong>（包含本地排放、输送与化学反应后的总浓度），不是 <code>ICON</code> 初始场。</li>
+</ul>
+<p>单点单时次的所谓「RMSE」会退化为绝对误差 <code>|p−o|</code>，没有统计意义。RMSE 需要逐时序列和足够的配对样本量。</p>
+<hr />
+<h2 id="sec-4">4. 从「工程彩排」到「正式结论」的四道门</h2>
+<p><img alt="从工程彩排到正式结论的四道门" src="../图/L7_图2_结论放行四道门.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>门</th>
+<th>判据</th>
+<th>对应章节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 受体点在域内</td>
+<td>以 <code>GRIDCRO2D</code> 经纬度范围覆盖受体点为验收条件</td>
+<td>L2、L3</td>
+</tr>
+<tr>
+<td>② 时间与单位配对</td>
+<td>同一站点、同一小时、同一单位；有效样本量充足；用 <code>ACONC</code> 而非 <code>ICON</code></td>
+<td>L4、L7</td>
+</tr>
+<tr>
+<td>③ 性能评估达标</td>
+<td>按约定逐项核验 MB/ME/RMSE/R/IOA；气象评估与化学评估分别判定</td>
+<td>L7</td>
+</tr>
+<tr>
+<td>④ 输入非占位</td>
+<td>IC/BC 与排放须对应目标年份与时段，不能沿用其他时段占位</td>
+<td>L4、L5</td>
+</tr>
+</tbody>
+</table>
+<p>四道门全部通过，才允许把模型数值写进正式结论。任一门未过，结果只能标为<strong>工程彩排或过程分析</strong>，不构成定量来源归因。</p>
+<p>按本课程的口径：<strong>2025 化学评估因 IC/BC 与排放占位仅作工程彩排，不进正式报告结论；2025 真实 GFS 驱动的气象性能评估与长周期运行工程验证可采信。</strong></p>
+<hr />
+<h2 id="sec-5">5. 气象评估与化学评估要分开判定</h2>
+<ul>
+<li><strong>气象评估</strong>：检验 WRF/MCIP 的风速、风向、温度、湿度与边界层高度是否可信。气象是化学传输的底座，气象偏差会直接传导到浓度场。样例中 2025 真实 GFS 驱动的气象性能评估与长周期运行工程验证可采信。</li>
+<li><strong>化学评估</strong>：检验 CCTM 的六参浓度与观测是否匹配。它同时受气象、排放清单、化学机理与 IC/BC 四方面影响，任何一项占位都会使化学评估失去定量意义。</li>
+</ul>
+<p>因此「气象评估通过」不能自动推出「化学结论可用」，两者分别放行。</p>
+<hr />
+<h2 id="sec-6">6. 跨城市迁移边界</h2>
+<table>
+<thead>
+<tr>
+<th>不可迁移</th>
+<th>可迁移</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>来源占比数字（如样例 PMF 41.2/26.9/18.9/13.0%）</td>
+<td>方法框架：观测 → 组分 → PMF 主口径 + 源模型佐证</td>
+</tr>
+<tr>
+<td>点源清单、烟囱参数与行业结构</td>
+<td>数据分工纪律：GFS/GDAS1/CAMS 去向唯一</td>
+</tr>
+<tr>
+<td>域心参数、网格原点与 <code>i/j_parent_start</code></td>
+<td>五步定位、四道放行门、闭合核验方法</td>
+</tr>
+<tr>
+<td>评估达标结论</td>
+<td>指标定义 MB/ME/RMSE/R/IOA 与配对规则</td>
+</tr>
+</tbody>
+</table>
+<p>换城市必须重新定域、重建排放清单、重做气象与化学评估，不得继承上一城市的结论数字。</p>
+<hr />
+<h2 id="sec-7">7. 常见混淆速纠</h2>
+<table>
+<thead>
+<tr>
+<th>混淆</th>
+<th>正确口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「R 高就说明模型准」</td>
+<td>同步性不等于数值准确，须同看 MB 与 RMSE</td>
+</tr>
+<tr>
+<td>「ICON 与观测配对就能算 RMSE」</td>
+<td>ICON 是单时次初始场；评估对象应为 CCTM 逐时 <code>ACONC</code></td>
+</tr>
+<tr>
+<td>「ppmV 直接和 μg/m³ 比」</td>
+<td>必须按物种分子量与温压换算，CO 用 mg/m³</td>
+</tr>
+<tr>
+<td>「气象评估过了，化学结论就能写」</td>
+<td>化学评估需独立放行，且 IC/BC 与排放非占位</td>
+</tr>
+<tr>
+<td>「把 2025 彩排的占比写进报告」</td>
+<td>占位输入下的化学评估仅作工程彩排，不进正式结论</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="sec-8">8. 动手练习与自测</h2>
+<p><strong>练习（只读）</strong></p>
+<ol>
+<li>只读查看 <code>scripts/eval_2025_performance.py</code> 中的指标公式，逐项对应 MB/ME/RMSE/R/IOA。</li>
+<li>打开 <code>观测样例/_aq_hourly.csv</code> 与 <code>模拟输出</code> 文件，确认时间列格式、单位列与有效样本量口径。</li>
+<li>用纸笔列出四道放行门，逐条判断「2025 化学评估」处于哪一道门之前。</li>
+</ol>
+<p><strong>自测（先口答，再展开答案）</strong></p>
+<ol>
+<li>MB、ME、RMSE、R、IOA 各看什么？为什么不能只看 R？</li>
+<li>为什么不能用单时次 ICON 与空气站实测算严格 RMSE？正确的评估对象是什么？</li>
+<li>从工程彩排到正式结论的四道门是什么？</li>
+<li>跨城市迁移时，哪些可以继承、哪些必须重做？</li>
+</ol>
+<details>
+<summary>参考答案</summary>
+
+1. MB 看系统偏高/偏低，ME 看平均偏离幅度，RMSE 惩罚大偏差，R 看变化同步性，IOA 看综合一致性；R 高可能只是等比例偏差，仍需 MB/RMSE 判数值准确度。
+2. ICON 只有 1 个时次且是初始场，与时间序观测不配对，单点单时次退化为绝对误差；正确对象是 CCTM 逐时 ACONC，且需单位、站点、小时一致与足量样本。
+3. ① 受体点在域内 ② 时间与单位配对 ③ 性能评估达标 ④ IC/BC 与排放非占位。
+4. 可迁移方法框架、数据分工纪律与核验流程；不可迁移来源占比、点源清单、网格参数与评估结论。
+
+</details>
+
+<blockquote>
+<p>下一章进入 <strong>L8 · 端到端复盘与考核</strong>：把八步全链和五项能力验收串成一张检查表，完成结业自测。</p>
+</blockquote>
+  <div class="pager"><a href="L6_CALPUFF体系.html"><span>← 上一章</span>L6 · CALPUFF 体系</a><a href="L8_端到端复盘与考核.html" style="text-align:right"><span>下一章 →</span>L8 · 端到端复盘与考核</a></div>
+  <div class="mark-done"><button id="doneBtn" type="button">标记本章已学完</button></div>
+</main>
+</div>
+<div class="foot-note">大气颗粒物源模型系统课程 · 书版脱敏公开教学版 ｜ 样例数值仅作方法教学，不进正式报告结论</div>
+<script>
+const KEY='smc_book_done_v1';
+function loadDone(){try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))return v;}catch(e){}
+  return ['L-1'];}
+function saveDone(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+function markDone(id,on){const a=loadDone();const i=a.indexOf(id);
+  if(on&&i<0)a.push(id);if(!on&&i>=0)a.splice(i,1);saveDone(a);}
+</script>
+<script>
+(function(){const id='L7';const btn=document.getElementById('doneBtn');
+  function sync(){btn.textContent=loadDone().includes(id)?'✓ 已学完（点击取消）':'标记本章已学完';}
+  sync();btn.addEventListener('click',()=>{const on=!loadDone().includes(id);markDone(id,on);sync();});
+})();
+</script>
+</body></html>

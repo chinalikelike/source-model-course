@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L6 · CALPUFF 体系：7 根烟囱的烟团去了哪</title>
+<link rel="stylesheet" href="../book.css"></head><body>
+<header class="topbar">
+<div class="brand">大气颗粒物源模型系统课程 <small>书版 · 脱敏公开教学版</small></div>
+<nav>
+<a href="../../index.html">封面</a>
+<a href="../../00_目录.html">目录</a>
+<a href="L0_先立骨架.html">从 L0 继续</a>
+</nav></header>
+<div class="reader">
+<aside class="sidebar">
+  <h4>本章目录</h4><ol><li><a href="#sec-1">1. 一个具体的问题</a></li><li><a href="#sec-2">2. 拉格朗日烟团 vs 欧拉网格</a></li><li><a href="#sec-3">3. 三段程序各做什么</a></li><li><a href="#sec-4">4. 四类源型与烟羽抬升</a></li><li><a href="#sec-5">5. 样例实跑逐项解读</a></li><li><a href="#sec-6">6. 常见混淆速纠</a></li><li><a href="#sec-7">7. 动手练习与自测</a></li></ol>
+  <h4>全书章节</h4><ul class="all-ch"><li><a class="" href="L-1_小白起步篇.html">L-1 · 小白起步篇</a></li><li><a class="" href="L0_先立骨架.html">L0 · 先立骨架</a></li><li><a class="" href="L1_气象与化学数据源.html">L1 · 气象与化学数据源</a></li><li><a class="" href="L2_WPS与WRF.html">L2 · WPS → WRF</a></li><li><a class="" href="L3_MCIP.html">L3 · MCIP</a></li><li><a class="" href="L4_ICON_BCON与排放.html">L4 · ICON/BCON 与排放清单</a></li><li><a class="" href="L5_CCTM与ISAM.html">L5 · CCTM 与 ISAM</a></li><li><a class="this" href="L6_CALPUFF体系.html">L6 · CALPUFF 体系</a></li><li><a class="" href="L7_评估核验与迁移.html">L7 · 评估核验与迁移</a></li><li><a class="" href="L8_端到端复盘与考核.html">L8 · 端到端复盘与考核</a></li></ul>
+  <p style="font-size:11.5px;color:var(--muted);margin-top:14px">
+  <a href="../../00_目录.html">完整目录</a> · <a href="../../index.html">封面</a><br>
+  <a href="../../术语缩写速查表.md">术语速查</a> · <a href="../../常见报错与诊断对照表.md">报错对照</a></p>
+</aside>
+<main class="chapter">
+  <div class="eyebrow">第 L6 章 ｜ D23—D25 ｜ 前置：L0、L5</div>
+  <h1>L6 · CALPUFF 体系：7 根烟囱的烟团去了哪</h1>
+<blockquote>
+<p>学习日：D23—D25 ｜ 前置：L0、L5 ｜ 配套：<code>../图/L6_图1_CALPUFF近场三件套.svg</code>、<code>../图/L6_图2_四类源与烟羽抬升.svg</code>、<code>../../图/图3_烟囱烟团扩散_CALPUFF实跑.png</code>
+本章换一套建模思路：不把空间切成网格逐格求解，而是跟着每一团烟走。</p>
+</blockquote>
+<hr />
+<h2 id="sec-1">1. 一个具体的问题</h2>
+<p>L-1 里见过这张图：7 个高架/工业点源，合计 PM₁₀ 排放率 <strong>4.915 g/s</strong>，烟囱高度 15—35 m；受体点是空气监测站。问题是：这 7 根烟囱排出的颗粒，逐小时被风带到哪、在空气站造成多大浓度？</p>
+<p><img alt="CALPUFF 近场三件套：气象诊断、烟团输送与后处理" src="../图/L6_图1_CALPUFF近场三件套.svg" /></p>
+<p>CMAQ 当然也能算，但为了回答「少数点源、局地尺度、烟囱抬升与静稳小风」这类问题，专门有一套更轻便的近场工具：CALPUFF 体系。</p>
+<hr />
+<h2 id="sec-2">2. 拉格朗日烟团 vs 欧拉网格</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>CALPUFF（拉格朗日烟团）</th>
+<th>CMAQ-ISAM（欧拉网格）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>看待污染的方式</td>
+<td>把排放切成一团团「烟团（puff）」，跟着风逐时平移、扩散</td>
+<td>把空间切成固定格子，逐时解每个格子的质量守恒</td>
+</tr>
+<tr>
+<td>逐源可分辨</td>
+<td>是，每根烟囱独立追踪</td>
+<td>需借助 ISAM 标签做源归属</td>
+</tr>
+<tr>
+<td>空间尺度</td>
+<td>0.1—100 km，局地到区域</td>
+<td>城市到区域，多天到季节与全年</td>
+</tr>
+<tr>
+<td>二次光化学</td>
+<td>不计算完整光化学机理</td>
+<td>计算 CRACMM3 292 物种化学反应</td>
+</tr>
+<tr>
+<td>典型问题</td>
+<td>少数高架点源影响方位与量级、烟囱抬升、复杂地形、静稳小风</td>
+<td>区域传输、二次硫酸盐/硝酸盐/O₃ 前体归属、减排情景</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>判断口诀（总验收 Q4）</strong>：问「哪根烟囱」，用 CALPUFF；问「二次盐归根是谁、区域传输占多少」，用 CMAQ-ISAM；问「各类源占 PM₂.₅ 百分之几」，永远回到 PMF。</p>
+</blockquote>
+<hr />
+<h2 id="sec-3">3. 三段程序各做什么</h2>
+<h3>3.1 CALMET：气象诊断</h3>
+<p>输入地面站、探空、数字高程模型（DEM）与土地利用数据，输出逐时三维风场、湍流参数与混合层高度。它相当于给烟团准备一张「风与大气稳定度的地图」。</p>
+<h3>3.2 CALPUFF：烟团输送与落地</h3>
+<p>把每个点源按小时释放为烟团，逐时计算：
+- 随风平移的位置；
+- 横向与垂向扩散（受大气稳定度与湍流控制）；
+- <strong>烟羽抬升</strong>（受排气温度、出口速度与风速影响）；
+- 落地到受体点或网格的浓度贡献。</p>
+<p>控制参数中 <code>MREG</code> 决定网格计算开关，<code>IPRTU</code> 决定输出单位；计算结果可输出受体点逐时序列与网格最大浓度。</p>
+<h3>3.3 CALPOST：后处理统计</h3>
+<p>把 CALPUFF 的原始浓度按需要汇总为时段均值、最大值、占标率，并输出便于与观测对照的文件格式。</p>
+<hr />
+<h2 id="sec-4">4. 四类源型与烟羽抬升</h2>
+<p><img alt="四类源型与烟羽抬升" src="../图/L6_图2_四类源与烟羽抬升.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>源型</th>
+<th>输入要求</th>
+<th>典型对象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>点源</td>
+<td>坐标、排放率、烟囱高度、排气温度与出口速度</td>
+<td>样例 7 个高架/工业点源</td>
+</tr>
+<tr>
+<td>面源</td>
+<td>范围、等效高度、面排放强度</td>
+<td>无组织排放、扬尘片区</td>
+</tr>
+<tr>
+<td>体源</td>
+<td>初始扩散体积与排放强度</td>
+<td>厂房、料场</td>
+</tr>
+<tr>
+<td>线源</td>
+<td>路段几何与分时段排放</td>
+<td>道路机动车</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么烟囱高度很关键</strong>：同一排放率，排到 15 m 与 35 m 高处，近处落地浓度可以差出一个量级。排气温度与出口速度带来浮力/动量，使烟羽抬升；环境风速越大，抬升越受抑制；大气稳定度决定烟羽形态。抬升越高，近处落地浓度通常越低，影响可能转移到更远处。因此烟囱高度与排气参数写错，会直接改变受体点估值。</p>
+<hr />
+<h2 id="sec-5">5. 样例实跑逐项解读</h2>
+<p><img alt="CALPUFF 近场样例：7 点源模拟 vs 空气站实测" src="../../图/图3_烟囱烟团扩散_CALPUFF实跑.png" /></p>
+<p>2025-12-28—31 的 96 小时样例实跑：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>点源</td>
+<td>7 个高架/工业点源，合计 PM₁₀ <strong>4.915 g/s</strong>，烟囱 15—35 m</td>
+</tr>
+<tr>
+<td>受体点逐时峰值</td>
+<td><strong>7.47 μg/m³</strong>（12-28 14:00）</td>
+</tr>
+<tr>
+<td>61×61 网格逐时最大</td>
+<td><strong>11.42 μg/m³</strong>（12-30 23:00）</td>
+</tr>
+<tr>
+<td>有效对时次</td>
+<td>49 个</td>
+</tr>
+<tr>
+<td>模拟总量 / 实测总量</td>
+<td><strong>0.65%</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>0.65% 不能写成「这 7 家企业只占 0.65%」</strong>：这份清单里只有 7 个点源的一次 PM₁₀，没有移动源、扬尘、民用源，也没有区域背景与二次转化。CALPUFF 只算了这 7 个点源的影响，它的用途是<strong>判断点源影响的空间方位与量级</strong>，不是做全域来源归因。</p>
+<hr />
+<h2 id="sec-6">6. 常见混淆速纠</h2>
+<table>
+<thead>
+<tr>
+<th>混淆</th>
+<th>正确口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「CALPUFF 模拟值/观测值就是贡献率」</td>
+<td>仅反映清单内点源的一次影响占同期观测总量的比例，不是全域贡献率</td>
+</tr>
+<tr>
+<td>「CALPUFF 能算二次硝酸盐」</td>
+<td>不计算完整光化学机理，二次来源归属需用 CMAQ-ISAM</td>
+</tr>
+<tr>
+<td>「CALMET 可以直接用 GFS 代替」</td>
+<td>CALMET 需地面站、探空、DEM 与土地利用做诊断风场；GFS 不驱动 CALMET</td>
+</tr>
+<tr>
+<td>「点源只要填排放率就够了」</td>
+<td>烟囱高度、排气温度、出口速度决定烟羽抬升，缺一不可</td>
+</tr>
+<tr>
+<td>「CALPUFF 结果能改 PMF 占比」</td>
+<td>源模型只作空间与过程佐证，不替换 PMF 主口径</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="sec-7">7. 动手练习与自测</h2>
+<p><strong>练习（推荐在独立副本中执行，约 30 秒可复现）</strong></p>
+<ol>
+<li>把 <code>CALPUFF/mouqu_2025_case</code> 复制到个人练习目录，核对 <code>inputs/sources_used.csv</code> 中 7 个点源的排放率合计是否为 4.915 g/s。</li>
+<li>对照 <code>outputs/receptor_pm10_vs_obs.csv</code> 与 <code>outputs/grid_pm10_summary.csv</code>，找出受体峰值 7.47 与网格最大 11.42 出现的时间。</li>
+<li>只读观察 <code>CALPUFF.inp</code> 中 <code>MREG</code>、<code>IPRTU</code> 等控制参数的位置，不修改现网配置。</li>
+</ol>
+<p><strong>自测（先口答，再展开答案）</strong></p>
+<ol>
+<li>CALMET、CALPUFF、CALPOST 各做什么？</li>
+<li>拉格朗日烟团与欧拉网格的核心差别是什么？</li>
+<li>样例中 0.65% 为什么不能写成「7 家企业的贡献率」？</li>
+<li>某高架点源群小时影响、某区二次硫酸盐归根归属、各类源占比，三问各选哪个模型？（总验收 Q4）</li>
+</ol>
+<details>
+<summary>参考答案</summary>
+
+1. CALMET 由地面站/探空/DEM/土地利用诊断三维风场与稳定度；CALPUFF 逐时计算烟团平移、扩散、抬升与落地浓度；CALPOST 做时段统计与输出格式化。
+2. 拉格朗日跟着烟团走、逐源可分辨、不含完整光化学；欧拉固定网格解质量守恒、可耦合完整化学机理与源标签。
+3. 清单只含 7 个点源的一次 PM₁₀，缺移动源、扬尘、民用源、区域背景与二次转化，模拟/观测比只反映这部分影响量级，不是全域贡献率。
+4. 高架点源群小时影响用 CALPUFF；二次硫酸盐归属用 CMAQ-ISAM；各类源占比用 PMF。
+
+</details>
+
+<blockquote>
+<p>下一章进入 <strong>L7 · 评估核验与迁移</strong>：模型给出一串数之后，怎样判断它可不可信、能不能写进正式结论。</p>
+</blockquote>
+  <div class="pager"><a href="L5_CCTM与ISAM.html"><span>← 上一章</span>L5 · CCTM 与 ISAM</a><a href="L7_评估核验与迁移.html" style="text-align:right"><span>下一章 →</span>L7 · 评估核验与迁移</a></div>
+  <div class="mark-done"><button id="doneBtn" type="button">标记本章已学完</button></div>
+</main>
+</div>
+<div class="foot-note">大气颗粒物源模型系统课程 · 书版脱敏公开教学版 ｜ 样例数值仅作方法教学，不进正式报告结论</div>
+<script>
+const KEY='smc_book_done_v1';
+function loadDone(){try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))return v;}catch(e){}
+  return ['L-1'];}
+function saveDone(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+function markDone(id,on){const a=loadDone();const i=a.indexOf(id);
+  if(on&&i<0)a.push(id);if(!on&&i>=0)a.splice(i,1);saveDone(a);}
+</script>
+<script>
+(function(){const id='L6';const btn=document.getElementById('doneBtn');
+  function sync(){btn.textContent=loadDone().includes(id)?'✓ 已学完（点击取消）':'标记本章已学完';}
+  sync();btn.addEventListener('click',()=>{const on=!loadDone().includes(id);markDone(id,on);sync();});
+})();
+</script>
+</body></html>

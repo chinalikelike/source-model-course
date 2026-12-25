@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 505" width="1200" height="505">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#0b4f8a"/></marker>
+</defs>
+<style>
+    text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+    .tt{font-size:21px;font-weight:700;fill:#0b4f8a}
+    .st{font-size:12.5px;fill:#57606a}
+    .bt{font-size:14px;font-weight:700;fill:#1f2328}
+    .bl{font-size:12px;font-weight:700}
+    .b{font-size:12px;fill:#1f2328}
+    .cb{font-size:12.5px;font-weight:600}
+    .al{font-size:10.5px;font-weight:600;fill:#0b4f8a}
+    .tag{font-size:10.5px;font-weight:700;fill:#57606a}
+    .ft{font-size:10.5px;fill:#57606a}
+    </style>
+<rect x="0" y="0" width="1200" height="505" fill="#ffffff"/>
+<rect x="0" y="0" width="1200" height="96" fill="#0b4f8a"/>
+<rect x="0" y="92" width="1200" height="4" fill="#d29922"/>
+<text x="40" y="44" class="tt" fill="#ffffff">L6 · CALPUFF 近场三件套：从气象场到烟囱影响</text>
+<text x="40" y="72" class="st" fill="#dbe9f8">拉格朗日烟团随风移动，逐源可分辨，适合少数高架点源的局地影响</text>
+<rect x="40.0" y="118.0" width="112.0" height="26.0" rx="13" fill="#eaf2fb" stroke="#b9d4f2" stroke-width="1"/>
+<text x="96.0" y="136.0" text-anchor="middle" class="bl" style="font-size:12px">三段程序</text>
+<rect x="40.0" y="152.0" width="362.7" height="82.0" rx="8" fill="#eaf2fb" stroke="#b9d4f2" stroke-width="1.3"/>
+<rect x="40.0" y="152.0" width="4.0" height="82.0" rx="2" fill="#0b4f8a" stroke="#0b4f8a" stroke-width="0"/>
+<text x="390.7" y="176.0" text-anchor="end" class="tag" style="font-size:10.5px">三维风场</text>
+<text x="53.0" y="176.0" text-anchor="start" class="bt" style="font-size:14px">CALMET · 气象诊断</text>
+<text x="53.0" y="198.0" text-anchor="start" class="b" style="font-size:12.0px">输入：地面站 + 探空 + DEM + 土地利用</text>
+<text x="53.0" y="216.0" text-anchor="start" class="b" style="font-size:12.0px">输出：逐时三维风场、湍流与混合层高度</text>
+<rect x="418.7" y="152.0" width="362.7" height="100.0" rx="8" fill="#fff4e2" stroke="#f0cfa0" stroke-width="1.3"/>
+<rect x="418.7" y="152.0" width="4.0" height="100.0" rx="2" fill="#8a4b08" stroke="#8a4b08" stroke-width="0"/>
+<text x="769.3" y="176.0" text-anchor="end" class="tag" style="font-size:10.5px">逐源计算</text>
+<text x="431.7" y="176.0" text-anchor="start" class="bt" style="font-size:14px">CALPUFF · 烟团输送</text>
+<text x="431.7" y="198.0" text-anchor="start" class="b" style="font-size:12.0px">输入：CALMET + 7 个点源（合计 4.915 g/s PM10，烟囱 1</text>
+<text x="431.7" y="216.0" text-anchor="start" class="b" style="font-size:12.0px">5—35 m）</text>
+<text x="431.7" y="234.0" text-anchor="start" class="b" style="font-size:12.0px">烟团随风平移、扩散、抬升，逐时落地到受体点</text>
+<rect x="797.3" y="152.0" width="362.7" height="82.0" rx="8" fill="#e8f6f0" stroke="#a8dcc8" stroke-width="1.3"/>
+<rect x="797.3" y="152.0" width="4.0" height="82.0" rx="2" fill="#0f6b4f" stroke="#0f6b4f" stroke-width="0"/>
+<text x="1148.0" y="176.0" text-anchor="end" class="tag" style="font-size:10.5px">统计输出</text>
+<text x="810.3" y="176.0" text-anchor="start" class="bt" style="font-size:14px">CALPOST · 后处理</text>
+<text x="810.3" y="198.0" text-anchor="start" class="b" style="font-size:12.0px">受体点逐时浓度、网格最大浓度与时段统计</text>
+<text x="810.3" y="216.0" text-anchor="start" class="b" style="font-size:12.0px">输出 MREG / IPRTU 等控制参数决定结果格式</text>
+<line x1="404.7" y1="193.0" x2="415.7" y2="193.0" stroke="#0b4f8a" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="410.2" y="185.0" text-anchor="middle" class="al" style="font-size:10.5px">风场</text>
+<line x1="783.3" y1="202.0" x2="794.3" y2="202.0" stroke="#0b4f8a" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="788.8" y="194.0" text-anchor="middle" class="al" style="font-size:10.5px">浓度</text>
+<rect x="40.0" y="286.0" width="1120.0" height="82.0" rx="8" fill="#f1eefb" stroke="#c9bff0" stroke-width="1.3"/>
+<rect x="40.0" y="286.0" width="4.0" height="82.0" rx="2" fill="#55419a" stroke="#55419a" stroke-width="0"/>
+<text x="1148.0" y="310.0" text-anchor="end" class="tag" style="font-size:10.5px">仅作量级演示</text>
+<text x="53.0" y="310.0" text-anchor="start" class="bt" style="font-size:14px">样例结果</text>
+<text x="53.0" y="332.0" text-anchor="start" class="b" style="font-size:12.0px">受体峰值 7.47 μg/m³（12-28 14:00）；61×61 网格最大 11.42 μg/m³（12-30 23:00）</text>
+<text x="53.0" y="350.0" text-anchor="start" class="b" style="font-size:12.0px">49 个有效对时次模拟总量/实测总量 = 0.65%，不能写成「7 家企业贡献率」</text>
+<rect x="40.0" y="388.0" width="1120.0" height="47.0" rx="8" fill="#fff0f0" stroke="#f2b8c0" stroke-width="1.2"/>
+<text x="54.0" y="410.0" text-anchor="start" class="cb" style="font-size:12.5px">0.65% 的正确读法：清单中只有 7 个点源的一次 PM10，没有移动源、扬尘、民用源与区域背景。它的用途是判断点源影响的空间方位与量级，不是全域来源归因。</text>
+<line x1="40" y1="461" x2="1160" y2="461" stroke="#d0d7de" stroke-width="1"/>
+<text x="40" y="483" class="ft">课程书版 · L6 配图 1 ｜ 7 点源 96 h 样例实跑，峰值 7.47 μg/m³</text>
+</svg>

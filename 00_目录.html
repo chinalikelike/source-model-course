@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>课程目录 · 大气颗粒物源模型系统课程</title>
+<link rel="stylesheet" href="书版/book.css"></head><body>
+<header class="topbar">
+<div class="brand">大气颗粒物源模型系统课程 <small>书版 · 脱敏公开教学版</small></div>
+<nav>
+<a href="index.html">封面</a>
+<a href="00_目录.html">目录</a>
+<a href="书版/章节/L0_先立骨架.html">从 L0 继续</a>
+</nav></header>
+<div class="toc-wrap">
+  <div class="toc-head">
+    <div><h1>全书目录</h1><p>共 10 章 · 顺序阅读用「上一章 / 下一章」，跳读用下方小节直达或问题索引</p></div>
+    <div class="progress-box"><div class="txt"><b>学习进度</b><span id="pTxt">已学完 1 / 10 章</span></div>
+      <div class="bar"><div class="fill" id="pFill"></div></div>
+      <div class="txt"><span id="pNext">下一章：L0</span><a href="index.html">封面</a></div></div>
+  </div>
+  <div class="filter">
+    <button class="on" data-filter="all">全部章节</button>
+    <button data-filter="seq">只看顺序路径</button>
+    <button data-filter="q">按问题跳读（Q1—Q5）</button>
+    <button data-filter="tools">工具速查入口</button>
+  </div>
+  <div id="qPanel" style="display:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin-bottom:18px">
+    <h3 style="margin:0 0 8px;color:var(--blue)">五项能力验收 → 对应章节</h3>
+    <table style="border-collapse:collapse;width:100%;font-size:13.5px">
+      <tr><th style="background:#f4f6f9;text-align:left;padding:6px 10px;border:1px solid var(--line)">编号</th>
+          <th style="background:#f4f6f9;text-align:left;padding:6px 10px;border:1px solid var(--line)">能力问题</th>
+          <th style="background:#f4f6f9;text-align:left;padding:6px 10px;border:1px solid var(--line)">对应章节</th></tr>
+      <tr><td><b>Q1</b></td><td>三类数据各喂给谁</td><td>L0、L1、L4</td></tr><tr><td><b>Q2</b></td><td>.anl 为何不能直接用</td><td>L1</td></tr><tr><td><b>Q3</b></td><td>MCIP exit 103 五步定位</td><td>L3</td></tr><tr><td><b>Q4</b></td><td>CALPUFF 与 CMAQ-ISAM 何时选谁</td><td>L0、L6</td></tr><tr><td><b>Q5</b></td><td>ISAM 四类标签闭合怎么验</td><td>L5</td></tr>
+    </table>
+  </div>
+  <div id="toolsPanel" style="display:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin-bottom:18px">
+    <h3 style="margin:0 0 8px;color:var(--blue)">随查工具</h3>
+    <div class="badge-links" style="border:none;padding:0;margin:0">
+      <a href="术语缩写速查表.md">术语缩写速查表</a>
+      <a href="常见报错与诊断对照表.md">常见报错与诊断对照表（25 条）</a>
+      <a href="自测题库与答案.md">自测题库与答案</a>
+      <a href="某区案例实操手册.md">案例实操手册</a>
+      <a href="00_课程验收清单.md">课程验收清单</a>
+      <a href="学习计划.md">31 日学习计划</a>
+    </div>
+  </div>
+  <div class="chapters" id="chapters"><article class="chap done" data-ch="L-1" data-days="D0 预备日">
+  <div class="no">L-1<small>D0 预备日</small></div>
+  <div>
+    <h2><a href="书版/章节/L-1_小白起步篇.html">小白起步篇：从空气站的一个读数开始</a></h2>
+    <p class="desc">从 106.0 μg/m³ 这个真实读数起步，建立浓度与单位、六参与组分、一次与二次、两条路线、网格与全链直觉。</p>
+    <div class="tags"><span class="tag">前置：无</span><span class="tag">零基础</span><span class="tag">6 张场景图</span><span class="tag done">已完成</span></div>
+    <div class="sublist"><a href="书版/章节/L-1_小白起步篇.html#sec-1">§1 1. 从一个真实数字开始：106.0 μg/m³</a><a href="书版/章节/L-1_小白起步篇.html#sec-2">§2 2. 空气站到底测了什么</a><a href="书版/章节/L-1_小白起步篇.html#sec-3">§3 3. 为什么「测到 PM2.5」不等于「知道谁排的」</a><a href="书版/章节/L-1_小白起步篇.html#sec-4">§4 4. 两条路线：反推占比，还是正算浓度场</a><a href="书版/章节/L-1_小白起步篇.html#sec-5">§5 5. 近场实跑长什么样：CALPUFF 的 7 根烟囱</a><a href="书版/章节/L-1_小白起步篇.html#sec-6">§6 6. 为什么需要「网格」和「模型」</a><a href="书版/章节/L-1_小白起步篇.html#sec-7">§7 7. 一次完整运行长什么样</a><a href="书版/章节/L-1_小白起步篇.html#sec-8">§8 8. 起步阶段最常见的六处混淆</a><a href="书版/章节/L-1_小白起步篇.html#sec-9">§9 9. 起步自测（进入 L0 前完成）</a></div>
+  </div>
+  <div class="side">
+    <label><input type="checkbox" data-mark="L-1"> 标记已学完</label>
+    <a href="书版/章节/L-1_小白起步篇.html">进入本章 →</a>
+  </div>
+</article><article class="chap current" data-ch="L0" data-days="D1—D3">
+  <div class="no">L0<small>D1—D3</small></div>
+  <div>
+    <h2><a href="书版/章节/L0_先立骨架.html">先立骨架：把几十个缩写放进一张地图</a></h2>
+    <p class="desc">按四层楼把观测事实、过程机理、数值工具、证据与口径分层；建立两条路线、三类数据唯一去向与术语地图。</p>
+    <div class="tags"><span class="tag">前置：L-1</span><span class="tag">框架</span><span class="tag">2 张新图</span><span class="tag now">当前推荐</span></div>
+    <div class="sublist"><a href="书版/章节/L0_先立骨架.html#sec-1">§1 1. 从两个数字之间的距离说起</a><a href="书版/章节/L0_先立骨架.html#sec-2">§2 2. 第一层：观测事实能回答什么、不能回答什么</a><a href="书版/章节/L0_先立骨架.html#sec-3">§3 3. 第二层：过程机理——为什么同一个读数背后有不同故事</a><a href="书版/章节/L0_先立骨架.html#sec-4">§4 4. 第三层：两条答题路线与两套源侧工具</a><a href="书版/章节/L0_先立骨架.html#sec-5">§5 5. 第四层：证据与口径</a><a href="书版/章节/L0_先立骨架.html#sec-6">§6 6. 一张图串起全部缩写</a><a href="书版/章节/L0_先立骨架.html#sec-7">§7 7. 起步阶段最容易混的六件事</a><a href="书版/章节/L0_先立骨架.html#sec-8">§8 8. 动手练习与自测</a></div>
+  </div>
+  <div class="side">
+    <label><input type="checkbox" data-mark="L0"> 标记已学完</label>
+    <a href="书版/章节/L0_先立骨架.html">进入本章 →</a>
+  </div>
+</article><article class="chap" data-ch="L1" data-days="D4—D7">
+  <div class="no">L1<small>D4—D7</small></div>
+  <div>
+    <h2><a href="书版/章节/L1_气象与化学数据源.html">气象与化学数据源：先分清，再下载</a></h2>
+    <p class="desc">GFS / GDAS1 / CAMS 的来源、规格与去向；从 .anl 610 条 + .idx 补 25 类 = 635 条 wrfready 的真实事故。</p>
+    <div class="tags"><span class="tag">前置：L0</span><span class="tag">数据源</span><span class="tag">2 张新图</span><span class="tag">Q1 / Q2</span></div>
+    <div class="sublist"><a href="书版/章节/L1_气象与化学数据源.html#sec-1">§1 1. 一个目录里的四组文件</a><a href="书版/章节/L1_气象与化学数据源.html#sec-2">§2 2. 用「看天气」和「看空气成分」来区分</a><a href="书版/章节/L1_气象与化学数据源.html#sec-3">§3 3. 真实事故：`.anl` 为什么不能直接用</a><a href="书版/章节/L1_气象与化学数据源.html#sec-4">§4 4. 从固定偏移到 `.idx` 动态定位：一次静默故障</a><a href="书版/章节/L1_气象与化学数据源.html#sec-5">§5 5. CAMS 数据要点：不是「下载即用」</a><a href="书版/章节/L1_气象与化学数据源.html#sec-6">§6 6. 原始数据目录清理冻结（必须遵守的纪律）</a><a href="书版/章节/L1_气象与化学数据源.html#sec-7">§7 7. 常见混淆速纠</a><a href="书版/章节/L1_气象与化学数据源.html#sec-8">§8 8. 动手练习与自测</a></div>
+  </div>
+  <div class="side">
+    <label><input type="checkbox" data-mark="L1"> 标记已学完</label>
+    <a href="书版/章节/L1_气象与化学数据源.html">进入本章 →</a>
+  </div>
+</article><article class="chap" data-ch="L2" data-days="D8—D11">
+  <div class="no">L2<small>D8—D11</small></div>
+  <div>
+    <h2><a href="书版/章节/L2_WPS与WRF.html">WPS → WRF：把 GFS 变成三维气象场</a></h2>
+    <p class="desc">三层嵌套与 namelist 逐项解读；域心偏移 180—200 km 事故复盘与 GRIDCRO2D 验收判据。</p>
+    <div class="tags"><span class="tag">前置：L1</span><span class="tag">气象正演</span><span class="tag">2 张新图</span><span class="tag">域心验收</span></div>
+    <div class="sublist"><a href="书版/章节/L2_WPS与WRF.html#sec-1">§1 1. 为什么需要把粗气象变细</a><a href="书版/章节/L2_WPS与WRF.html#sec-2">§2 2. 五步流水线：每一步的输入与输出</a><a href="书版/章节/L2_WPS与WRF.html#sec-3">§3 3. 三层嵌套怎么套：读 `namelist.wps`</a><a href="书版/章节/L2_WPS与WRF.html#sec-4">§4 4. 再读 `namelist.input`</a><a href="书版/章节/L2_WPS与WRF.html#sec-5">§5 5. 域心偏移：跑通了却算错地方</a><a href="书版/章节/L2_WPS与WRF.html#sec-6">§6 6. 查找表与日志：出错时去哪看</a><a href="书版/章节/L2_WPS与WRF.html#sec-7">§7 7. 常见混淆速纠</a><a href="书版/章节/L2_WPS与WRF.html#sec-8">§8 8. 动手练习与自测</a></div>
+  </div>
+  <div class="side">
+    <label><input type="checkbox" data-mark="L2"> 标记已学完</label>
+    <a href="书版/章节/L2_WPS与WRF.html">进入本章 →</a>
+  </div>
+</article><article class="chap" data-ch="L3" data-days="D12—D15">
+  <div class="no">L3<small>D12—D15</small></div>
+  <div>
+    <h2><a href="书版/章节/L3_MCIP.html">MCIP：把 WRF 的天气翻译成 CMAQ 的气象</a></h2>
+    <p class="desc">I/O API 头字段、58×58×34 裁剪与派生量；exit 103 五步定位与独立输出目录清理纪律。</p>
+    <div class="tags"><span class="tag">前置：L2</span><span class="tag">格式转换</span><span class="tag">2 张新图</span><span class="tag">Q3</span></div>
+    <div class="sublist"><a href="书版/章节/L3_MCIP.html#sec-1">§1 1. 为什么 WRF 输出不能直接给 CCTM</a><a href="书版/章节/L3_MCIP.html#sec-2">§2 2. 先认识 I/O API 的头字段</a><a href="书版/章节/L3_MCIP.html#sec-3">§3 3. MCIP 做了什么、产出了什么</a><a href="书版/章节/L3_MCIP.html#sec-4">§4 4. `exit 103` 五步定位</a><a href="书版/章节/L3_MCIP.html#sec-5">§5 5. 与前后章节的衔接</a><a href="书版/章节/L3_MCIP.html#sec-6">§6 6. 常见混淆速纠</a><a href="书版/章节/L3_MCIP.html#sec-7">§7 7. 动手练习与自测</a></div>
+  </div>
+  <div class="side">
+    <label><input type="checkbox" data-mark="L3"> 标记已学完</label>
+    <a href="书版/章节/L3_MCIP.html">进入本章 →</a>
+  </div>
+</article><article class="chap" data-ch="L4" data-days="D16—D19">
+  <div class="no">L4<small>D16—D19</small></div>
+  <div>
+    <h2><a href="书版/章节/L4_ICON_BCON与排放.html">ICON/BCON 与排放清单：化学底色和本地排放从哪来</a></h2>
+    <p class="desc">CAMS 三层技术链与四步加工、239 条映射、空气站六参与 CAMS 的关系、15→29 物种网格化。</p>
+    <div class="tags"><span class="tag">前置：L3</span><span class="tag">化学边界</span><span class="tag">2 张新图</span><span class="tag">口径辨析</span></div>
+    <div class="sublist"><a href="书版/章节/L4_ICON_BCON与排放.html#sec-1">§1 1. 先从一个容易误解的发现开始</a><a href="书版/章节/L4_ICON_BCON与排放.html#sec-2">§2 2. 化学边界靠什么技术产生：三层链条</a><a href="书版/章节/L4_ICON_BCON与排放.html#sec-3">§3 3. 四步加工：从 CAMS 到 ICON/BCON</a><a href="书版/章节/L4_ICON_BCON与排放.html#sec-4">§4 4. CAMS 六参与空气站六参：输入 vs 裁判</a><a href="书版/章节/L4_ICON_BCON与排放.html#sec-5">§5 5. 排放清单怎么变成 EMIS</a><a href="书版/章节/L4_ICON_BCON与排放.html#sec-6">§6 6. 使用边界：为什么 2025 化学评估不进正式结论</a><a href="书版/章节/L4_ICON_BCON与排放.html#sec-7">§7 7. 常见混淆速纠</a><a href="书版/章节/L4_ICON_BCON与排放.html#sec-8">§8 8. 动手练习与自测</a></div>
+  </div>
+  <div class="side">
+    <label><input type="checkbox" data-mark="L4"> 标记已学完</label>
+    <a href="书版/章节/L4_ICON_BCON与排放.html">进入本章 →</a>
+  </div>
+</article><article class="chap" data-ch="L5" data-days="D20—D22">
+  <div class="no">L5<small>D20—D22</small></div>
+  <div>
+    <h2><a href="书版/章节/L5_CCTM与ISAM.html">CCTM 与 ISAM：一个格子里的一小时，以及标签账怎么算平</a></h2>
+    <p class="desc">质量守恒五项收支、CRACMM3 292 物种、ANTH/BCO/ICO/OTH 四类标签与闭合偏差核验。</p>
+    <div class="tags"><span class="tag">前置：L4</span><span class="tag">源解析</span><span class="tag">2 张新图</span><span class="tag">Q5</span></div>
+    <div class="sublist"><a href="书版/章节/L5_CCTM与ISAM.html#sec-1">§1 1. 三路输入汇合之后，CCTM 在算什么</a><a href="书版/章节/L5_CCTM与ISAM.html#sec-2">§2 2. 化学机理 CRACMM3 与 292 个物种</a><a href="书版/章节/L5_CCTM与ISAM.html#sec-3">§3 3. ISAM 四类源标签：把来源拆成四本账</a><a href="书版/章节/L5_CCTM与ISAM.html#sec-4">§4 4. 闭合核验：怎么证明「账算平了」</a><a href="书版/章节/L5_CCTM与ISAM.html#sec-5">§5 5. 标签份额 ≠ PMF 来源占比（必须守住）</a><a href="书版/章节/L5_CCTM与ISAM.html#sec-6">§6 6. 常见混淆速纠</a><a href="书版/章节/L5_CCTM与ISAM.html#sec-7">§7 7. 动手练习与自测</a></div>
+  </div>
+  <div class="side">
+    <label><input type="checkbox" data-mark="L5"> 标记已学完</label>
+    <a href="书版/章节/L5_CCTM与ISAM.html">进入本章 →</a>
+  </div>
+</article><article class="chap" data-ch="L6" data-days="D23—D25">
+  <div class="no">L6<small>D23—D25</small></div>
+  <div>
+    <h2><a href="书版/章节/L6_CALPUFF体系.html">CALPUFF 体系：7 根烟囱的烟团去了哪</a></h2>
+    <p class="desc">拉格朗日烟团与欧拉网格对比、四类源型与烟羽抬升、7 点源 96 h 实跑与 0.65% 的正确读法。</p>
+    <div class="tags"><span class="tag">前置：L0、L5</span><span class="tag">近场模型</span><span class="tag">2 张新图</span><span class="tag">Q4</span></div>
+    <div class="sublist"><a href="书版/章节/L6_CALPUFF体系.html#sec-1">§1 1. 一个具体的问题</a><a href="书版/章节/L6_CALPUFF体系.html#sec-2">§2 2. 拉格朗日烟团 vs 欧拉网格</a><a href="书版/章节/L6_CALPUFF体系.html#sec-3">§3 3. 三段程序各做什么</a><a href="书版/章节/L6_CALPUFF体系.html#sec-4">§4 4. 四类源型与烟羽抬升</a><a href="书版/章节/L6_CALPUFF体系.html#sec-5">§5 5. 样例实跑逐项解读</a><a href="书版/章节/L6_CALPUFF体系.html#sec-6">§6 6. 常见混淆速纠</a><a href="书版/章节/L6_CALPUFF体系.html#sec-7">§7 7. 动手练习与自测</a></div>
+  </div>
+  <div class="side">
+    <label><input type="checkbox" data-mark="L6"> 标记已学完</label>
+    <a href="书版/章节/L6_CALPUFF体系.html">进入本章 →</a>
+  </div>
+</article><article class="chap" data-ch="L7" data-days="D26—D27">
+  <div class="no">L7<small>D26—D27</small></div>
+  <div>
+    <h2><a href="书版/章节/L7_评估核验与迁移.html">评估核验与迁移：模型给了数，凭什么信它</a></h2>
+    <p class="desc">MB/ME/RMSE/R/IOA 逐项讲透、单时次 ICON 的错误示范、四道放行门与跨城市迁移边界。</p>
+    <div class="tags"><span class="tag">前置：L3—L6</span><span class="tag">评估</span><span class="tag">2 张新图</span><span class="tag">放行门</span></div>
+    <div class="sublist"><a href="书版/章节/L7_评估核验与迁移.html#sec-1">§1 1. 先分清「能算」和「能信」</a><a href="书版/章节/L7_评估核验与迁移.html#sec-2">§2 2. 五个指标逐个讲透</a><a href="书版/章节/L7_评估核验与迁移.html#sec-3">§3 3. 一个典型的错误示范：拿 ICON 算 RMSE</a><a href="书版/章节/L7_评估核验与迁移.html#sec-4">§4 4. 从「工程彩排」到「正式结论」的四道门</a><a href="书版/章节/L7_评估核验与迁移.html#sec-5">§5 5. 气象评估与化学评估要分开判定</a><a href="书版/章节/L7_评估核验与迁移.html#sec-6">§6 6. 跨城市迁移边界</a><a href="书版/章节/L7_评估核验与迁移.html#sec-7">§7 7. 常见混淆速纠</a><a href="书版/章节/L7_评估核验与迁移.html#sec-8">§8 8. 动手练习与自测</a></div>
+  </div>
+  <div class="side">
+    <label><input type="checkbox" data-mark="L7"> 标记已学完</label>
+    <a href="书版/章节/L7_评估核验与迁移.html">进入本章 →</a>
+  </div>
+</article><article class="chap" data-ch="L8" data-days="D28—D31">
+  <div class="no">L8<small>D28—D31</small></div>
+  <div>
+    <h2><a href="书版/章节/L8_端到端复盘与考核.html">端到端复盘与考核：把八步全链走成一张检查表</a></h2>
+    <p class="desc">八步验收物、五项能力验收自测、只读观察与独立副本实操路径、结业综合自测。</p>
+    <div class="tags"><span class="tag">前置：L0—L7</span><span class="tag">复盘</span><span class="tag">1 张新图</span><span class="tag">结业考核</span></div>
+    <div class="sublist"><a href="书版/章节/L8_端到端复盘与考核.html#sec-1">§1 1. 一趟 60 小时全链，每一步交什么</a><a href="书版/章节/L8_端到端复盘与考核.html#sec-2">§2 2. 五项能力验收（逐项对照）</a><a href="书版/章节/L8_端到端复盘与考核.html#sec-3">§3 3. 安全的实操路径：只读观察与独立副本</a><a href="书版/章节/L8_端到端复盘与考核.html#sec-4">§4 4. 结业自测（综合）</a><a href="书版/章节/L8_端到端复盘与考核.html#sec-5">§5 5. 结业之后的边界</a></div>
+  </div>
+  <div class="side">
+    <label><input type="checkbox" data-mark="L8"> 标记已学完</label>
+    <a href="书版/章节/L8_端到端复盘与考核.html">进入本章 →</a>
+  </div>
+</article></div>
+</div>
+<script>
+const KEY='smc_book_done_v1';
+function loadDone(){try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))return v;}catch(e){}
+  return ['L-1'];}
+function saveDone(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+function markDone(id,on){const a=loadDone();const i=a.indexOf(id);
+  if(on&&i<0)a.push(id);if(!on&&i>=0)a.splice(i,1);saveDone(a);}
+</script>
+<script>
+const done0=loadDone();
+document.querySelectorAll('[data-mark]').forEach(cb=>{
+  const id=cb.dataset.mark;cb.checked=done0.includes(id);
+  cb.addEventListener('change',()=>{markDone(id,cb.checked);refresh();});
+});
+function refresh(){
+  const d=loadDone();const all=["L-1", "L0", "L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8"];
+  const files={"L-1": "书版/章节/L-1_小白起步篇.html", "L0": "书版/章节/L0_先立骨架.html", "L1": "书版/章节/L1_气象与化学数据源.html", "L2": "书版/章节/L2_WPS与WRF.html", "L3": "书版/章节/L3_MCIP.html", "L4": "书版/章节/L4_ICON_BCON与排放.html", "L5": "书版/章节/L5_CCTM与ISAM.html", "L6": "书版/章节/L6_CALPUFF体系.html", "L7": "书版/章节/L7_评估核验与迁移.html", "L8": "书版/章节/L8_端到端复盘与考核.html"};
+  document.getElementById('pTxt').textContent='已学完 '+d.length+' / '+all.length+' 章';
+  document.getElementById('pFill').style.width=(d.length/all.length*100)+'%';
+  const nxt=all.find(id=>!d.includes(id));
+  document.getElementById('pNext').textContent=nxt?('下一章：'+nxt):'全部完成，可重温任意章节';
+  document.querySelectorAll('[data-ch]').forEach(el=>el.classList.toggle('done',d.includes(el.dataset.ch)));
+}
+refresh();
+document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filter button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  const f=b.dataset.filter;
+  document.getElementById('qPanel').style.display=f==='q'?'block':'none';
+  document.getElementById('toolsPanel').style.display=f==='tools'?'block':'none';
+  document.querySelectorAll('[data-ch]').forEach(el=>{
+    const show=(f==='all')||(f==='seq')||(f==='q'&&['L0','L1','L3','L5','L6'].includes(el.dataset.ch))||(f==='tools'&&['L2','L3','L4','L6','L8'].includes(el.dataset.ch));
+    el.style.display=show?'grid':'none';
+  });
+}));
+</script>
+</body></html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L4 · ICON/BCON 与排放清单：化学底色和本地排放从哪来</title>
+<link rel="stylesheet" href="../book.css"></head><body>
+<header class="topbar">
+<div class="brand">大气颗粒物源模型系统课程 <small>书版 · 脱敏公开教学版</small></div>
+<nav>
+<a href="../../index.html">封面</a>
+<a href="../../00_目录.html">目录</a>
+<a href="L0_先立骨架.html">从 L0 继续</a>
+</nav></header>
+<div class="reader">
+<aside class="sidebar">
+  <h4>本章目录</h4><ol><li><a href="#sec-1">1. 先从一个容易误解的发现开始</a></li><li><a href="#sec-2">2. 化学边界靠什么技术产生：三层链条</a></li><li><a href="#sec-3">3. 四步加工：从 CAMS 到 ICON/BCON</a></li><li><a href="#sec-4">4. CAMS 六参与空气站六参：输入 vs 裁判</a></li><li><a href="#sec-5">5. 排放清单怎么变成 EMIS</a></li><li><a href="#sec-6">6. 使用边界：为什么 2025 化学评估不进正式结论</a></li><li><a href="#sec-7">7. 常见混淆速纠</a></li><li><a href="#sec-8">8. 动手练习与自测</a></li></ol>
+  <h4>全书章节</h4><ul class="all-ch"><li><a class="" href="L-1_小白起步篇.html">L-1 · 小白起步篇</a></li><li><a class="" href="L0_先立骨架.html">L0 · 先立骨架</a></li><li><a class="" href="L1_气象与化学数据源.html">L1 · 气象与化学数据源</a></li><li><a class="" href="L2_WPS与WRF.html">L2 · WPS → WRF</a></li><li><a class="" href="L3_MCIP.html">L3 · MCIP</a></li><li><a class="this" href="L4_ICON_BCON与排放.html">L4 · ICON/BCON 与排放清单</a></li><li><a class="" href="L5_CCTM与ISAM.html">L5 · CCTM 与 ISAM</a></li><li><a class="" href="L6_CALPUFF体系.html">L6 · CALPUFF 体系</a></li><li><a class="" href="L7_评估核验与迁移.html">L7 · 评估核验与迁移</a></li><li><a class="" href="L8_端到端复盘与考核.html">L8 · 端到端复盘与考核</a></li></ul>
+  <p style="font-size:11.5px;color:var(--muted);margin-top:14px">
+  <a href="../../00_目录.html">完整目录</a> · <a href="../../index.html">封面</a><br>
+  <a href="../../术语缩写速查表.md">术语速查</a> · <a href="../../常见报错与诊断对照表.md">报错对照</a></p>
+</aside>
+<main class="chapter">
+  <div class="eyebrow">第 L4 章 ｜ D16—D19 ｜ 前置：L3</div>
+  <h1>L4 · ICON/BCON 与排放清单：化学底色和本地排放从哪来</h1>
+<blockquote>
+<p>学习日：D16—D19 ｜ 前置：L3 ｜ 配套：<code>../图/L4_图1_CAMS到ICONBCON四步加工.svg</code>、<code>../图/L4_图2_排放清单网格化.svg</code>、<code>../../图/图3_烟囱烟团扩散_CALPUFF实跑.png</code>
+本章回答三个具体问题：ICON/BCON 是测出来的还是算出来的？CAMS 里的地面 PM 与空气站六参冲突吗？排放清单怎么变成 EMIS？</p>
+</blockquote>
+<hr />
+<h2 id="sec-1">1. 先从一个容易误解的发现开始</h2>
+<p>打开 CAMS 下载脚本，你会看到它请求了 gas、aero、surface 三组 GRIB，其中 surface 组包含地面 PM₁/₂.₅/₁₀——看起来和空气站六参里的 PM 是同类变量。再打开转换脚本，却发现它只读了 gas 与 aero 两组。</p>
+<p><img alt="CAMS 化学场变成 ICON/BCON 的四步加工" src="../图/L4_图1_CAMS到ICONBCON四步加工.svg" /></p>
+<p>这个细节恰好把三个问题一次讲清：<strong>ICON/BCON 不是测出来的，不是下载即直接用，而且 CAMS 的地面 PM 并没有进入边界条件。</strong></p>
+<hr />
+<h2 id="sec-2">2. 化学边界靠什么技术产生：三层链条</h2>
+<p><strong>第一层 · 观测（真正「测」的部分）</strong>
+- 卫星遥感反演：气溶胶光学厚度 AOD，以及 O₃、CO、NO₂、SO₂ 等柱浓度（Sentinel-5P/TROPOMI、MODIS 等传感器）；
+- 地基观测网络、探空与飞机观测；
+- 火点卫星估算生物质燃烧排放（GFAS），叠加人为源排放清单。</p>
+<p><strong>第二层 · 同化 + 化学传输模式（核心生成环节）</strong>
+- ECMWF 运行 <strong>IFS-COMPO</strong>：在天气预报模式 IFS 中集成大气化学与气溶胶方案，模拟排放注入、三维输送、干湿沉降与化学转化，输出 50 余种化学物种与 7 类气溶胶；
+- 用<strong>数据同化</strong>融合「上一时次预报 + 当前卫星观测」，生成全球一致的分析场，作为每日 00/12 UTC 两次、未来 5 天预报的初值。</p>
+<p>也就是说，观测经同化后被摊到全球格点上，填补了没有仪器覆盖的区域和无法直接观测的物种。ICON/BCON 的源头是<strong>全球格点模式场</strong>，不是任何单台仪器的测量值。</p>
+<p><strong>第三层 · 本项目本地转换</strong>：即下面四步加工，把全球坐标、CAMS 原生物种、3 小时气压层场，变成脱敏目标域 3 km、逐小时、292 物种的 I/O API 初始与边界文件。</p>
+<hr />
+<h2 id="sec-3">3. 四步加工：从 CAMS 到 ICON/BCON</h2>
+<h3>3.1 ① 下载 ADS 全球预报</h3>
+<p><code>scripts/download_cams_icbc.py</code> 从 Copernicus ADS 下载 <code>cams-global-atmospheric-composition-forecasts</code>：范围 20—40°N、100—130°E；8 个气压层（1000—300 hPa）；预报时效 0—48 h、每 3 h 一帧。</p>
+<ul>
+<li>gas 组：O₃、NO、NO₂、CO、SO₂、HCHO、HNO₃、PAN 等；</li>
+<li>aero 组：硫酸盐、硝酸盐、铵盐、黑碳、有机气溶胶、沙尘、海盐的 <code>aermr</code> 混合比；</li>
+<li>surface 组：地面 PM₁/₂.₅/₁₀（<strong>已下载但未参与 ICON/BCON 转换</strong>）。</li>
+</ul>
+<h3>3.2 ② 物种映射与单位换算</h3>
+<p><code>SpecDef_CAMS_to_CRACMM3.csv</code> 共 <strong>239 条映射</strong>：A 直接 16 / B 模态族分配 12 / C 机理默认零值 211。</p>
+<p><code>grib_to_ioapi_cams.py</code> 实际只读 gas 与 aero 两组，做三件事：
+- Lambert 反算（x、y 先除 R=6371200 m）后双线性插值到 3 km 目标网格；缺测值 <code>3.4028e38</code> 置 NaN；
+- 气态 kg/kg → ppmV，气溶胶 kg/kg → μg/m³，密度取 MCIP <code>METCRO3D</code> 域平均 <code>DENS</code>，不用理想气体近似；
+- 输出含 <code>PRES</code> 的 3 h 浓度场。</p>
+<blockquote>
+<p>关键核对：<code>aermr</code> 编号必须按 <code>long_name</code> 核对，全球预报与 EAC4 再分析编号不同。实测 <code>aermr09</code>=亲水黑碳、<code>aermr10</code>=疏水黑碳、<code>aermr07/08</code>=亲疏水有机质、<code>aermr16/17</code>=细/粗硝酸盐、<code>aermr18</code>=铵盐、<code>aermr04</code>=细尘、<code>aermr01</code>=海盐。</p>
+</blockquote>
+<h3>3.3 ③ 补物种与逐小时插值</h3>
+<ul>
+<li><code>fill_cracmm3_species.py</code> 按 benchmark ICON 的 <strong>292 物种全集</strong>对齐，未映射填 0；</li>
+<li><code>fix_ioapi_header.py</code> 修补 <code>NLAYS</code>/<code>VGLVLS</code>/<code>GDNAM</code>/<code>VAR-LIST</code> 等头字段；</li>
+<li><code>hourly_iconbc.py</code> 线性时间插值到逐小时 <code>TSTEP=10000</code>（3 h → 1 h，49 个有效时刻 → 61 小时）；</li>
+<li><code>NH₃</code> 给 0.1 ppb 清洁背景，以免 CKSUMMER 在 <code>NR_CKSUM=0</code> 时误判 NaN。</li>
+</ul>
+<h3>3.4 ④ 官方程序重网格</h3>
+<p><code>run_icon_bcon.csh</code>（脱敏脚本名）调用 CMAQ v6.0 官方 <code>ICON_v6.exe</code> / <code>BCON_v6.exe</code>，<code>ICON_TYPE=regrid</code>、<code>BCON_TYPE=regrid</code>，以 <code>MCIP/METCRO3D.nc</code> 与 <code>METBDY3D.nc</code> 为目标网格与边界，做水平与垂直重网格。</p>
+<p>最终产物：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th style="text-align: right;">时次</th>
+<th>含义</th>
+<th style="text-align: right;">样例 O₃</th>
+<th>ISAM 对应标签</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ICON_MOUQU3KM.nc</code></td>
+<td style="text-align: right;">1 时次 × 34 层 × 246 变量</td>
+<td>模拟起始时刻域内三维浓度</td>
+<td style="text-align: right;">0.04553 ppmV</td>
+<td><code>ICO</code></td>
+</tr>
+<tr>
+<td><code>BCON_MOUQU3KM.nc</code></td>
+<td style="text-align: right;">60 时次 × 34 层 × 246 变量</td>
+<td>四条边界逐时流入浓度</td>
+<td style="text-align: right;">0.04966 ppmV</td>
+<td><code>BCO</code></td>
+</tr>
+</tbody>
+</table>
+<p>两者来自<strong>同一份 CAMS 转换浓度场</strong>，只是抽取位置不同（域内初始 vs 边界时间序列）。</p>
+<hr />
+<h2 id="sec-4">4. CAMS 六参与空气站六参：输入 vs 裁判</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>CAMS 化学场（→ ICON/BCON）</th>
+<th>空气站六参</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本质</td>
+<td>全球化学传输模式的<strong>预报场</strong></td>
+<td>地面监测站的<strong>实测值</strong></td>
+</tr>
+<tr>
+<td>角色</td>
+<td>模型的初始/边界条件（外部驱动）</td>
+<td>评估基准、报告统计主口径数据</td>
+</tr>
+<tr>
+<td>空间</td>
+<td>20—40°N / 100—130°E 粗网格、8 气压层 → 重网格到 58×58@3 km 的域内起点与四条边界</td>
+<td>单点地面值，代表站点周边局地实况</td>
+</tr>
+<tr>
+<td>时间</td>
+<td>3 h 原始 → 线性插值到逐小时</td>
+<td>逐小时 / 日均实测</td>
+</tr>
+<tr>
+<td>流向</td>
+<td>CAMS → ICON/BCON → CCTM</td>
+<td>观测 → MB/ME/RMSE/R/IOA 评估、达标统计、PMF 辅助核对；<strong>不喂给 CCTM</strong></td>
+</tr>
+</tbody>
+</table>
+<p>在 CMAQ 框架里，空气站那一点的模拟浓度 ≈ <strong>边界/初始输入（CAMS）+ 本地排放 + 气象输送 + 化学反应 − 沉降</strong>。CAMS 只提供第一项，空气站观测用来检验四项加起来的总结果。两者是「输入 vs 检验」，不存在同口径竞争，数值对不上是正常且可解释的。</p>
+<p><strong>口径纪律</strong>：不得把 CAMS 浓度当空气站实测写进报告统计；不得用空气站六参反推或替换 IC/BC（既会把本地污染误当区域背景抬高边界，也构成用观测造输入的循环论证）。按项目约定，站外两处参考监测点逐时六参的用途为模型独立验证与分来向背景基线，不充当 IC/BC。</p>
+<hr />
+<h2 id="sec-5">5. 排放清单怎么变成 EMIS</h2>
+<p><img alt="排放清单网格化：从台账到 29 物种 EMIS" src="../图/L4_图2_排放清单网格化.svg" /></p>
+<p>化学边界管「外面吹进来什么」，排放清单管「本地排了什么」。局方清单通常按企业/设备给出年度或日均排放量、坐标与排放高度，分为 15 个粗类别，不能直接进入化学机理。转换成 EMIS 需要三步：</p>
+<ol>
+<li><strong>空间匹配</strong>：把企业坐标落到 58×58 网格，点源按烟囱高度分层注入，面源按地表层分配；</li>
+<li><strong>时间分配</strong>：按行业活动规律把年/日总量拆到逐小时；</li>
+<li><strong>物种细化</strong>：粗类别拆为 CRACMM3 的 <strong>29 个物种</strong>，其中 <strong>VOC 分种 84.29%、卤代烃 15.7%</strong>（按披露口径保留），输出 I/O API 格式 <code>EMIS STREAM(S)</code> 供 CCTM 读取。</li>
+</ol>
+<p>排放清单是源模型最大的不确定性来源之一：清单缺口会直接低估模拟浓度。这也再次说明，报告中的占比主口径由 PMF 给出，源模型只提供空间与过程佐证。</p>
+<hr />
+<h2 id="sec-6">6. 使用边界：为什么 2025 化学评估不进正式结论</h2>
+<p>这套 IC/BC 为 2026-12 技术链路验证准备；2025 四季彩排沿用它属于<strong>占位</strong>，排放也沿用同一占位口径。因此：</p>
+<ul>
+<li><strong>2025 化学评估仅作工程彩排</strong>，不进正式报告结论；</li>
+<li><strong>2025 真实 GFS 驱动的气象性能评估与长周期运行工程验证可采信</strong>；</li>
+<li>2026 正式建模必须使用对应时段的真实边界与真实排放，并以空气站观测的性能评估达标为放行条件。</li>
+</ul>
+<hr />
+<h2 id="sec-7">7. 常见混淆速纠</h2>
+<table>
+<thead>
+<tr>
+<th>混淆</th>
+<th>正确口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「ICON/BCON 是空气站测出来的」</td>
+<td>由 CAMS 全球化学模式预报经映射、插值、重网格计算得到</td>
+</tr>
+<tr>
+<td>「CAMS 有地面 PM，所以直接填进 ICON」</td>
+<td>surface 组已下载但未参与转换；ICON/BCON 来自 gas + aero</td>
+</tr>
+<tr>
+<td>「CAMS 与空气站六参打架」</td>
+<td>前者是区域背景模式场，后者是局地点实测，角色是输入与检验</td>
+</tr>
+<tr>
+<td>「EAC4 的 aermr 编号可直接套用」</td>
+<td>全球预报编号不同，必须按 <code>long_name</code> 核对</td>
+</tr>
+<tr>
+<td>「292 物种都能从 CAMS 映射得到」</td>
+<td>239 条映射中含 211 条机理默认零值；未映射物种填 0</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="sec-8">8. 动手练习与自测</h2>
+<p><strong>练习（只读）</strong></p>
+<ol>
+<li>只读查看 <code>data/cams_icbc/SpecDef_CAMS_to_CRACMM3.csv</code>，数一数 A/B/C 三类映射各多少条。</li>
+<li>用只读方式打开 <code>ICON_MOUQU3KM.nc</code> 与 <code>BCON_MOUQU3KM.nc</code> 的头部，比较 <code>SDATE/STIME/TSTEP/NLAYS</code> 与变量数。</li>
+<li>对照 <code>grib_to_ioapi_cams.py</code> 的文件读取行，确认 surface 组是否被读入。</li>
+</ol>
+<p><strong>自测（先口答，再展开答案）</strong></p>
+<ol>
+<li>ICON/BCON 是「测」出来的还是「算」出来的？说出从观测到最终文件的三层链条。</li>
+<li>CAMS 中地面 PM 与空气站六参冲突吗？两者是什么关系？</li>
+<li>239 条映射、292 物种对齐、3 h→1 h 插值分别解决什么问题？</li>
+<li>为什么 2025 化学评估只作工程彩排？</li>
+</ol>
+<details>
+<summary>参考答案</summary>
+
+1. 是算出来的。卫星反演/地基观测/火点排放 → ECMWF IFS-COMPO 同化与化学传输预报 → ADS 下载后经 239 条物种映射、Lambert 反算与双线性插值、DENS 单位换算、292 物种对齐、3 h→1 h 插值、ICON_v6/BCON_v6 重网格生成最终文件。
+2. 不冲突，但不是同一类数据。CAMS 是粗网格区域背景模式场（输入），空气站是单点实测（裁判），差异由评估指标量化；不得互相替代或用观测反推 IC/BC。
+3. 239 条映射解决 CAMS 物种到 CRACMM3 物种的对应；292 对齐保证与 benchmark 变量清单一致；3 h→1 h 插值满足 CCTM 逐小时 TSTEP=10000。
+4. 2025 四季彩排沿用 2026-12 的 IC/BC 与排放占位，输入不代表该时段真实边界与排放，故化学结果仅作流程验证，不进正式结论。
+
+</details>
+
+<blockquote>
+<p>下一章进入 <strong>L5 · CCTM 与 ISAM</strong>：气象、边界、排放三路汇合后，模型在一个 3 km 格子里究竟算什么，ISAM 四类标签又怎样证明账算平了。</p>
+</blockquote>
+  <div class="pager"><a href="L3_MCIP.html"><span>← 上一章</span>L3 · MCIP</a><a href="L5_CCTM与ISAM.html" style="text-align:right"><span>下一章 →</span>L5 · CCTM 与 ISAM</a></div>
+  <div class="mark-done"><button id="doneBtn" type="button">标记本章已学完</button></div>
+</main>
+</div>
+<div class="foot-note">大气颗粒物源模型系统课程 · 书版脱敏公开教学版 ｜ 样例数值仅作方法教学，不进正式报告结论</div>
+<script>
+const KEY='smc_book_done_v1';
+function loadDone(){try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))return v;}catch(e){}
+  return ['L-1'];}
+function saveDone(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+function markDone(id,on){const a=loadDone();const i=a.indexOf(id);
+  if(on&&i<0)a.push(id);if(!on&&i>=0)a.splice(i,1);saveDone(a);}
+</script>
+<script>
+(function(){const id='L4';const btn=document.getElementById('doneBtn');
+  function sync(){btn.textContent=loadDone().includes(id)?'✓ 已学完（点击取消）':'标记本章已学完';}
+  sync();btn.addEventListener('click',()=>{const on=!loadDone().includes(id);markDone(id,on);sync();});
+})();
+</script>
+</body></html>

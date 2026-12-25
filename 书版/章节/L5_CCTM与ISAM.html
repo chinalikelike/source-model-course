@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L5 · CCTM 与 ISAM：一个格子里的一小时，以及标签账怎么算平</title>
+<link rel="stylesheet" href="../book.css"></head><body>
+<header class="topbar">
+<div class="brand">大气颗粒物源模型系统课程 <small>书版 · 脱敏公开教学版</small></div>
+<nav>
+<a href="../../index.html">封面</a>
+<a href="../../00_目录.html">目录</a>
+<a href="L0_先立骨架.html">从 L0 继续</a>
+</nav></header>
+<div class="reader">
+<aside class="sidebar">
+  <h4>本章目录</h4><ol><li><a href="#sec-1">1. 三路输入汇合之后，CCTM 在算什么</a></li><li><a href="#sec-2">2. 化学机理 CRACMM3 与 292 个物种</a></li><li><a href="#sec-3">3. ISAM 四类源标签：把来源拆成四本账</a></li><li><a href="#sec-4">4. 闭合核验：怎么证明「账算平了」</a></li><li><a href="#sec-5">5. 标签份额 ≠ PMF 来源占比（必须守住）</a></li><li><a href="#sec-6">6. 常见混淆速纠</a></li><li><a href="#sec-7">7. 动手练习与自测</a></li></ol>
+  <h4>全书章节</h4><ul class="all-ch"><li><a class="" href="L-1_小白起步篇.html">L-1 · 小白起步篇</a></li><li><a class="" href="L0_先立骨架.html">L0 · 先立骨架</a></li><li><a class="" href="L1_气象与化学数据源.html">L1 · 气象与化学数据源</a></li><li><a class="" href="L2_WPS与WRF.html">L2 · WPS → WRF</a></li><li><a class="" href="L3_MCIP.html">L3 · MCIP</a></li><li><a class="" href="L4_ICON_BCON与排放.html">L4 · ICON/BCON 与排放清单</a></li><li><a class="this" href="L5_CCTM与ISAM.html">L5 · CCTM 与 ISAM</a></li><li><a class="" href="L6_CALPUFF体系.html">L6 · CALPUFF 体系</a></li><li><a class="" href="L7_评估核验与迁移.html">L7 · 评估核验与迁移</a></li><li><a class="" href="L8_端到端复盘与考核.html">L8 · 端到端复盘与考核</a></li></ul>
+  <p style="font-size:11.5px;color:var(--muted);margin-top:14px">
+  <a href="../../00_目录.html">完整目录</a> · <a href="../../index.html">封面</a><br>
+  <a href="../../术语缩写速查表.md">术语速查</a> · <a href="../../常见报错与诊断对照表.md">报错对照</a></p>
+</aside>
+<main class="chapter">
+  <div class="eyebrow">第 L5 章 ｜ D20—D22 ｜ 前置：L4</div>
+  <h1>L5 · CCTM 与 ISAM：一个格子里的一小时，以及标签账怎么算平</h1>
+<blockquote>
+<p>学习日：D20—D22 ｜ 前置：L4 ｜ 配套：<code>../图/L5_图1_一个格子里的一小时.svg</code>、<code>../图/L5_图2_ISAM四类标签与闭合.svg</code>、<code>../../图/图6_60小时全链过关_样例时间线.svg</code>
+本章把前面三条输入线汇合起来，讲清 CCTM 求解什么、ISAM 给什么标签，以及闭合偏差为什么是核验关键。</p>
+</blockquote>
+<hr />
+<h2 id="sec-1">1. 三路输入汇合之后，CCTM 在算什么</h2>
+<p>到 L4 为止，三条输入已经齐备：MCIP 的逐时三维气象场、ICON/BCON 的化学底色、EMIS 的本地小时排放。它们一起进入 CCTM（CMAQ 化学传输模型）。</p>
+<p><img alt="一个格子里的一小时：CCTM 的质量守恒五项收支" src="../图/L5_图1_一个格子里的一小时.svg" /></p>
+<p>把目光固定在一个 3 km × 3 km 的格子里，看它的一小时：</p>
+<table>
+<thead>
+<tr>
+<th>收支项</th>
+<th>数据来源</th>
+<th>在做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>排放注入</td>
+<td>EMIS</td>
+<td>本地点源、面源、移动源按小时注入对应网格与高度</td>
+</tr>
+<tr>
+<td>平流与扩散</td>
+<td>MCIP 风场</td>
+<td>风把污染物从上游带到下游，湍流使其混合稀释</td>
+</tr>
+<tr>
+<td>化学反应</td>
+<td>CRACMM3 机理</td>
+<td>NOx/VOCs/O₃ 光化学，生成二次硫酸盐、硝酸盐与二次有机气溶胶</td>
+</tr>
+<tr>
+<td>干湿沉降</td>
+<td>MCIP + 机理</td>
+<td>颗粒与气体沉降到地面或被降水清除</td>
+</tr>
+<tr>
+<td>初始与边界底色</td>
+<td>ICON / BCON</td>
+<td>t=0 域内已有浓度 + 四条边界逐时流入</td>
+</tr>
+</tbody>
+</table>
+<p><strong>核心理解</strong>：空气站测到的一小时浓度 ≈ 初始/边界输入 + 本地排放 + 气象输送 + 化学反应 − 沉降。CAMS 只提供第一项，空气站观测用来检验全部项加起来的结果。</p>
+<hr />
+<h2 id="sec-2">2. 化学机理 CRACMM3 与 292 个物种</h2>
+<p>CCTM 不是把污染物当成一个总数来搬运，而是同时解算 292 个化学物种的输送与转化。CRACMM3 机理负责描述：</p>
+<ul>
+<li><strong>无机化学</strong>：NO—NO₂—O₃ 光化学循环、SO₂ 氧化为硫酸盐、NOx 转化为硝酸盐与铵盐；</li>
+<li><strong>有机化学</strong>：VOCs 氧化生成二次有机气溶胶（SOA），不同 VOC 物种的产率不同，这正是 L4 要把 15 个粗类别细分为 29 个物种的原因；</li>
+<li><strong>气粒分配</strong>：气体在颗粒物表面上凝结或挥发，影响 PM₂.₅ 的二次组分。</li>
+</ul>
+<p>样例运行为 <strong>8 MPI 进程、60 小时</strong>，输出 <strong>59 小时逐时 <code>ACONC</code> / <code>SA_ACONC</code>，零 NaN/Inf</strong>。零 NaN/Inf 是基本的数值稳定性判据：出现 NaN 通常意味着输入缺测、头字段错误或化学机理某物种初值异常（L4 中给 <code>NH₃</code> 0.1 ppb 清洁背景，正是为了防止 CKSUMMER 在 <code>NR_CKSUM=0</code> 时误判 NaN）。</p>
+<hr />
+<h2 id="sec-3">3. ISAM 四类源标签：把来源拆成四本账</h2>
+<p>ISAM（Integrated Source Apportionment Method）在 CCTM 求解的同时，给每一份浓度贴上「来自哪里」的标签：</p>
+<p><img alt="ISAM 四类标签与闭合核验" src="../图/L5_图2_ISAM四类标签与闭合.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>标签</th>
+<th>全称与含义</th>
+<th>对应输入</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ANTH</code></td>
+<td>人为源排放</td>
+<td>EMIS</td>
+<td>域内人为排放贡献，是减排情景分析最直接对应的部分</td>
+</tr>
+<tr>
+<td><code>BCO</code></td>
+<td>边界流入</td>
+<td>BCON</td>
+<td>模拟期间从四条边界进入的区域传输</td>
+</tr>
+<tr>
+<td><code>ICO</code></td>
+<td>初始场</td>
+<td>ICON</td>
+<td>模拟起始时刻已存在于域内的浓度</td>
+</tr>
+<tr>
+<td><code>OTH</code></td>
+<td>其他</td>
+<td>其余项</td>
+<td>保持总账闭合的剩余贡献</td>
+</tr>
+</tbody>
+</table>
+<p>四类标签输出在 <code>SA_ACONC</code> 中，总浓度输出在 <code>ACONC</code> 中。</p>
+<hr />
+<h2 id="sec-4">4. 闭合核验：怎么证明「账算平了」</h2>
+<p>闭合核验的做法很直接：对每个时次、每个网格、每个物种，把 <code>SA_ACONC</code> 的四类标签浓度相加，与 <code>ACONC</code> 的总浓度比较，计算相对偏差。</p>
+<p>样例核验结果：</p>
+<table>
+<thead>
+<tr>
+<th>物种</th>
+<th style="text-align: right;">四类标签闭合偏差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O₃</td>
+<td style="text-align: right;">0.0000%</td>
+</tr>
+<tr>
+<td>NO₂</td>
+<td style="text-align: right;">0.0000%</td>
+</tr>
+<tr>
+<td>一次 PM</td>
+<td style="text-align: right;">−0.0159%</td>
+</tr>
+</tbody>
+</table>
+<p>偏差量级 <strong>≤ 0.016%</strong>，说明标签账目自洽，可以进一步用于过程分析。若闭合偏差明显偏大，应先检查标签配置、输出文件配对与物种清单，而不是直接引用份额。</p>
+<hr />
+<h2 id="sec-5">5. 标签份额 ≠ PMF 来源占比（必须守住）</h2>
+<p>这是最容易越界的一步：</p>
+<ul>
+<li>ISAM 的四类标签按「人为 / 边界 / 初始 / 其他」划分，回答的是<strong>区域传输与二次来源的过程归属</strong>；</li>
+<li>PMF 的占比按「移动源 / 工业源 / 民用源 / 扬尘」划分，回答的是<strong>各类源占 PM₂.₅ 百分之几</strong>；</li>
+<li>两者划分维度、输入数据与量纲解释都不同，不能把 <code>ANTH</code> 改写成「本地人为源占比」去替换 PMF 的行业结果。</li>
+</ul>
+<p><strong>口径纪律（再次强调）</strong>：源模型提供空间方位、过程证据与不确定性边界，<strong>不替换 PMF 给出的来源占比主口径</strong>。样例中 2025 化学评估沿用占位 IC/BC 与排放，因此仅作工程彩排，不进正式报告结论。</p>
+<hr />
+<h2 id="sec-6">6. 常见混淆速纠</h2>
+<table>
+<thead>
+<tr>
+<th>混淆</th>
+<th>正确口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「ISAM 的 ANTH 就是工业+移动源的百分比」</td>
+<td>ANTH 是域内人为排放总标签，不按行业细分，也不替换 PMF</td>
+</tr>
+<tr>
+<td>「BCO 大就说明本地排放不重要」</td>
+<td>BCO 表示边界流入，受区域背景与气象来向影响，需结合时段与观测判断</td>
+</tr>
+<tr>
+<td>「跑完有 ACONC 就算成功」</td>
+<td>还要核对 59 h 零 NaN/Inf、ISAM 四类闭合偏差与观测性能评估</td>
+</tr>
+<tr>
+<td>「PM₂.₅ 在 ICON 里有一个总量变量可直接对比」</td>
+<td>ICON 无 PM₂.₅/PM₁₀ 总量变量，需由 ASO4/ANO3/ANH4/AEC/APOC 等组分按模态汇总，口径另行确认</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="sec-7">7. 动手练习与自测</h2>
+<p><strong>练习（只读）</strong></p>
+<ol>
+<li>只读查看 <code>cctm_out/</code> 中 <code>ACONC</code> 与 <code>SA_ACONC</code> 的文件头，确认时次、层数、变量数与 <code>TSTEP=10000</code>。</li>
+<li>查看 <code>isam_control</code> 配置文件中四类标签的定义与输出设置。</li>
+<li>浏览诊断脚本 <code>scripts/diag_cctm.py</code>（脱敏通用名）的闭合核验逻辑，找出四类标签求和与相对偏差的计算位置。</li>
+</ol>
+<p><strong>自测（先口答，再展开答案）</strong></p>
+<ol>
+<li>CCTM 在一个格子里的一小时要算哪五项收支？</li>
+<li><code>ANTH / BCO / ICO / OTH</code> 分别对应什么输入？</li>
+<li>ISAM 四类标签闭合怎么验证？样例偏差是多少？（总验收 Q5）</li>
+<li>为什么 ISAM 标签份额不能替换 PMF 来源占比？</li>
+</ol>
+<details>
+<summary>参考答案</summary>
+
+1. 排放注入、平流与扩散、化学反应、干湿沉降、初始/边界底色。
+2. ANTH 对应 EMIS 域内人为排放；BCO 对应 BCON 边界流入；ICO 对应 ICON 初始场；OTH 为其余项以保持闭合。
+3. 逐时逐格将 SA_ACONC 四类标签之和与 ACONC 总量比较，算相对偏差；样例 O₃/NO₂ 0.0000%、一次 PM −0.0159%（≤0.016%）。
+4. 划分维度不同：ISAM 按人为/边界/初始/其他追踪过程，PMF 按行业给占比主口径；源模型只作空间与过程佐证，不替换 PMF。
+
+</details>
+
+<blockquote>
+<p>下一章进入 <strong>L6 · CALPUFF 体系</strong>：换一套思路，看近场少数高架点源的烟团怎样随风移动，以及什么时候该选 CALPUFF、什么时候该选 CMAQ-ISAM。</p>
+</blockquote>
+  <div class="pager"><a href="L4_ICON_BCON与排放.html"><span>← 上一章</span>L4 · ICON/BCON 与排放清单</a><a href="L6_CALPUFF体系.html" style="text-align:right"><span>下一章 →</span>L6 · CALPUFF 体系</a></div>
+  <div class="mark-done"><button id="doneBtn" type="button">标记本章已学完</button></div>
+</main>
+</div>
+<div class="foot-note">大气颗粒物源模型系统课程 · 书版脱敏公开教学版 ｜ 样例数值仅作方法教学，不进正式报告结论</div>
+<script>
+const KEY='smc_book_done_v1';
+function loadDone(){try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))return v;}catch(e){}
+  return ['L-1'];}
+function saveDone(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+function markDone(id,on){const a=loadDone();const i=a.indexOf(id);
+  if(on&&i<0)a.push(id);if(!on&&i>=0)a.splice(i,1);saveDone(a);}
+</script>
+<script>
+(function(){const id='L5';const btn=document.getElementById('doneBtn');
+  function sync(){btn.textContent=loadDone().includes(id)?'✓ 已学完（点击取消）':'标记本章已学完';}
+  sync();btn.addEventListener('click',()=>{const on=!loadDone().includes(id);markDone(id,on);sync();});
+})();
+</script>
+</body></html>

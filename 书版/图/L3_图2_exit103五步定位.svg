@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 689" width="1200" height="689">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#0b4f8a"/></marker>
+</defs>
+<style>
+    text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+    .tt{font-size:21px;font-weight:700;fill:#0b4f8a}
+    .st{font-size:12.5px;fill:#57606a}
+    .bt{font-size:14px;font-weight:700;fill:#1f2328}
+    .bl{font-size:12px;font-weight:700}
+    .b{font-size:12px;fill:#1f2328}
+    .cb{font-size:12.5px;font-weight:600}
+    .al{font-size:10.5px;font-weight:600;fill:#0b4f8a}
+    .tag{font-size:10.5px;font-weight:700;fill:#57606a}
+    .ft{font-size:10.5px;fill:#57606a}
+    </style>
+<rect x="0" y="0" width="1200" height="689" fill="#ffffff"/>
+<rect x="0" y="0" width="1200" height="96" fill="#0b4f8a"/>
+<rect x="0" y="92" width="1200" height="4" fill="#d29922"/>
+<text x="40" y="44" class="tt" fill="#ffffff">L3 · MCIP exit 103：按顺序排查的五步</text>
+<text x="40" y="72" class="st" fill="#dbe9f8">看到退出码 103 不要盲目重跑，逐步核对路径、网格、时间与目录</text>
+<rect x="40.0" y="118.0" width="112.0" height="26.0" rx="13" fill="#fff0f0" stroke="#f2b8c0" stroke-width="1"/>
+<text x="96.0" y="136.0" text-anchor="middle" class="bl" style="font-size:12px">五步定位</text>
+<rect x="40.0" y="152.0" width="1120.0" height="64.0" rx="8" fill="#eaf2fb" stroke="#b9d4f2" stroke-width="1.3"/>
+<rect x="40.0" y="152.0" width="4.0" height="64.0" rx="2" fill="#0b4f8a" stroke="#0b4f8a" stroke-width="0"/>
+<text x="53.0" y="176.0" text-anchor="start" class="bt" style="font-size:14px">① 看 MCIP 日志末尾</text>
+<text x="53.0" y="198.0" text-anchor="start" class="b" style="font-size:12.0px">先定位第一条 ERROR / FATAL，区分是读不到文件还是维度不匹配</text>
+<rect x="40.0" y="236.0" width="1120.0" height="64.0" rx="8" fill="#eaf2fb" stroke="#b9d4f2" stroke-width="1.3"/>
+<rect x="40.0" y="236.0" width="4.0" height="64.0" rx="2" fill="#0b4f8a" stroke="#0b4f8a" stroke-width="0"/>
+<text x="53.0" y="260.0" text-anchor="start" class="bt" style="font-size:14px">② 查 GRIDDESC 与 XORIG</text>
+<text x="53.0" y="282.0" text-anchor="start" class="b" style="font-size:12.0px">确认投影、原点与分辨率一致；XORIG=-87000 为样例修正后值</text>
+<rect x="40.0" y="320.0" width="1120.0" height="64.0" rx="8" fill="#fff4e2" stroke="#f0cfa0" stroke-width="1.3"/>
+<rect x="40.0" y="320.0" width="4.0" height="64.0" rx="2" fill="#8a4b08" stroke="#8a4b08" stroke-width="0"/>
+<text x="53.0" y="344.0" text-anchor="start" class="bt" style="font-size:14px">③ 查 GRIDCRO2D 受体点</text>
+<text x="53.0" y="366.0" text-anchor="start" class="b" style="font-size:12.0px">确认受体点落在 d03 域内；域心偏移是最高频根因</text>
+<rect x="40.0" y="404.0" width="1120.0" height="64.0" rx="8" fill="#e8f6f0" stroke="#a8dcc8" stroke-width="1.3"/>
+<rect x="40.0" y="404.0" width="4.0" height="64.0" rx="2" fill="#0f6b4f" stroke="#0f6b4f" stroke-width="0"/>
+<text x="53.0" y="428.0" text-anchor="start" class="bt" style="font-size:14px">④ 查时间轴与输入帧</text>
+<text x="53.0" y="450.0" text-anchor="start" class="b" style="font-size:12.0px">wrfout 61 帧 → MCIP 从 01:00 起 60 时次；缺帧会中途退出</text>
+<rect x="40.0" y="488.0" width="1120.0" height="64.0" rx="8" fill="#fff0f0" stroke="#f2b8c0" stroke-width="1.3"/>
+<rect x="40.0" y="488.0" width="4.0" height="64.0" rx="2" fill="#a40e26" stroke="#a40e26" stroke-width="0"/>
+<text x="53.0" y="512.0" text-anchor="start" class="bt" style="font-size:14px">⑤ 只清独立输出目录</text>
+<text x="53.0" y="534.0" text-anchor="start" class="b" style="font-size:12.0px">仅清理 MCIP 独立输出目录中的旧 .nc，不得泛化到原始数据目录</text>
+<rect x="40.0" y="572.0" width="1120.0" height="47.0" rx="8" fill="#fff0f0" stroke="#f2b8c0" stroke-width="1.2"/>
+<text x="54.0" y="594.0" text-anchor="start" class="cb" style="font-size:12.5px">纪律：独立输出目录清理与原始数据目录清理是两回事。原始数据目录清理冻结，禁止删除、移动或覆盖性清理；不得为修 MCIP 而动它。</text>
+<line x1="40" y1="645" x2="1160" y2="645" stroke="#d0d7de" stroke-width="1"/>
+<text x="40" y="667" class="ft">课程书版 · L3 配图 2 ｜ 对应五项能力验收 Q3</text>
+</svg>

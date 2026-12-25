@@ -1,6 +1,6 @@
 <svg viewBox="0 0 1400 800" width="1400" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>一次污染与二次污染：某区样例场景示意</title>
-<desc>以某区街道、砖瓦厂高架源、机动车、空气监测站与太阳光化学反应构成样例场景，区分一次排放与二次生成，并给出 2025 年某区 PMF 主口径来源占比（项目专属）。</desc>
+<desc>以某区街道、窑炉类高架点源、机动车、空气监测站与太阳光化学反应构成样例场景，区分一次排放与二次生成，并给出 2025 年某区 PMF 主口径来源占比（项目专属）。</desc>
 <style>
 text{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
 .tt{font-size:20px;font-weight:600;fill:#1f2328}
@@ -95,12 +95,12 @@ text{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
 <text class="d1" x="90" y="542">NOx / CO / VOCs / 一次颗粒</text>
 <text class="d2" x="90" y="562">早晚高峰信号明显</text>
 
-<!-- 砖瓦厂烟囱 -->
+<!-- 窑炉类点源烟囱 -->
 <rect x="466" y="404" width="18" height="90" fill="#8c959f" stroke="#57606a"/>
 <rect x="462" y="400" width="26" height="8" fill="#57606a"/>
 <rect x="440" y="452" width="70" height="42" fill="#e2e8f0" stroke="#8c959f"/>
 <text class="bo" x="420" y="522">高架工业点源</text>
-<text class="d1" x="420" y="542">3 座砖瓦隧道窑 + 4 家工业源</text>
+<text class="d1" x="420" y="542">3 座窑炉类高架点源 + 4 家工业源</text>
 <text class="d2" x="420" y="562">CALPUFF 实跑 7 点源 4.915 g/s</text>
 
 <!-- 扬尘与民用 -->

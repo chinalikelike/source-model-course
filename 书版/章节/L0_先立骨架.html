@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L0 · 先立骨架：把几十个缩写放进一张地图</title>
+<link rel="stylesheet" href="../book.css"></head><body>
+<header class="topbar">
+<div class="brand">大气颗粒物源模型系统课程 <small>书版 · 脱敏公开教学版</small></div>
+<nav>
+<a href="../../index.html">封面</a>
+<a href="../../00_目录.html">目录</a>
+<a href="L0_先立骨架.html">从 L0 继续</a>
+</nav></header>
+<div class="reader">
+<aside class="sidebar">
+  <h4>本章目录</h4><ol><li><a href="#sec-1">1. 从两个数字之间的距离说起</a></li><li><a href="#sec-2">2. 第一层：观测事实能回答什么、不能回答什么</a></li><li><a href="#sec-3">3. 第二层：过程机理——为什么同一个读数背后有不同故事</a></li><li><a href="#sec-4">4. 第三层：两条答题路线与两套源侧工具</a></li><li><a href="#sec-5">5. 第四层：证据与口径</a></li><li><a href="#sec-6">6. 一张图串起全部缩写</a></li><li><a href="#sec-7">7. 起步阶段最容易混的六件事</a></li><li><a href="#sec-8">8. 动手练习与自测</a></li></ol>
+  <h4>全书章节</h4><ul class="all-ch"><li><a class="" href="L-1_小白起步篇.html">L-1 · 小白起步篇</a></li><li><a class="this" href="L0_先立骨架.html">L0 · 先立骨架</a></li><li><a class="" href="L1_气象与化学数据源.html">L1 · 气象与化学数据源</a></li><li><a class="" href="L2_WPS与WRF.html">L2 · WPS → WRF</a></li><li><a class="" href="L3_MCIP.html">L3 · MCIP</a></li><li><a class="" href="L4_ICON_BCON与排放.html">L4 · ICON/BCON 与排放清单</a></li><li><a class="" href="L5_CCTM与ISAM.html">L5 · CCTM 与 ISAM</a></li><li><a class="" href="L6_CALPUFF体系.html">L6 · CALPUFF 体系</a></li><li><a class="" href="L7_评估核验与迁移.html">L7 · 评估核验与迁移</a></li><li><a class="" href="L8_端到端复盘与考核.html">L8 · 端到端复盘与考核</a></li></ul>
+  <p style="font-size:11.5px;color:var(--muted);margin-top:14px">
+  <a href="../../00_目录.html">完整目录</a> · <a href="../../index.html">封面</a><br>
+  <a href="../../术语缩写速查表.md">术语速查</a> · <a href="../../常见报错与诊断对照表.md">报错对照</a></p>
+</aside>
+<main class="chapter">
+  <div class="eyebrow">第 L0 章 ｜ D1—D3 ｜ 前置：L-1</div>
+  <h1>L0 · 先立骨架：把几十个缩写放进一张地图</h1>
+<blockquote>
+<p>学习日：D1—D3 ｜ 前置：L-1（已完成）｜ 配套：<code>../图/L0_图1_课程四层楼.svg</code>、<code>../图/L0_图2_三种数据三条去向.svg</code>、<code>../../L0_2.3_全链缩写地图.svg</code>
+本章不敲命令、不记参数。只做一件事：把后面要遇到的所有名字，放进有上下游、有分工、有边界的固定格子。</p>
+</blockquote>
+<hr />
+<h2 id="sec-1">1. 从两个数字之间的距离说起</h2>
+<p>在 L-1 里，你已经认识了空气站读数上的 <strong>106.0 μg/m³</strong>（2025-02-13 PM₂.₅ 日均），也见过来源解析给出的 <strong>移动源 41.2%、工业源 26.9%、民用源 18.9%、扬尘 13.0%</strong>。</p>
+<p>这两个数字之间，隔着整整一门课：</p>
+<p><img alt="课程四层楼：从空气站读数到来源结论" src="../图/L0_图1_课程四层楼.svg" /></p>
+<ul>
+<li>第一层是<strong>观测事实</strong>：空气站测到多少，含哪些化学组分；</li>
+<li>第二层是<strong>过程机理</strong>：一次排放、二次生成、气象输送、边界层起伏，使浓度逐小时变化；</li>
+<li>第三层是<strong>数值工具</strong>：受体侧从浓度反推占比，源侧从排放与气象正算浓度场；</li>
+<li>第四层是<strong>证据与口径</strong>：模型算出来的东西凭什么能信，哪些能写进正式结论，哪些不能。</li>
+</ul>
+<p>以前觉得混乱，不是因为某一条命令难，而是因为把 <strong>数据产品（GFS/GDAS1/CAMS）、预处理工具（WPS/MCIP）、求解器（WRF/CCTM/CALPUFF）、溯源方法（ISAM/PSCF-CWT）、统计反演（PMF/CMB）</strong> 平铺成了一张并列清单。它们并不并列，分处不同的层与不同的上下游。</p>
+<hr />
+<h2 id="sec-2">2. 第一层：观测事实能回答什么、不能回答什么</h2>
+<p>回到 L-1 的图 1 与图 4：空气站逐小时给出常规六参（PM₂.₅、PM₁₀、SO₂、NO₂、O₃、CO），组分站另对滤膜做约 40 个物种的化学分析。</p>
+<table>
+<thead>
+<tr>
+<th>观测量</th>
+<th>能回答</th>
+<th>不能回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>常规六参</td>
+<td>空气有多脏、是否达标、一天里怎么起伏</td>
+<td>这些颗粒是谁排的</td>
+</tr>
+<tr>
+<td>化学组分（OC/EC/离子/金属）</td>
+<td>颗粒的化学指纹是什么</td>
+<td>单靠成分表就能定位某台设备</td>
+</tr>
+<tr>
+<td>PM₂.₅ 总量</td>
+<td>作为 PMF 的总变量核对因子分解结果</td>
+<td>直接参与因子分解（不参与）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键区分先立住</strong>：观测是「成绩单」，不是「责任认定书」。从成绩单到责任认定，有两条逻辑完全不同的路线。</p>
+<hr />
+<h2 id="sec-3">3. 第二层：过程机理——为什么同一个读数背后有不同故事</h2>
+<p>L-1 图 2 里同时画了机动车、窑炉类点源、扬尘、区域背景与太阳光化学，它们对应两类污染：</p>
+<ol>
+<li><strong>一次污染</strong>：污染源直接排出的颗粒与气体，能指到具体道路或烟囱；</li>
+<li><strong>二次污染</strong>：SO₂、NOx、VOCs 进入大气后，在光照与氧化剂作用下生成的硫酸盐、硝酸盐、二次有机气溶胶，烟囱口并不存在，无法指到单根烟囱。</li>
+</ol>
+<p>再看 L-1 图 1 的 2025-02-13：上午 PM₂.₅ 升到 124 μg/m³，午后 O₃ 升到 117 μg/m³ 而 PM₂.₅ 逐步回落。这说明浓度起伏由<strong>排放、气象输送、化学转化、边界层变化</strong>共同决定。要拆开这些过程，就需要第三层的工具。</p>
+<hr />
+<h2 id="sec-4">4. 第三层：两条答题路线与两套源侧工具</h2>
+<h3>4.1 受体侧与源侧的分工</h3>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>受体侧（PMF / CMB）</th>
+<th>源侧（CALPUFF 系 / CMAQ-ISAM 系）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逻辑方向</td>
+<td>从监测站浓度反推来源（逆问题）</td>
+<td>从排放与气象正算浓度场（正问题）</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>受体点化学组分 +（CMB）源成分谱</td>
+<td>排放清单 + 气象场（+ 化学机制与化学边界）</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>各类源占比（<strong>%</strong>）</td>
+<td>时空浓度场（<strong>μg/m³ / ppmV</strong>）与源标签份额</td>
+</tr>
+<tr>
+<td>不依赖</td>
+<td>不需要气象与排放清单</td>
+<td>不需要受体化学（输出可与观测比对）</td>
+</tr>
+<tr>
+<td>主要不确定性</td>
+<td>源谱代表性、共线性因子的可解释性</td>
+<td>排放清单、气象场、化学机制与边界</td>
+</tr>
+<tr>
+<td>在报告中的位置</td>
+<td><strong>主口径</strong>：所有「占比 %」来自这里</td>
+<td>三处佐证：空间格局、二次来源、不确定性边界</td>
+</tr>
+</tbody>
+</table>
+<p><strong>口径纪律</strong>：受体法回答「是多少」，源模型回答「从哪儿来、怎么来的、能信多少」。源模型的 μg/m³ 不替换、不「修正」PMF 的百分比；两者不一致时写清原因，不互相取代。</p>
+<h3>4.2 两套源侧工具各自解决什么问题</h3>
+<ul>
+<li><strong>CALPUFF 系</strong>（CALMET → CALPUFF → CALPOST）：拉格朗日非定常高斯烟团，逐源可分辨，适合 0.1—100 km、小时到数天，回答「少数高架点源、烟囱抬升、静稳小风与复杂地形下的影响方位与量级」。</li>
+<li><strong>CMAQ-ISAM 系</strong>（WRF → MCIP → ICON/BCON → CCTM → ISAM）：三维欧拉网格化学传输加源示踪标签，适合城市到区域、多天到季节与全年，回答「区域传输、二次硫酸盐/硝酸盐/O₃ 的前体归属、按类别或区域给标签份额、减排情景」。</li>
+</ul>
+<blockquote>
+<p><strong>判断口诀</strong>：问「哪根烟囱」，用 CALPUFF；问「二次盐归根是谁、区域传输占多少」，用 CMAQ-ISAM；问「各类源占 PM₂.₅ 百分之几」，始终回到 PMF。</p>
+</blockquote>
+<h3>4.3 三种数据、三条去向</h3>
+<p><img alt="三种数据三条去向：不可互换的输入纪律" src="../图/L0_图2_三种数据三条去向.svg" /></p>
+<p>这张图是后续所有诊断的第一判据：</p>
+<ul>
+<li><strong>GFS</strong> 只驱动 WRF；</li>
+<li><strong>GDAS1</strong> 只驱动 HYSPLIT 后向轨迹，再做 PSCF/CWT 空间统计；</li>
+<li><strong>CAMS</strong> 是化学场，只用于生成 ICON/BCON；</li>
+<li><strong>空气站六参</strong>只用于模型独立验证与分来向背景基线，不喂给 CCTM，也不用于反推 IC/BC。</li>
+</ul>
+<hr />
+<h2 id="sec-5">5. 第四层：证据与口径</h2>
+<p>模型跑完不等于可以写结论。第四层要过四道门：受体点在域内、时间与单位配对、性能评估达标、初始/边界与排放都不是占位数据。这四道门在 L7 会逐项展开，在 L8 做总复盘。</p>
+<p>先把结论边界刻在脑子里：<strong>样例个例的 2025 化学评估因 IC/BC 与排放沿用占位，只作工程彩排，不进正式报告结论；2025 真实 GFS 驱动的气象性能评估与长周期运行工程验证可采信。</strong></p>
+<hr />
+<h2 id="sec-6">6. 一张图串起全部缩写</h2>
+<p><img alt="全链缩写地图：四条泳道串联 46 个缩写与格式字段" src="../../L0_2.3_全链缩写地图.svg" /></p>
+<p>读图顺序：① 受体侧主口径 → ② 三条数据入口在 CCTM+ISAM 汇合、输出仅作空间佐证 → ③ GDAS1 轨迹统计 → ④ CALPUFF 近场逐源演示。</p>
+<p>缩写不按字母背，按链路分五组记：</p>
+<table>
+<thead>
+<tr>
+<th>组别</th>
+<th>术语</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据格式</td>
+<td>GRIB2、<code>.idx</code>、netCDF、I/O API、TSTEP、VGLVLS、GDNAM、VAR-LIST</td>
+</tr>
+<tr>
+<td>气象链</td>
+<td>GFS、GDAS1、WPS、geogrid、ungrib、metgrid、WRF、real.exe、MCIP、PBL、DENS</td>
+</tr>
+<tr>
+<td>化学链</td>
+<td>CAMS、CCTM、CRACMM3、ICON、BCON、EMIS STREAM(S)、ISAM、ANTH/BCO/ICO/OTH、ACONC/SA_ACONC</td>
+</tr>
+<tr>
+<td>近场链</td>
+<td>CALMET、CALPUFF、CALPOST、MREG、IPRTU、烟团（puff）、烟羽抬升</td>
+</tr>
+<tr>
+<td>受体侧</td>
+<td>PMF、CMB、HYSPLIT、PSCF、CWT、CPF、MDL</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="sec-7">7. 起步阶段最容易混的六件事</h2>
+<table>
+<thead>
+<tr>
+<th>混淆</th>
+<th>正确口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「PMF 和 CMAQ-ISAM 都是算来源占比的」</td>
+<td>PMF 给行业占比主口径；ISAM 给 ANTH/BCO/ICO/OTH 四类标签份额，两者量纲与划分方式不同</td>
+</tr>
+<tr>
+<td>「CALPUFF 比 CMAQ 简单，所以能替代 CMAQ」</td>
+<td>CALPUFF 不计算二次光化学与区域网格化学，适用问题不同</td>
+</tr>
+<tr>
+<td>「GFS 里也有 O₃，能当 CAMS 用」</td>
+<td>GFS 是气象场，不含 O₃ 与气溶胶浓度场</td>
+</tr>
+<tr>
+<td>「GDAS1 分辨率粗，但也能驱动 WRF 试试」</td>
+<td>去向唯一：GDAS1 只给 HYSPLIT，不驱动 WRF</td>
+</tr>
+<tr>
+<td>「模型输出 μg/m³，换算一下就是 PMF 的 %」</td>
+<td>二者是不同问题的解，不可换算替代</td>
+</tr>
+<tr>
+<td>「CAMS 有地面 PM，可以直接当观测」</td>
+<td>CAMS 是模式预报场；样例中 surface 组甚至未进入 ICON/BCON</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="sec-8">8. 动手练习与自测</h2>
+<p><strong>练习（只读，不碰任何运行脚本）</strong></p>
+<ol>
+<li>对照 <code>../图/L0_图1_课程四层楼.svg</code>，用纸笔默写四层各放哪些名字。</li>
+<li>打开 <code>../../L0_2.3_全链缩写地图.svg</code>，从左向右指读三条数据入口，说出每条最终落在哪个框。</li>
+</ol>
+<p><strong>自测（先口答，再展开答案）</strong></p>
+<ol>
+<li>PMF 给的是什么量？CALPUFF 给的是什么量？为何不能把后者换算成前者？</li>
+<li>GFS、GDAS1、CAMS 分别服务哪条链路？空气站六参的角色是什么？</li>
+<li>一个高架窑炉点源群对监测站的小时影响、某区二次硫酸盐归根于本地还是外地、各类源占 PM₂.₅ 百分之几，三问各选哪个方法？</li>
+</ol>
+<details>
+<summary>参考答案</summary>
+
+1. PMF 输出各类源对受体浓度的贡献比例（%），是来源占比主口径；CALPUFF 输出特定点源在时空上造成的浓度场（μg/m³），只覆盖清单内点源的一次影响，不含移动源、扬尘、二次转化与区域背景，因此不构成占比，不能换算替代。
+2. GFS → WRF（经 WPS/MCIP）；GDAS1 → HYSPLIT 后向轨迹；CAMS → ICON/BCON；空气站六参 → 模型独立验证与分来向背景基线，不充当 IC/BC。
+3. 高架窑炉点源群小时影响用 CALPUFF；二次硫酸盐本地/外地归属用 CMAQ-ISAM；各类源占比用 PMF。
+
+</details>
+
+<p><strong>通过标准</strong>：三题均能准确作答，且能独立画出包含 12 个核心缩写的全链图，并标明「不替换 PMF 主口径」的边界。</p>
+<blockquote>
+<p>下一章进入 <strong>L1 · 气象与化学数据源</strong>：先弄清 GFS、GDAS1、CAMS 到底是什么，再解开「下载了 GFS 为什么还不能直接跑 WPS」这个真实事故。</p>
+</blockquote>
+  <div class="pager"><a href="L-1_小白起步篇.html"><span>← 上一章</span>L-1 · 小白起步篇</a><a href="L1_气象与化学数据源.html" style="text-align:right"><span>下一章 →</span>L1 · 气象与化学数据源</a></div>
+  <div class="mark-done"><button id="doneBtn" type="button">标记本章已学完</button></div>
+</main>
+</div>
+<div class="foot-note">大气颗粒物源模型系统课程 · 书版脱敏公开教学版 ｜ 样例数值仅作方法教学，不进正式报告结论</div>
+<script>
+const KEY='smc_book_done_v1';
+function loadDone(){try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))return v;}catch(e){}
+  return ['L-1'];}
+function saveDone(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+function markDone(id,on){const a=loadDone();const i=a.indexOf(id);
+  if(on&&i<0)a.push(id);if(!on&&i>=0)a.splice(i,1);saveDone(a);}
+</script>
+<script>
+(function(){const id='L0';const btn=document.getElementById('doneBtn');
+  function sync(){btn.textContent=loadDone().includes(id)?'✓ 已学完（点击取消）':'标记本章已学完';}
+  sync();btn.addEventListener('click',()=>{const on=!loadDone().includes(id);markDone(id,on);sync();});
+})();
+</script>
+</body></html>
