@@ -18,11 +18,11 @@ CHAPTERS = [
     dict(id="L-1", no="L-1", title="小白起步篇：从空气站的一个读数开始",
          src=None, out="L-1_小白起步篇.html", days="D0 预备日", prereq="无",
          summary="从 106.0 μg/m³ 这个真实读数起步，建立浓度与单位、六参与组分、一次与二次、两条路线、网格与全链直觉。",
-         tags=["零基础", "6 张场景图", "已完成"]),
+         tags=["零基础", "6 张场景图"]),
     dict(id="L0", no="L0", title="先立骨架：把几十个缩写放进一张地图",
          src="L0_先立骨架.md", out="L0_先立骨架.html", days="D1—D3", prereq="L-1",
          summary="按四层楼把观测事实、过程机理、数值工具、证据与口径分层；建立两条路线、三类数据唯一去向与术语地图。",
-         tags=["框架", "2 张新图", "当前推荐"]),
+         tags=["框架", "2 张新图"]),
     dict(id="L1", no="L1", title="气象与化学数据源：先分清，再下载",
          src="L1_气象与化学数据源.md", out="L1_气象与化学数据源.html", days="D4—D7", prereq="L0",
          summary="GFS / GDAS1 / CAMS 的来源、规格与去向；从 .anl 610 条 + .idx 补 25 类 = 635 条 wrfready 的真实事故。",
@@ -94,7 +94,7 @@ def topbar(active="cover"):
 <nav>
 <a href="{'../../index.html' if active=='chapter' else 'index.html'}">封面</a>
 <a href="{'../../00_目录.html' if active=='chapter' else '00_目录.html'}">目录</a>
-<a href="{'L0_先立骨架.html' if active=='chapter' else '书版/章节/L0_先立骨架.html'}">从 L0 继续</a>
+<a href="{'L-1_小白起步篇.html' if active=='chapter' else '书版/章节/L-1_小白起步篇.html'}">开始阅读</a>
 </nav></header>"""
 
 
@@ -110,9 +110,6 @@ function markDone(id,on){const a=loadDone();const i=a.indexOf(id);
 
 
 def build_cover():
-    stats = [("10", "章（L-1—L8）"), ("17", "张书版新图"), ("6", "张样例场景图"),
-             ("5", "项能力验收"), ("31", "个学习日")]
-    stat_html = "".join(f'<div class="stat"><b>{n}</b><span>{t}</span></div>' for n, t in stats)
     page = f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -126,42 +123,39 @@ def build_cover():
     <div class="rule"></div>
     <p class="sub">从空气站的一个读数出发，逐级建立观测、机理、工具与口径的完整体系</p>
     <div>
-      <span class="badge">L-1 至 L8</span>
-      <span class="badge">图文详版</span>
-      <span class="badge">脱敏公开版</span>
+      <span class="badge">第 1 版</span>
+      <span class="badge">脱敏公开教学版</span>
     </div>
     <div class="meta">GFS / GDAS1 / CAMS<br>WPS → WRF → MCIP → ICON/BCON → CCTM → ISAM<br>CALPUFF · PMF / CMB · 评估核验</div>
-    <div class="foot">系统学习 · 顺序可通读 · 按问题可跳读<br>版本 2026-12 · 某区脱敏教学样例</div>
+    <div class="foot">2026 年 12 月 · 某区脱敏教学样例</div>
   </div>
-  <div class="cover-info">
-    <h2>像一本书一样，从头读，或按需翻</h2>
-    <p class="lead">你已经完成 L-1 小白起步篇。接下来每章都按同一标准展开：先看真实场景图，再逐层解释概念，配脱敏样例数字、误区辨析、练习与自测答案。</p>
-    <div class="stats">{stat_html}</div>
-    <div class="routes">
-      <div class="route"><h3>① 顺序通读（推荐）</h3><p>L-1 → L0 → L1 → … → L8，按 31 个学习日逐章推进，每章末有「上一章 / 下一章」与自测。</p></div>
-      <div class="route"><h3>② 按问题跳读</h3><p>带着具体疑问直接翻对应章节：数据从哪来、网格怎么定、边界怎么算、模型准不准、结论能不能写。</p></div>
-      <div class="route"><h3>③ 按验收目标跳读</h3><p>Q1—Q5 五项能力验收各自标出对应章节；目录页可按章节、按问题、按工具速查切换。</p></div>
-    </div>
+  <div class="titlepage">
+    <div class="kicker">TITLE PAGE · 书名页</div>
+    <h2>大气颗粒物源模型系统课程</h2>
+    <p class="subtitle">从空气站的一个读数出发，逐级建立观测、机理、工具与口径的完整体系</p>
+
+    <h3>内容提要</h3>
+    <p>本书以某区脱敏教学样例贯穿全链，自空气质量监测读数起步，依次讲述数据源辨识、WPS/WRF 气象正演、MCIP 格式转换、CAMS 化学边界与排放清单、CCTM/ISAM 标签源解析、CALPUFF 近场扩散，以及模型评估与结论放行口径。全书共 10 章，配 17 张书版插图与 6 张样例场景图，按 31 个学习日组织，支持顺序通读与按问题检索。</p>
+
+    <h3>版本记录</h3>
+    <table class="imprint">
+      <tr><th>版次</th><td>第 1 版</td></tr>
+      <tr><th>修订年月</th><td>2026 年 12 月</td></tr>
+      <tr><th>版本性质</th><td>脱敏公开教学版</td></tr>
+      <tr><th>篇幅</th><td>10 章（L-1—L8）· 23 张配图 · 31 个学习日</td></tr>
+      <tr><th>配套资料</th><td>学习计划、案例实操手册、术语缩写速查表、常见报错与诊断对照表、自测题库与答案</td></tr>
+    </table>
+
+    <h3>使用说明</h3>
+    <div class="notice">全书由脱敏教学样例整理，地名、坐标与本机路径已移除，空间图采用相对空气站的距离（km）。样例数值仅用于方法教学与流程演示，不代表任何行政区实测结论；2025 化学评估因 IC/BC 与排放占位仅作工程彩排，不进入正式报告结论。</div>
+
     <div class="cta">
-      <a class="btn" id="continueBtn" href="书版/章节/L0_先立骨架.html">从 L0 继续学习</a>
-      <a class="btn ghost" href="00_目录.html">打开完整目录</a>
-      <a class="btn ghost" href="书版/章节/L-1_小白起步篇.html">回看 L-1 小白篇</a>
+      <a class="btn" href="书版/章节/L-1_小白起步篇.html">开始阅读</a>
+      <a class="btn ghost" href="00_目录.html">全书目录</a>
     </div>
-    <div class="notice"><b>阅读前必读：</b>全书由脱敏教学样例整理，地名、坐标与本机路径已移除，空间图采用相对空气站的距离（km）。样例数值仅用于方法教学与流程演示，不代表任何行政区实测结论；2025 化学评估因 IC/BC 与排放占位仅作工程彩排，不进正式报告结论。</div>
   </div>
 </div>
-<div class="foot-note">配套：<a href="README.md">README</a> · <a href="学习计划.md">学习计划</a> · <a href="某区案例实操手册.md">实操手册</a> · <a href="自测题库与答案.md">自测题库</a> · <a href="常见报错与诊断对照表.md">报错对照表</a></div>
-{common_js()}
-<script>
-(function(){{const done=loadDone();
-  const list={json.dumps([c["id"] for c in CHAPTERS], ensure_ascii=False)};
-  const files={json.dumps({c["id"]: "书版/章节/"+c["out"] for c in CHAPTERS}, ensure_ascii=False)};
-  let first=list.find(id=>!done.includes(id));
-  if(!first)first='L8';
-  const b=document.getElementById('continueBtn');
-  b.href=files[first];b.textContent=(first==='L8'&&done.includes('L8'))?'重温 L8 结业复盘':'从 '+first+' 继续学习';
-}})();
-</script>
+<div class="foot-note">配套资料：<a href="README.md">README</a> · <a href="学习计划.md">学习计划</a> · <a href="某区案例实操手册.md">实操手册</a> · <a href="自测题库与答案.md">自测题库</a> · <a href="常见报错与诊断对照表.md">报错对照表</a></div>
 </body></html>"""
     (ROOT / "index.html").write_text(page, encoding="utf-8")
 
@@ -170,10 +164,10 @@ def build_toc(all_subs):
     items = []
     for i, c in enumerate(CHAPTERS):
         subs = all_subs[c["id"]]
-        tags = "".join(f'<span class="tag{" done" if t=="已完成" else (" now" if t=="当前推荐" else "")}">{html.escape(t)}</span>' for t in c["tags"])
+        tags = "".join(f'<span class="tag">{html.escape(t)}</span>' for t in c["tags"])
         sub_html = "".join(f'<a href="书版/章节/{c["out"]}#{a}">§{k} {html.escape(t)}</a>'
                            for k, (a, t) in enumerate(subs, 1))
-        cls = " done" if c["id"] == "L-1" else (" current" if c["id"] == "L0" else "")
+        cls = ""
         items.append(f"""<article class="chap{cls}" data-ch="{c['id']}" data-days="{c['days']}">
   <div class="no">{html.escape(c['no'])}<small>{html.escape(c['days'])}</small></div>
   <div>
