@@ -1,0 +1,148 @@
+<svg viewBox="0 0 1400 800" width="1400" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>一次污染与二次污染：某区样例场景示意</title>
+<desc>以某区街道、砖瓦厂高架源、机动车、空气监测站与太阳光化学反应构成样例场景，区分一次排放与二次生成，并给出 2025 年某区 PMF 主口径来源占比（项目专属）。</desc>
+<style>
+text{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.tt{font-size:20px;font-weight:600;fill:#1f2328}
+.ts{font-size:12px;fill:#57606a}
+.lbl{font-size:14px;font-weight:600;fill:#1f2328}
+.bt{font-size:13px;font-weight:600;fill:#0b4f8a}
+.bo{font-size:13px;font-weight:600;fill:#8a4b08}
+.bg{font-size:13px;font-weight:600;fill:#0f6b4f}
+.br{font-size:13px;font-weight:600;fill:#a40e26}
+.d1{font-size:11px;fill:#334155}
+.d2{font-size:11px;fill:#57606a}
+.arr{stroke:#8c959f;stroke-width:1.8;fill:none;marker-end:url(#ah)}
+.arrb{stroke:#4c7dd0;stroke-width:2;fill:none;marker-end:url(#ahb)}
+.arro{stroke:#d29922;stroke-width:2;fill:none;marker-end:url(#aho)}
+.arrg{stroke:#2f8f6b;stroke-width:2;fill:none;marker-end:url(#ahg)}
+.puff{fill:#f5d9a8;stroke:#d29922;stroke-width:1;opacity:0.85}
+</style>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-linecap="round"/>
+</marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#4c7dd0" stroke-width="1.6" stroke-linecap="round"/>
+</marker>
+<marker id="aho" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#d29922" stroke-width="1.6" stroke-linecap="round"/>
+</marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#2f8f6b" stroke-width="1.6" stroke-linecap="round"/>
+</marker>
+</defs>
+
+<text class="tt" x="40" y="38">一次污染与二次污染：某区样例场景示意</text>
+<text class="ts" x="1360" y="38" text-anchor="end">L-1 小白起步 · 概念场景图（非浓度等值线）</text>
+<line x1="40" y1="54" x2="1360" y2="54" stroke="#d0d7de"/>
+
+<!-- 天空 -->
+<rect x="40" y="68" width="1320" height="300" rx="10" fill="#eef6ff" stroke="#c8d9f5"/>
+<!-- 太阳与光化学 -->
+<circle cx="1210" cy="128" r="26" fill="#ffd666" stroke="#d29922" stroke-width="1.5"/>
+<line x1="1210" y1="86" x2="1210" y2="94" stroke="#d29922" stroke-width="2"/>
+<line x1="1210" y1="162" x2="1210" y2="170" stroke="#d29922" stroke-width="2"/>
+<line x1="1168" y1="128" x2="1176" y2="128" stroke="#d29922" stroke-width="2"/>
+<line x1="1244" y1="128" x2="1252" y2="128" stroke="#d29922" stroke-width="2"/>
+<line x1="1180" y1="98" x2="1186" y2="104" stroke="#d29922" stroke-width="2"/>
+<line x1="1234" y1="152" x2="1240" y2="158" stroke="#d29922" stroke-width="2"/>
+<text class="bo" x="1168" y="192" text-anchor="middle">太阳辐射驱动光化学反应</text>
+
+<!-- 区域背景输入 -->
+<rect x="64" y="96" width="290" height="92" rx="8" fill="#ffffff" stroke="#4c7dd0"/>
+<text class="bt" x="80" y="120">区域传输 · 域外背景</text>
+<text class="d1" x="80" y="142">CAMS 全球化学场 → ICON/BCON</text>
+<text class="d1" x="80" y="164">风把上风方向的污染物带进某区</text>
+<line class="arrb" x1="358" y1="142" x2="446" y2="142"/>
+<text class="d2" x="402" y="132" text-anchor="middle">输入边界</text>
+
+<!-- 二次生成气泡 -->
+<rect x="456" y="96" width="670" height="150" rx="10" fill="#ffffff" stroke="#2f8f6b" stroke-width="1.2"/>
+<text class="bg" x="474" y="122">二次粒子：气态前体在大气中反应生成，不是从烟囱直接排出</text>
+<rect x="474" y="138" width="200" height="86" rx="6" fill="#eaf7f1" stroke="#2f8f6b"/>
+<text class="d1" x="488" y="162">SO₂（气态）</text>
+<text class="d1" x="488" y="186">↓ 氧化 + 氨中和</text>
+<text class="bg" x="488" y="210">硫酸盐（二次 PM）</text>
+<rect x="690" y="138" width="200" height="86" rx="6" fill="#eaf7f1" stroke="#2f8f6b"/>
+<text class="d1" x="704" y="162">NOx（气态）</text>
+<text class="d1" x="704" y="186">↓ 光化学反应</text>
+<text class="bg" x="704" y="210">硝酸盐 + O₃</text>
+<rect x="906" y="138" width="202" height="86" rx="6" fill="#eaf7f1" stroke="#2f8f6b"/>
+<text class="d1" x="920" y="162">VOCs（气态）</text>
+<text class="d1" x="920" y="186">↓ 氧化缩合</text>
+<text class="bg" x="920" y="210">二次有机气溶胶</text>
+
+<!-- 烟团（从烟囱升起并向下风飘） -->
+<ellipse class="puff" cx="520" cy="336" rx="22" ry="14"/>
+<ellipse class="puff" cx="560" cy="310" rx="30" ry="18"/>
+<ellipse class="puff" cx="610" cy="282" rx="36" ry="20"/>
+<ellipse class="puff" cx="668" cy="258" rx="40" ry="22"/>
+<text class="d2" x="668" y="250" text-anchor="middle">烟羽抬升与扩散（CALPUFF 烟团）</text>
+<path class="arro" d="M540 300 Q610 250 690 246"/>
+
+<!-- 地面 -->
+<rect x="40" y="368" width="1320" height="214" rx="10" fill="#f2f7f2" stroke="#cfe0d2"/>
+<line x1="60" y1="496" x2="1340" y2="496" stroke="#a8b8a8" stroke-width="2"/>
+<text class="lbl" x="60" y="392">地表排放源与受体（某区实景要素）</text>
+
+<!-- 机动车 -->
+<rect x="100" y="452" width="88" height="32" rx="6" fill="#4c7dd0" stroke="#0b4f8a"/>
+<rect x="118" y="438" width="48" height="16" rx="4" fill="#c8d9f5" stroke="#0b4f8a"/>
+<circle cx="122" cy="486" r="8" fill="#57606a"/>
+<circle cx="168" cy="486" r="8" fill="#57606a"/>
+<text class="bt" x="90" y="522">机动车尾气</text>
+<text class="d1" x="90" y="542">NOx / CO / VOCs / 一次颗粒</text>
+<text class="d2" x="90" y="562">早晚高峰信号明显</text>
+
+<!-- 砖瓦厂烟囱 -->
+<rect x="466" y="404" width="18" height="90" fill="#8c959f" stroke="#57606a"/>
+<rect x="462" y="400" width="26" height="8" fill="#57606a"/>
+<rect x="440" y="452" width="70" height="42" fill="#e2e8f0" stroke="#8c959f"/>
+<text class="bo" x="420" y="522">高架工业点源</text>
+<text class="d1" x="420" y="542">3 座砖瓦隧道窑 + 4 家工业源</text>
+<text class="d2" x="420" y="562">CALPUFF 实跑 7 点源 4.915 g/s</text>
+
+<!-- 扬尘与民用 -->
+<rect x="760" y="458" width="72" height="36" fill="#f5d9a8" stroke="#d29922"/>
+<text class="bo" x="740" y="522">扬尘与生活源</text>
+<text class="d1" x="740" y="542">施工 / 道路扬尘 / 餐饮 / 民用</text>
+<text class="d2" x="740" y="562">按典型日变化与经纬度落网格</text>
+
+<!-- 空气站 -->
+<rect x="1130" y="428" width="108" height="66" rx="5" fill="#ffffff" stroke="#cf222e" stroke-width="1.5"/>
+<rect x="1150" y="408" width="10" height="22" fill="#cf222e"/>
+<circle cx="1155" cy="406" r="6" fill="#cf222e"/>
+<text class="br" x="1138" y="453">空气监测站</text>
+<text class="d1" x="1138" y="476">六参逐小时实测</text>
+<text class="d2" x="1138" y="522">PM2.5 / PM10 / SO2</text>
+<text class="d2" x="1138" y="540">NO2 / O3 / CO</text>
+<text class="d2" x="1138" y="558">这是「实测真值」，不是模型输入</text>
+<line class="arr" x1="1030" y1="452" x2="1124" y2="452"/>
+
+<!-- 底部：概念对照 + 真实占比 -->
+<rect x="40" y="598" width="520" height="168" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text class="lbl" x="58" y="624">两条判读概念，不要混为一谈</text>
+<text class="bt" x="58" y="652">一次污染</text>
+<text class="d1" x="140" y="652">污染源直接排出的颗粒与气体，能指到具体烟囱或道路</text>
+<text class="bg" x="58" y="682">二次污染</text>
+<text class="d1" x="140" y="682">SO₂、NOx、VOCs 在大气中反应生成的颗粒，无法指到单根烟囱</text>
+<text class="br" x="58" y="714">来源占比的主口径来自受体侧 PMF；源模型只做空间佐证，不替换占比。</text>
+<text class="d2" x="58" y="744">2025-02-13 样例日变化见「图1_监测站的一天_样例观测.png」。</text>
+
+<rect x="580" y="598" width="780" height="168" rx="10" fill="#f8fbff" stroke="#4c7dd0"/>
+<text class="lbl" x="598" y="624">2025 年某区 PMF 主口径来源归类（真实定版数字 · 项目专属、不迁移其他城市）</text>
+<text class="bt" x="598" y="656">移动源</text>
+<rect x="680" y="642" width="380" height="18" rx="3" fill="#4c7dd0"/>
+<text class="d1" x="1072" y="656">41.2%</text>
+<text class="bo" x="598" y="684">工业源</text>
+<rect x="680" y="670" width="248" height="18" rx="3" fill="#d29922"/>
+<text class="d1" x="940" y="684">26.9%</text>
+<text class="bg" x="598" y="712">民用源</text>
+<rect x="680" y="698" width="174" height="18" rx="3" fill="#2f8f6b"/>
+<text class="d1" x="866" y="712">18.9%</text>
+<text class="lbl" x="598" y="740">扬尘</text>
+<rect x="680" y="726" width="120" height="18" rx="3" fill="#8c959f"/>
+<text class="d1" x="812" y="740">13.0%</text>
+<text class="d2" x="1090" y="740">四项合计 100%</text>
+</svg>

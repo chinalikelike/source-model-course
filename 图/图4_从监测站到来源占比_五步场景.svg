@@ -1,0 +1,113 @@
+<svg viewBox="0 0 1400 540" width="1400" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>从空气站采样到来源占比：五步真实流程</title>
+<desc>以某区 2025 年真实 PMF 流程为例，展示采样、组分分析、因子分解、四大类归并与来源占比五个步骤，标明 CMB 对账不替换 PMF 主口径与项目专属边界。</desc>
+<style>
+text{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.tt{font-size:20px;font-weight:600;fill:#1f2328}
+.ts{font-size:12px;fill:#57606a}
+.bt{font-size:14px;font-weight:600;fill:#0b4f8a}
+.d1{font-size:11px;fill:#334155}
+.d2{font-size:11px;fill:#57606a}
+.num{font-size:14px;font-weight:600;fill:#ffffff}
+.br{font-size:12px;font-weight:600;fill:#a40e26}
+.arr{stroke:#4c7dd0;stroke-width:2;fill:none;marker-end:url(#ah)}
+</style>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#4c7dd0" stroke-width="1.6" stroke-linecap="round"/>
+</marker>
+</defs>
+
+<text class="tt" x="40" y="38">从空气站采样到来源占比：五步真实流程</text>
+<text class="ts" x="1360" y="38" text-anchor="end">L-1 小白起步 · 受体侧主口径（某区 2025）</text>
+<line x1="40" y1="54" x2="1360" y2="54" stroke="#d0d7de"/>
+
+<!-- Step 1 -->
+<rect x="40" y="84" width="240" height="300" rx="10" fill="#f8fbff" stroke="#4c7dd0"/>
+<circle cx="70" cy="114" r="15" fill="#0b4f8a"/>
+<text class="num" x="70" y="119" text-anchor="middle">1</text>
+<text class="bt" x="94" y="119">采样与六参</text>
+<rect x="120" y="148" width="80" height="70" rx="4" fill="#ffffff" stroke="#8c959f"/>
+<rect x="146" y="126" width="10" height="24" fill="#cf222e"/>
+<circle cx="151" cy="124" r="5" fill="#cf222e"/>
+<text class="d2" x="160" y="178" text-anchor="middle">采样口</text>
+<text class="d1" x="58" y="252">空气站逐小时测六参：</text>
+<text class="d1" x="58" y="274">PM2.5 / PM10 / SO2</text>
+<text class="d1" x="58" y="296">NO2 / O3 / CO</text>
+<text class="d2" x="58" y="330">2025 全年 8760 小时</text>
+<text class="d2" x="58" y="352">六参给浓度水平与达标</text>
+<line class="arr" x1="284" y1="234" x2="304" y2="234"/>
+
+<!-- Step 2 -->
+<rect x="310" y="84" width="240" height="300" rx="10" fill="#f8fbff" stroke="#4c7dd0"/>
+<circle cx="340" cy="114" r="15" fill="#0b4f8a"/>
+<text class="num" x="340" y="119" text-anchor="middle">2</text>
+<text class="bt" x="364" y="119">组分分析</text>
+<rect x="388" y="148" width="84" height="70" rx="4" fill="#ffffff" stroke="#8c959f"/>
+<line x1="400" y1="202" x2="400" y2="170" stroke="#4c7dd0" stroke-width="3"/>
+<line x1="414" y1="202" x2="414" y2="160" stroke="#d29922" stroke-width="3"/>
+<line x1="428" y1="202" x2="428" y2="176" stroke="#2f8f6b" stroke-width="3"/>
+<line x1="442" y1="202" x2="442" y2="154" stroke="#cf222e" stroke-width="3"/>
+<line x1="456" y1="202" x2="456" y2="182" stroke="#8c959f" stroke-width="3"/>
+<text class="d1" x="328" y="252">滤膜采样后测化学组分：</text>
+<text class="d1" x="328" y="274">有机碳 / 元素碳 / 离子 / 元素</text>
+<text class="d2" x="328" y="308">盲测样本 7631 × 40 物种</text>
+<text class="d2" x="328" y="330">低于检出限按 MDL 处理</text>
+<text class="d2" x="328" y="352">局方 MDL 表为正式参数</text>
+<line class="arr" x1="554" y1="234" x2="574" y2="234"/>
+
+<!-- Step 3 -->
+<rect x="580" y="84" width="240" height="300" rx="10" fill="#fff7ea" stroke="#d29922"/>
+<circle cx="610" cy="114" r="15" fill="#8a4b08"/>
+<text class="num" x="610" y="119" text-anchor="middle">3</text>
+<text class="bt" x="634" y="119" fill="#8a4b08">PMF 因子分解</text>
+<rect x="630" y="148" width="140" height="70" rx="4" fill="#ffffff" stroke="#d29922"/>
+<text class="d1" x="644" y="174">组分矩阵 = 因子谱 × 贡献</text>
+<text class="d2" x="644" y="198">化学特征相似的归为同一因子</text>
+<text class="d1" x="598" y="252">只靠组分共变关系反推因子，</text>
+<text class="d1" x="598" y="274">不需要先知道有哪些污染源</text>
+<text class="d2" x="598" y="308">p = 7 因子（正式参数）</text>
+<text class="d2" x="598" y="330">按 Q/Qexp 与 BS Bootstrap 检验</text>
+<text class="d2" x="598" y="352">输出各因子对 PM2.5 的贡献</text>
+<line class="arr" x1="824" y1="234" x2="844" y2="234"/>
+
+<!-- Step 4 -->
+<rect x="850" y="84" width="240" height="300" rx="10" fill="#eaf7f1" stroke="#2f8f6b"/>
+<circle cx="880" cy="114" r="15" fill="#0f6b4f"/>
+<text class="num" x="880" y="119" text-anchor="middle">4</text>
+<text class="bt" x="904" y="119" fill="#0f6b4f">专家识别与归类</text>
+<rect x="898" y="148" width="144" height="70" rx="4" fill="#ffffff" stroke="#2f8f6b"/>
+<text class="d1" x="912" y="172">因子光谱特征 + Marker</text>
+<text class="d2" x="912" y="196">结合风向、时段与周边源信息</text>
+<text class="d1" x="868" y="252">把 7 个因子归入四大类：</text>
+<text class="d1" x="868" y="274">移动 / 工业 / 民用 / 扬尘</text>
+<text class="d2" x="868" y="308">Σ占比 = 100%，差额单列未解析</text>
+<text class="d2" x="868" y="330">不强行配平</text>
+<text class="d2" x="868" y="352">CMB 以源成分谱对账</text>
+<line class="arr" x1="1094" y1="234" x2="1114" y2="234"/>
+
+<!-- Step 5 -->
+<rect x="1120" y="84" width="240" height="300" rx="10" fill="#f2f5f9" stroke="#8c959f"/>
+<circle cx="1150" cy="114" r="15" fill="#57606a"/>
+<text class="num" x="1150" y="119" text-anchor="middle">5</text>
+<text class="bt" x="1174" y="119" fill="#57606a">来源占比（主口径）</text>
+<rect x="1142" y="148" width="196" height="102" rx="4" fill="#ffffff" stroke="#8c959f"/>
+<text class="d1" x="1156" y="168">移动源</text>
+<rect x="1212" y="156" width="86" height="12" rx="2" fill="#4c7dd0"/>
+<text class="d1" x="1156" y="190">工业源</text>
+<rect x="1212" y="178" width="58" height="12" rx="2" fill="#d29922"/>
+<text class="d1" x="1156" y="212">民用源</text>
+<rect x="1212" y="200" width="40" height="12" rx="2" fill="#2f8f6b"/>
+<text class="d1" x="1156" y="234">扬尘</text>
+<rect x="1212" y="222" width="28" height="12" rx="2" fill="#8c959f"/>
+<text class="d1" x="1138" y="282">41.2% / 26.9% / 18.9% / 13.0%</text>
+<text class="d2" x="1138" y="308">2025 某区样例核验数字</text>
+<text class="d2" x="1138" y="330">仅作本案例教学，不迁移</text>
+<text class="d2" x="1138" y="352">其他城市须重新判读</text>
+
+<!-- 底部边界 -->
+<rect x="40" y="408" width="1320" height="104" rx="10" fill="#fff1f0" stroke="#cf222e"/>
+<text class="br" x="60" y="434">口径纪律：CMB 与源模型（CALPUFF / CMAQ-ISAM）只做交叉印证与空间佐证，不替换 PMF 给出的来源占比主口径。</text>
+<text class="d1" x="60" y="462">因此本图的起点始终是「空气站实测数据」，而不是 CAMS 或 GFS 这类外部模式数据；后者回答的是「污染物怎么输送、二次盐从哪来」。</text>
+<text class="d2" x="60" y="490">依据：项目核验记录报告仓库 00_总体技术方案.md 与 2025 定版结果。</text>
+</svg>

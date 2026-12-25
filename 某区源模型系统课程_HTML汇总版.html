@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>某区源模型系统课程 · L-1 + L0—L8 汇总版</title>
+<style>
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#1f2328;background:#ffffff;margin:0;line-height:1.75;font-size:14px}
+header{background:#0b4f8a;color:#ffffff;padding:26px 40px}
+header h1{margin:0 0 6px;font-size:24px}
+header p{margin:0;font-size:13px;color:#dbe9f8}
+.layout{display:flex;align-items:flex-start}
+nav{width:250px;flex:0 0 250px;position:sticky;top:0;max-height:100vh;overflow:auto;background:#f6f8fa;border-right:1px solid #d0d7de;padding:18px 16px}
+nav .nt{font-size:13px;font-weight:600;color:#57606a;margin-bottom:10px}
+nav a{display:block;color:#0550ae;text-decoration:none;padding:6px 8px;border-radius:4px;font-size:13px;margin-bottom:2px}
+nav a:hover{background:#e7f0fe}
+main{flex:1;min-width:0;padding:24px 40px 60px;max-width:1120px}
+.warn{background:#fff1f0;border-left:4px solid #cf222e;padding:12px 16px;border-radius:4px;margin:16px 0;font-size:13px}
+section{border-top:2px solid #4c7dd0;margin-top:36px;padding-top:10px}
+section h1{font-size:21px;color:#0b4f8a;padding-bottom:6px;border-bottom:1px solid #d0d7de}
+section h2{font-size:16px;margin:22px 0 10px;padding-left:9px;border-left:3px solid #4c7dd0}
+section h3{font-size:14px;margin:16px 0 8px;color:#24292f}
+.fn{font-size:11px;color:#57606a;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;margin:10px 0 16px;font-size:13px}
+th,td{border:1px solid #d0d7de;padding:7px 9px;vertical-align:top;text-align:left}
+th{background:#f6f8fa;font-weight:600}
+code{font-family:Consolas,monospace;font-size:12px;background:#f6f8fa;padding:1px 4px;border-radius:3px;color:#0550ae}
+pre{background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;padding:12px 14px;overflow-x:auto;font-size:12px;line-height:1.55}
+pre code{background:none;padding:0;color:#1f2328}
+img{max-width:100%;height:auto;display:block;margin:14px auto;border:1px solid #d0d7de;border-radius:6px;background:#fff}
+blockquote{margin:12px 0;padding:8px 14px;border-left:3px solid #d0d7de;background:#f6f8fa;color:#57606a}
+footer{margin-top:40px;border-top:1px solid #d0d7de;padding-top:12px;font-size:12px;color:#57606a}
+@media(max-width:820px){.layout{display:block}nav{width:auto;position:static;max-height:none;border-right:none;border-bottom:1px solid #d0d7de}main{padding:20px}}
+</style>
+</head>
+<body>
+<header>
+<h1>某区源模型系统课程 · L-1 + L0—L8 汇总版</h1>
+<p>从零基础起步，到框架、概念与工具链实操 · GFS/GDAS/CAMS · WPS→WRF→MCIP→ICON/BCON→CCTM→ISAM · CALPUFF · 评估迁移 · 2026-12-25</p>
+</header>
+<div class="layout">
+<nav>
+<div class="nt">模块导航</div>
+<a href="#mod-l1">L-1 小白起步篇（零基础）</a>
+<a href="#mod-0">L0 · 总览与术语地图</a>
+<a href="#mod-1">L1 · 气象与化学数据源（GFS / GDAS / CAMS）</a>
+<a href="#mod-2">L2 · WPS → WRF（把 GFS 变成三维气象场）</a>
+<a href="#mod-3">L3 · MCIP（WRF 气象 → CMAQ 气象驱动）</a>
+<a href="#mod-4">L4 · ICON/BCON 与排放（给 CCTM 备齐化学 inputs）</a>
+<a href="#mod-5">L5 · CCTM + ISAM（化学传输与来源染色）</a>
+<a href="#mod-6">L6 · CALPUFF 体系（近场、逐源、非定常烟团）</a>
+<a href="#mod-7">L7 · 评估、核验与迁移</a>
+<a href="#mod-8">L8 · 综合实操与考核（某区最小闭环）</a>
+<div class="nt" style="margin-top:16px">配套资料</div>
+<a href="00_小白起步_图文版.html">L-1 图文版（含样例场景图）</a>
+<a href="00_总览与术语地图.html">总览与术语地图（一页版）</a>
+<a href="学习计划.md">学习计划</a>
+<a href="某区案例实操手册.md">实操手册</a>
+<a href="术语缩写速查表.md">术语速查表</a>
+<a href="常见报错与诊断对照表.md">报错与诊断对照表</a>
+<a href="自测题库与答案.md">自测题库与答案</a>
+<a href="00_课程验收清单.md">课程验收清单</a>
+</nav>
+<main>
+<div class="warn"><b>硬规则与禁区：</b>GFS数据目录全目录清理冻结；不得干扰后台任务；教学练习只读观察或在独立副本执行；2025 化学评估因 IC/BC 与排放占位仅作工程彩排，不进正式报告结论（气象评估可采信真实 2025 GFS 驱动结果）；不改动正式报告与内核仓库。</div>
+<section id="mod-l1"><div class="fn">源文件：L-1_小白起步篇.md ｜ 配套图文版：00_小白起步_图文版.html</div><h1>L-1 · 小白起步篇：从空气站的一个读数开始</h1>
+<blockquote>
+<p>学习日：D0（预备日，位于 L0 之前）｜ 前置：无 ｜ 配套：<code>00_小白起步_图文版.html</code>、<code>图/</code> 目录 6 张样例场景图
+本篇不要求任何大气科学、化学或数值模式基础。所有概念都从某区真实的监测读数与模拟输出出发，先建立可观察的场景，再引入术语。</p>
+</blockquote>
+<hr />
+<h2>1. 从一个真实数字开始：106.0 μg/m³</h2>
+<p>打开样例观测图：</p>
+<p><img alt="某区空气监测站的一天（2025-02-13 样例逐时观测）" src="图/图1_监测站的一天_样例观测.png" /></p>
+<p>2025 年 2 月 13 日，某区空气监测站的 PM2.5 日均浓度是 <strong>106.0 μg/m³</strong>，当天 24 小时全部有效，最高 124 μg/m³（09:00），最低 88 μg/m³（18:00）；同一天 O3 从凌晨 16 μg/m³ 升到午后 117 μg/m³（16:00）；全天偏北风，风速 1.1—3.8 m/s。</p>
+<p>这个数字包含三层意思，先把它们分开：</p>
+<table>
+<thead>
+<tr>
+<th>要素</th>
+<th>含义</th>
+<th>本篇对应的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PM2.5</strong></td>
+<td>空气动力学当量直径 ≤ 2.5 微米的细颗粒物，能进入肺泡</td>
+<td>测到的是「颗粒有多少」，不是「颗粒是谁排的」</td>
+</tr>
+<tr>
+<td><strong>106.0 μg/m³</strong></td>
+<td>每立方米空气含 106.0 微克细颗粒物；1 μg = 百万分之一克</td>
+<td>单位与量级：μg/m³ 用于颗粒物与多数气体，CO 用 mg/m³</td>
+</tr>
+<tr>
+<td><strong>日均</strong></td>
+<td>一天 24 个小时浓度的算术平均；按规范需足够有效小时数</td>
+<td>小时值看过程，日均值看水平与达标</td>
+</tr>
+</tbody>
+</table>
+<p><strong>第一个关键区分</strong>：106.0 μg/m³ 是<strong>监测站测出来的结果</strong>，它回答「空气有多脏」；而「其中多少来自机动车、多少来自工业、多少是外地飘来的」是另一个问题，测浓度本身回答不了。整门课程就是围绕这两个问题的衔接展开的。</p>
+<hr />
+<h2>2. 空气站到底测了什么</h2>
+<p>某区空气站逐小时给出<strong>常规六参</strong>：PM2.5、PM10、SO2、NO2、O3、CO（CO 单位为 mg/m³，其余为 μg/m³）。此外，在组分站还会对滤膜样品做更细的化学分析：有机碳（OC）、元素碳（EC）、水溶性离子（硫酸根、硝酸根、铵根等）、金属元素，共约 <strong>40 个物种</strong>。</p>
+<p>六参与组分的分工见下图：</p>
+<p><img alt="从空气站采样到来源占比：五步真实流程" src="图/图4_从监测站到来源占比_五步场景.svg" /></p>
+<ul>
+<li><strong>六参</strong>用于描述空气质量水平、达标判定、日变化与超标过程，是报告第四、八、九章的统计基础；其中 PM2.5 在 PMF 计算中只作为总变量参与核对，不参与因子分解。</li>
+<li><strong>组分</strong>回答「这些颗粒的化学成分是什么」，是来源解析的原料。PMF（正定矩阵因子分解）正是利用不同来源具有不同化学「指纹」这一事实，把 40 个物种的逐时变化拆成若干因子，再结合因子谱与辅助证据识别为移动源、工业源、民用源、扬尘四大类。</li>
+</ul>
+<p>2025 年某区 PMF 定版给出的占比为 <strong>移动源 41.2%、工业源 26.9%、民用源 18.9%、扬尘 13.0%</strong>（四项合计 100%，差额单列未解析量，不强行配平）。这组数字是<strong>某区教学样例专属结果</strong>，换城市必须重新判读，不得继承。</p>
+<hr />
+<h2>3. 为什么「测到 PM2.5」不等于「知道谁排的」</h2>
+<p>看这张某区样例场景图：</p>
+<p><img alt="一次污染与二次污染：某区样例场景示意" src="图/图2_一次与二次污染_样例场景.svg" /></p>
+<p>图里同时出现了两类污染：</p>
+<ol>
+<li><strong>一次污染</strong>：污染源直接排出的颗粒与气体。例如机动车尾气里的 NOx 与一次颗粒、砖瓦隧道窑烟囱排出的粉尘、施工与道路扬尘。它们能指到具体的道路或烟囱。</li>
+<li><strong>二次污染</strong>：SO2、NOx、VOCs 等气态物质进入大气后，在太阳辐射与氧化剂作用下反应生成硫酸盐、硝酸盐、二次有机气溶胶。它们在烟囱口并不存在，无法指到单根烟囱，却常常构成 PM2.5 的主要部分。</li>
+</ol>
+<p>图 1 中 2025-02-13 的 O3 午后升高到 117 μg/m³，正是光化学活动增强的信号；同一时段 PM2.5 从上午高位逐步回落，说明当天的浓度变化是<strong>排放、气象输送、化学转化与边界层变化共同作用</strong>的结果，而不是某一台源单独决定的。</p>
+<p>因此要回答「谁贡献了多少」，需要两套互补的方法。</p>
+<hr />
+<h2>4. 两条路线：反推占比，还是正算浓度场</h2>
+<table>
+<thead>
+<tr>
+<th>路线</th>
+<th>代表方法</th>
+<th>输入</th>
+<th>输出</th>
+<th>回答什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>受体侧（主口径）</strong></td>
+<td>PMF、CMB</td>
+<td>空气站实测组分、源成分谱</td>
+<td>各类源对 PM2.5 的占比（%）</td>
+<td>「各类源占百分之几」</td>
+</tr>
+<tr>
+<td><strong>源侧（辅助佐证）</strong></td>
+<td>CALPUFF、CMAQ-ISAM</td>
+<td>排放清单 + 气象场 + 化学边界</td>
+<td>时空浓度场（μg/m³）与源标签份额</td>
+<td>「某根烟囱影响多大」「二次盐与区域传输从哪来」</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判断口诀</strong>：问「哪根烟囱」，用 CALPUFF；问「二次盐归根是谁、区域传输占多少」，用 CMAQ-ISAM；问「各类源占 PM2.5 百分之几」，始终回到 PMF。</p>
+<p>两条路线的关系不是竞争，而是分工：源模型提供空间方位、过程证据与不确定性边界，<strong>不替换 PMF 给出的来源占比主口径</strong>。图 4 底部与图 6 底部都标明了这条口径纪律。</p>
+<hr />
+<h2>5. 近场实跑长什么样：CALPUFF 的 7 根烟囱</h2>
+<p><img alt="CALPUFF 近场样例场景：点源排放颗粒物的输送路径" src="图/图3_烟囱烟团扩散_CALPUFF实跑.png" /></p>
+<p>CALPUFF 把每根烟囱当作一个会随风移动的<strong>烟团（puff）</strong>，逐小时计算它被风吹到哪、抬升多高、稀释到多少。某区 2025-12-28—31 的 96 小时实跑中：</p>
+<ul>
+<li>输入是 <strong>7 个高架/工业点源</strong>（3 座砖瓦隧道窑 + 4 家工业企业），合计 PM10 排放率 <strong>4.915 g/s</strong>，烟囱高度 15—35 m；</li>
+<li>受体点取某区空气监测站；受体逐时 PM10 模拟峰值 <strong>7.47 μg/m³</strong>（12-28 14:00），61×61 网格逐时最大 <strong>11.42 μg/m³</strong>（12-30 23:00）；</li>
+<li>49 个有效对时次上，7 点源模拟总量与空气站 PM10 实测总量之比为 <strong>0.65%</strong>。</li>
+</ul>
+<p>这个 0.65% 不能解释为「这 7 家企业只占 0.65%」：清单里没有移动源、扬尘、民用源，也没有区域背景，CALPUFF 只算了这 7 个点源的一次 PM10 影响。它的用途是<strong>判断点源影响的空间方位与量级</strong>，不是做全域来源归因。</p>
+<hr />
+<h2>6. 为什么需要「网格」和「模型」</h2>
+<p><img alt="某区计算域与样例点位：点监测与网格模拟的空间关系" src="图/图5_58x58网格与点位_某区.png" /></p>
+<p>空气站只是一个地面点位（坐标已脱敏）。要算「风把污染物从哪吹来、区域内每个地方浓度分别是多少」，必须把空间切成网格：某区样板采用 <strong>3 km × 3 km、58×58 个水平格点、垂向 34 层</strong>（d03 域），每个格子里逐小时求解 292 个化学物种的输送与反应。</p>
+<ul>
+<li>图 5 左面板是完整 58×58 计算域，空气站落在 <code>row=29, col=30</code> 格点（格心坐标已脱敏，与站点相距约 1.4 km）；</li>
+<li>右面板放大了站点周边，7 个 CALPUFF 点源集中在站点东北方向 3—8 km。</li>
+</ul>
+<p><strong>网格的意义</strong>：把「一个点的实测」扩展为「整片区域的浓度场」，并把外来背景、本地排放、气象输送和化学反应放在同一套坐标里计算。</p>
+<hr />
+<h2>7. 一次完整运行长什么样</h2>
+<p><img alt="60 小时全链样例时间线：从气象数据到来源标签" src="图/图6_60小时全链过关_样例时间线.svg" /></p>
+<p>以 2026-12-16—18 的某区样板个例为例，完整链路有八步：</p>
+<ol>
+<li><strong>GFS 气象原料</strong>：0.25°/6 h 全球预报，<code>.anl</code> 610 条 + <code>.idx</code> 补 25 类消息 = 635 条 wrfready；</li>
+<li><strong>WPS → WRF</strong>：geogrid/ungrib/metgrid 三步预处理，real.exe → wrf.exe 跑 27/9/3 km 三层嵌套；</li>
+<li><strong>MCIP</strong>：把 WRF 输出转成 CMAQ 可读的 I/O API 气象场（58×58×34）；</li>
+<li><strong>CAMS 化学边界原料</strong>：Copernicus ADS 全球大气成分预报，239 条物种映射、292 物种对齐；</li>
+<li><strong>ICON / BCON</strong>：CMAQ 官方程序生成初始场（1 时次）与边界场（60 时次）；</li>
+<li><strong>EMIS 排放</strong>：局方清单 15 粗物种转为 29 物种 CRACMM3 网格排放；</li>
+<li><strong>CCTM + CRACMM3 + ISAM</strong>：8 MPI 运行 60 h，输出 59 小时逐时 ACONC/SA_ACONC，零 NaN/Inf，并打上 <code>ANTH / BCO / ICO / OTH</code> 四类源标签；</li>
+<li><strong>核验</strong>：ISAM 四类标签闭合偏差 O3/NO2 0.0000%、一次 PM −0.0159%（≤0.016%）；再用观测做 MB/ME/RMSE/R/IOA 性能评估。</li>
+</ol>
+<p><strong>必须记住的边界</strong>：本个例用于技术链路验证；2025 四季彩排沿用这套 IC/BC 与排放属于占位，因此 <strong>2025 化学评估仅作工程彩排，不进正式报告结论</strong>；2025 真实 GFS 驱动的气象性能评估与长周期运行工程验证可采信。</p>
+<hr />
+<h2>8. 起步阶段最常见的六处混淆</h2>
+<table>
+<thead>
+<tr>
+<th>混淆</th>
+<th>正确口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「GFS、GDAS1、CAMS 都是气象数据」</td>
+<td>GFS 只驱动 WRF；GDAS1 只驱动 HYSPLIT 后向轨迹；CAMS 是化学场，只供 ICON/BCON。三者去向唯一，不可互换</td>
+</tr>
+<tr>
+<td>「ICON/BCON 是空气站测的」</td>
+<td>ICON/BCON 由 CAMS 全球化学模式预报经映射、插值、重网格计算得到；空气站是地面实测，只用于评估，不充当 IC/BC</td>
+</tr>
+<tr>
+<td>「CAMS 里有 O3、NO2，就能替空气站做评价」</td>
+<td>CAMS 是粗网格区域背景，空气站是局地点实测；两者时空尺度与用途不同，差异由评估指标量化</td>
+</tr>
+<tr>
+<td>「模型给了百分比，就能改 PMF 主口径」</td>
+<td>源模型只作空间佐证与二次来源解释，不替换 PMF/CMB 主口径</td>
+</tr>
+<tr>
+<td>「跑完了就能写结论」</td>
+<td>需先核对受体点在域内、性能评估达标、IC/BC 与排放非占位；未达标前仅作工程彩排</td>
+</tr>
+<tr>
+<td>「把 6 参浓度直接当组分做 PMF」</td>
+<td>PMF 用约 40 个化学组分；六参中的 PM2.5 仅作总变量核对，不参与因子分解</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>9. 起步自测（进入 L0 前完成）</h2>
+<ol>
+<li>2025-02-13 某区空气站 PM2.5 日均是多少？当天 O3 峰值出现在几时、是多少？（图 1）</li>
+<li>常规六参是哪六项？CO 的单位与其他五项有何不同？（第 2 节）</li>
+<li>一次污染与二次污染的区别是什么？为什么不能用六参浓度直接回答「谁排的」？（图 2）</li>
+<li>受体侧与源侧各自回答什么问题？PMF 与 CALPUFF/CMAQ-ISAM 是什么关系？（第 4 节）</li>
+<li>CALPUFF 实跑中 0.65% 为什么不能写成「7 家企业的贡献率」？（图 3）</li>
+<li>某区 d03 网格是多少格、每格多大、垂向多少层？监测站落在哪个格点？（图 5）</li>
+</ol>
+<p>完成以上六题后进入 <code>L0_总览与术语地图.md</code>，用 <code>L0_2.3_全链缩写地图.svg</code> 把全部缩写串成体系。</p>
+<hr />
+<blockquote>
+<p>数据与纪律：本篇所有数字均取自某区教学样例观测（<code>观测样例/_aq_hourly.csv</code>、<code>_met_hourly.csv</code>）、CALPUFF 实跑（<code>CALPUFF/mouqu_2025_case/</code>）与 WRF-CMAQ-ISAM 样板工程核验文件；2025 来源占比为某区教学样例专属、不迁移其他城市。GFS数据目录全目录清理冻结，不得干扰后台任务；所有练习只读观察或在独立副本执行。</p>
+</blockquote></section>
+<section id="mod-0"><div class="fn">源文件：L0_总览与术语地图.md</div><h1>L0 · 总览与术语地图</h1>
+<blockquote>
+<p>四段式：为什么需要 → 核心概念与输入输出 → 某区教学样例对照 → 动手练习与自测
+学习日：D1—D3 ｜ 前置：无 ｜ 配套：<code>00_总览与术语地图.html</code>、<code>00_全链架构图.svg</code>、<code>L0_2.3_全链缩写地图.svg</code></p>
+</blockquote>
+<hr />
+<h2>1. 为什么需要这一模块</h2>
+<p>你的混乱不来自某一条命令，而来自<strong>把不同层次的概念平铺在同一张清单里</strong>：数据产品（GFS/GDAS/CAMS）、预处理工具（WPS/MCIP）、求解器（WRF/CCTM/CALPUFF）、溯源方法（ISAM/PSCF-CWT）、统计反演（PMF/CMB）被当成并列的「软件名」来记。</p>
+<p>L0 的唯一任务是<strong>先立骨架</strong>：把所有这些名字放进一张有上下游、有分工、有边界的图里。骨架立住之后，后面每一模块只是往格子里填输入、输出与参数。</p>
+<hr />
+<h2>2. 核心概念与输入输出</h2>
+<h3>2.1 两条答题路线</h3>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>受体侧（PMF / CMB）</th>
+<th>源侧（CALPUFF 系 / CMAQ-ISAM 系）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逻辑方向</td>
+<td>从监测站浓度反推来源（逆问题）</td>
+<td>从排放与气象正算浓度场（正问题）</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>受体点化学组分 +（CMB）源成分谱</td>
+<td>排放清单 + 气象场（+ 化学机制 + 化学边界）</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>各类源对受体浓度的<strong>贡献比例（%）</strong></td>
+<td>源在时空上造成的<strong>浓度场（μg/m³ / ppmV）</strong></td>
+</tr>
+<tr>
+<td>不依赖</td>
+<td>不需要气象与排放清单</td>
+<td>不需要受体化学（输出可与观测比对）</td>
+</tr>
+<tr>
+<td>主要不确定性</td>
+<td>源谱代表性、共线性因子的可解释性</td>
+<td>排放清单、气象场、化学机制与边界</td>
+</tr>
+<tr>
+<td>报告位置</td>
+<td><strong>主口径</strong>：所有「占比 %」来自这里</td>
+<td>三处佐证：空间格局、二次来源、不确定性边界</td>
+</tr>
+</tbody>
+</table>
+<p><strong>口径纪律</strong>：受体法回答「是多少」，源模型回答「从哪儿来、怎么来的、能信多少」。源模型的 μg/m³ 不替换、不「修正」PMF 的百分比；两者不一致时写清原因，不互相取代。</p>
+<h3>2.2 两套源侧工具的分工</h3>
+<ul>
+<li><strong>CALPUFF 系</strong>（CALMET → CALPUFF → CALPOST）：拉格朗日非定常高斯烟团，逐源可分辨，局地到区域（0.1—100 km），小时—数天。解决「少数高架点源、烟囱抬升、静稳小风、复杂地形下的影响方位与量级」。</li>
+<li><strong>CMAQ-ISAM 系</strong>（WRF → MCIP → ICON/BCON → CCTM → ISAM）：三维欧拉网格化学传输 + 源示踪标签，城市到区域，多天—季节—全年。解决「区域传输、二次硫酸盐/硝酸盐/O₃ 的前体归属、按类别或区域给标签份额、减排情景」。</li>
+</ul>
+<p>判断口诀：<strong>问「哪根烟囱」，用 CALPUFF；问「二次盐归根是谁、区域传输占多少」，用 CMAQ-ISAM；问「各类源占 PM₂.₅ 百分之几」，永远回到 PMF。</strong></p>
+<h3>2.3 一张全链图串起所有缩写</h3>
+<figure style="margin:14px 0 18px"><img src="L0_2.3_全链缩写地图.svg" alt="全链缩写地图：一张图串起所有缩写" style="width:100%;height:auto;border:1px solid #d0d7de;border-radius:6px"><figcaption style="font-size:12px;color:#57606a;margin-top:6px">独立文件：<code>L0_2.3_全链缩写地图.svg</code>。四条泳道串联 2.4 节全部缩写，标出三种数据产品唯一去向、I/O API 头字段与结论使用边界；读图顺序为 ① 受体侧主口径 → ② 三条数据入口在 CCTM+ISAM 汇合、输出仅作空间佐证 → ③ GDAS1 轨迹统计 → ④ CALPUFF 近场逐源演示。</figcaption></figure>
+<h3>2.4 术语分组（不按字母背，按链路记）</h3>
+<table>
+<thead>
+<tr>
+<th>组别</th>
+<th>术语</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据格式</td>
+<td>GRIB2、<code>.idx</code>、netCDF、I/O API、TSTEP、VGLVLS、GDNAM、VAR-LIST</td>
+</tr>
+<tr>
+<td>气象链</td>
+<td>GFS、GDAS1、WPS、geogrid、ungrib、metgrid、WRF、real.exe、MCIP、PBL、DENS</td>
+</tr>
+<tr>
+<td>化学链</td>
+<td>CAMS、CCTM、CRACMM3、ICON、BCON、EMIS STREAM(S)、ISAM、ANTH/BCO/ICO/OTH、ACONC/SA_ACONC</td>
+</tr>
+<tr>
+<td>近场链</td>
+<td>CALMET、CALPUFF、CALPOST、MREG、IPRTU、烟团（puff）、烟羽抬升</td>
+</tr>
+<tr>
+<td>受体侧</td>
+<td>PMF、CMB、HYSPLIT、PSCF、CWT、CPF、MDL</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. 某区教学样例对照</h2>
+<table>
+<thead>
+<tr>
+<th>锚点</th>
+<th>真实文件路径</th>
+<th>用来说明什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>受体模型主线</td>
+<td><code>源解析报告工程/00_总体技术方案.md</code></td>
+<td>源模型只作三处佐证，不改主口径</td>
+</tr>
+<tr>
+<td>产品化架构</td>
+<td><code>.../00_双线协同/产品化架构图.svg</code></td>
+<td>数值模拟链在整体产品中的位置</td>
+</tr>
+<tr>
+<td>概念入门</td>
+<td><code>源模型与受体模型_通俗版讲义.md</code></td>
+<td>不带参数的「谁回答什么问题」</td>
+</tr>
+<tr>
+<td>近场实测</td>
+<td><code>CALPUFF/mouqu_2025_case/README.md</code></td>
+<td>7 点源 96 h 实跑，受体峰值 7.47 μg/m³，仅作教学</td>
+</tr>
+<tr>
+<td>区域实测</td>
+<td><code>.../某区WRF-CMAQ-ISAM样板工程/CMAQ_ISAM某区案例_运行结果核验.md</code></td>
+<td>59 h 输出、零 NaN/Inf、ISAM 闭合偏差 ≤0.016%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>旧讲义纠偏（必须记住）</strong>：<code>CALPUFF与CMAQ-ISAM_原理与实操讲义.md</code> 第 9 节第 5 条称「若项目需要真正的某区 CMAQ 案例，需要 WRF 气象 + SMOKE 排放，是另一个量级的工作」。该判断写于 2026-12-19，现已过时：某区 WRF-CMAQ-ISAM 全链已跑通（59 小时逐时输出零 NaN/Inf、ISAM 闭合偏差 ≤0.016%）。其第 1—5 节作为 CALPUFF 基础素材仍有效，第 9 节学习路径不得照搬。</p>
+<hr />
+<h2>4. 动手练习与自测</h2>
+<p><strong>练习（只读）</strong>
+1. 打开 <code>00_总览与术语地图.html</code> 与 <code>00_全链架构图.svg</code>，用纸笔默写「两条路线 + 三种数据 + 两套源侧工具」。
+2. 打开 <code>源模型与受体模型_通俗版讲义.md</code> 第 1、4 节，把「五个最容易误解的事」逐条对应回本讲义的概念。</p>
+<p><strong>自测（不看书口答）</strong>
+- L0-1：PMF 给的是什么量？CALPUFF 给的是什么量？为何不能把后者换算成前者？
+- L0-2：GFS、GDAS、CAMS 分别服务哪条链路？
+- L0-3：某高架窑炉点源群对监测站的小时影响、某区二次硫酸盐归根于本地还是外地，各选哪个模型？</p>
+<p><strong>通过标准</strong>：三题均能准确作答，且能独立画出包含全部 12 个核心缩写的全链图、并标明 3 处「不替换主口径」的边界。</p>
+<blockquote>
+<p>参考答案见 <code>自测题库与答案.md</code> L0 部分。</p>
+</blockquote></section>
+<section id="mod-1"><div class="fn">源文件：L1_气象与化学数据源.md</div><h1>L1 · 气象与化学数据源（GFS / GDAS / CAMS）</h1>
+<blockquote>
+<p>四段式：为什么需要 → 核心概念与输入输出 → 某区教学样例对照 → 动手练习与自测
+学习日：D4—D7 ｜ 前置：L0 ｜ 关联：</p>
+</blockquote>
+<hr />
+<h2>1. 为什么需要这一模块</h2>
+<p>「GFS 和 GDAS 都是气象、CAMS 也是气象数据吧」——这是认知错乱的第一个源头。三类数据来自不同机构、不同物理变量集、不同时空分辨率，喂给<strong>完全不同的下游程序</strong>。一旦混用，要么程序直接报错（<code>NUM_METGRID_SOIL_LEVELS=0</code>），要么悄悄产出错结论（把轨迹气象当三维气象驱动）。</p>
+<p>本模块还要回答一个真实事故：<strong>为什么下载了 GFS 还不能直接跑 WPS，必须补消息？</strong></p>
+<hr />
+<h2>2. 核心概念与输入输出</h2>
+<h3>2.1 三种数据产品对照</h3>
+<table>
+<thead>
+<tr>
+<th>产品</th>
+<th>来源与规格</th>
+<th>包含什么</th>
+<th>唯一去向</th>
+<th>不能做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GFS</strong></td>
+<td>NOAA 全球预报系统；0.25°、6 h 一帧；本项目取 <code>f000</code> 分析场，中国区裁剪后约 87 MB/帧</td>
+<td>三维气象：位势高度、温度、湿度、风、气压、2m/10m、4 层土壤等</td>
+<td><code>WPS/ungrib</code> → <code>metgrid</code> → WRF 初边界</td>
+<td>不含气溶胶/O₃ 浓度场，不能生成 CMAQ 的 ICON/BCON</td>
+</tr>
+<tr>
+<td><strong>GDAS1</strong></td>
+<td>NOAA 全球资料同化系统；1°、3 h 一帧</td>
+<td>再分析气象场，供后向轨迹计算</td>
+<td>HYSPLIT 48 h 后向轨迹（100/500/1000 m，每日 4 次）→ PSCF/CWT</td>
+<td>分辨率远粗于 3 km 模型，不驱动 WRF；PSCF 是概率、CWT 是浓度权重，不写成排放量</td>
+</tr>
+<tr>
+<td><strong>CAMS</strong>（全球预报）</td>
+<td>Copernicus ADS <code>cams-global-atmospheric-composition-forecasts</code>；gas / aero / surface 三组 GRIB</td>
+<td>气体（O₃、NO₂、SO₂、CO 等）与气溶胶（aermr 系列）浓度</td>
+<td>CAMS→CRACMM3 映射 → I/O API → <code>ICON</code> / <code>BCON</code> → CCTM</td>
+<td>不是气象场，不能替代 GFS；EAC4 再分析仅覆盖 2003—2025，2026 个例须用全球预报</td>
+</tr>
+</tbody>
+</table>
+<h3>2.2 <code>.anl</code> 为什么不能直接用：严格等价的消息级补齐</h3>
+<p><strong>问题复现</strong>：<code>real.exe</code> 报</p>
+<pre><code>namelist    : num_metgrid_soil_levels = 4
+input files : NUM_METGRID_SOIL_LEVELS = 0 (from met_em files)
+FATAL CALLED FROM FILE: &lt;stdin&gt; LINE: 1307
+</code></pre>
+<p><strong>根因</strong>：GCS 公共镜像的 <code>gfs.tHHz.pgrb2.0p25.anl</code> 只有 <strong>610 条高空分析消息</strong>，缺 WRF CONUS 物理方案必需的 2m/10m 与 4 层土壤变量（<code>TSOIL</code>/<code>SOILW</code>/<code>SNOD</code>/<code>WEASD</code>/<code>TMP:2m</code>/<code>UGRD:10m</code> 等）。完整分析场在 <code>gfs.tHHz.pgrb2.0p25.f000</code>（<strong>696 条消息，477 MB/帧</strong>）。</p>
+<p><strong>不将就、也不重下 1.39 TB</strong>：写 <code>scripts/gfs_wrfready.py</code>，按参考帧 <code>2025-01-01/00</code> 对比出 Vtable.GFS 所需但 anl 缺失的 <strong>25 类消息（<code>NEEDED_KEYS</code>）</strong>，从 f000 精确补取、中国区裁剪（60—150°E / 0—60°N）后与已裁剪 anl 拼接为 <code>.wrfready</code>。严格对照验证：</p>
+<pre><code>整帧 f000 裁剪消息 696，anl 610，补消息 25，合并 635
+WRF 所需 25 类字段逐条等价；缺 0 / 多 0
+（另 61 条为非 Vtable.GFS 变量，ungrib 不使用）
+</code></pre>
+<h3>2.3 从固定偏移到 <code>.idx</code> 动态定位</h3>
+<p>初版用参考帧的 4 个固定字节区间批量补消息，单帧严格等价。推广后 <code>2025-02-06/06</code>、<code>/12</code> 显式失败，触发 <code>--audit</code> 全量审计：<strong>145 帧中 116 帧静默漏掉 1—13 类 WRF 必需地表变量</strong>（<code>HPBL</code>/<code>FRICV</code>/<code>ICEC</code>/<code>LAND</code>/<code>TMP:surface</code> 等），且<strong>不报错</strong>。根因：各时次 f000 文件大小与消息偏移随循环变化（477—495 MB），固定偏移会截断尾部消息。</p>
+<p><strong>根治方案</strong>：GCS 提供逐帧 <code>gfs.tHHz.pgrb2.0p25.f000.idx</code>（约 32 KB），含每条消息精确字节偏移与 <code>var:level</code> 键。改为 <code>idx_messages()</code> 逐帧解析 → <code>fetch_supplement_idx()</code> 精确补取 → 逐条校验 <code>GRIB</code> 头、长度与补后 key 集合；2025-02-06/06 严格对照验证「25/25 命中、缺 0、多 0」。</p>
+<blockquote>
+<p><strong>可迁移教训</strong>：所有基于字节偏移的补数必须逐帧动态定位 + 全量完整性审计，禁止仅凭单帧等价就批量推广。</p>
+</blockquote>
+<h3>2.4 CAMS 数据要点（  /  ）</h3>
+<ul>
+<li>ADS 新 Beta API 参数：<code>date</code> / <code>time</code>(00:00, 12:00) / <code>leadtime_hour</code> / <code>type: forecast</code> / <code>pressure_level</code> 或 <code>model_level</code>；凭据存 <code>~/.cdsapirc</code>，不入仓库；浏览器手工下载通道实测远快于 cdsapi 限速。</li>
+<li><strong>aermr 编号必须按 <code>long_name</code> 核对</strong>（全球预报与 EAC4 不同）：实测 <code>aermr09</code>=亲水黑碳、<code>aermr10</code>=疏水黑碳、<code>aermr07/08</code>=亲疏水有机质、<code>aermr16/17</code>=细/粗硝酸盐、<code>aermr18</code>=铵盐、<code>aermr04</code>=细尘、<code>aermr01</code>=海盐。</li>
+<li>自研 <code>build_cams_cracmm3_mapping.py</code> 生成 <strong>239 条映射</strong>（A 直接 16 / B 模态族分配 12 / C 机理默认零值 211），留痕于 <code>data/cams_icbc/SpecDef_CAMS_to_CRACMM3.csv</code>。</li>
+<li>三组 GRIB 去重为 49 个 3 h 有效时刻，线性插值至 61 小时逐小时（I/O API <code>TSTEP=10000</code>），按 benchmark ICON 的 <strong>292 物种全集</strong>对齐，未映射物种填 0；<code>NH₃</code> 给 0.1 ppb 清洁背景以免 CKSUMMER 在 <code>NR_CKSUM=0</code> 时误判 NaN。</li>
+</ul>
+<hr />
+<h2>3. 某区教学样例对照</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>真实路径与数字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>底稿目录（只读）</td>
+<td><code>GFS数据目录/0p25_anl/YYYYMMDD/HH/</code> —— 183 GB、2397 帧（2025-01-01—2026-08-23/00），仅高空分析场，<strong>不直接给 WRF</strong></td>
+</tr>
+<tr>
+<td>WRF 唯一输入（只读）</td>
+<td><code>GFS数据目录/0p25_f000/YYYYMMDD/HH/gfs.tHHz.pgrb2.0p25.wrfready</code> —— 约 87 MB/帧，含 25 类必需消息</td>
+</tr>
+<tr>
+<td>构建脚本</td>
+<td><code>.../某区WRF-CMAQ-ISAM样板工程/scripts/gfs_wrfready.py</code>（<code>--ref</code> / <code>--verify</code> / <code>--audit</code> / <code>--build</code>）</td>
+</tr>
+<tr>
+<td>目录规则说明</td>
+<td><code>.../某区WRF-CMAQ-ISAM样板工程/GFS数据目录说明.md</code></td>
+</tr>
+<tr>
+<td>三条后台下载线</td>
+<td>主进程 <code>.idx</code> 补 2397 帧；并行进程整帧 f000 下 550 帧；<code>watch_gfs_tail.py</code> 守候 29 帧；日期互不重叠、带 <code>.complete</code> 断点续跑</td>
+</tr>
+<tr>
+<td>彩排策略</td>
+<td>四季代表时段各 10 天/240 h：<code>20250101_10d</code>（冬）、<code>20250401_10d</code>（春）、<code>20250701_10d</code>（夏）、<code>20251001_10d</code>（秋）</td>
+</tr>
+<tr>
+<td>旧文档纠偏</td>
+<td><code>02_气象数据获取方案.md</code> 称 <code>.anl</code> 与 <code>.f000</code> 任选其一，与实测核验结论不符；数据口径以 <code>GFS数据目录说明.md</code> 为准</td>
+</tr>
+</tbody>
+</table>
+<p><strong>验收与冻结口径</strong>：
+- 只读核查命令（在 WSL 中，<strong>不执行任何删除</strong>）：<code>python3 scripts/gfs_wrfready.py --audit</code>，输出「完整 N，不完整 0」。
+- <strong>原始数据目录清理冻结</strong>：<code>GFS数据目录</code> 全目录禁止删除、移动、覆盖性清理（含 63 个无 <code>.complete</code> 旧 wrfready、<code>test_gfs/</code>、<code>0p25_anl/</code> 底稿）。解禁需四条同时满足且用户逐项书面确认：① 全年 2920 帧完成且 <code>--audit</code> 不完整 0；② 2025 四季彩排全链跑通并产出实测机时与气象评估；③ 2026 正式建模使用验证通过；④ 清理前列清单、备份或二次确认、单批 ≤10 项。</p>
+<hr />
+<h2>4. 动手练习与自测</h2>
+<p><strong>练习（只读，不得触碰后台任务与数据文件）</strong>
+1. 用文件管理器只读列出 <code>GFS数据目录</code> 顶层，指出 <code>0p25_anl</code> 与 <code>0p25_f000</code> 的职责差别。
+2. 只读查看 <code>GFS数据目录/auto_rehearsal.log</code> 末尾若干行，辨认「等待当前彩排进程结束」属于守候状态而非错误；<strong>不要停止或重启任何进程</strong>。
+3. 读 <code>scripts/gfs_wrfready.py</code> 中 <code>NEEDED_KEYS</code> 与 <code>idx_messages()</code> 的定义，说明为何不能用固定字节区间。</p>
+<p><strong>自测</strong>
+- L1-1：GFS、GDAS1、CAMS 各喂给谁？为什么不能互换？
+- L1-2：<code>.anl</code> 缺什么？<code>real.exe</code> 报什么错？补齐后消息数为什么是 635？
+- L1-3：固定偏移补帧为什么会「不报错却漏变量」？如何根治？
+- L1-4：GFS数据目录清理冻结的四条解禁条件是什么？你现在能否清理 63 个旧 wrfready？</p>
+<p><strong>通过标准</strong>：Q1、Q2 准确作答（对应总验收 Q1、Q2），并能完整复述逐帧补帧的失效机理与原始数据目录冻结纪律。</p>
+<blockquote>
+<p>参考答案见 <code>自测题库与答案.md</code> L1 部分。</p>
+</blockquote></section>
+<section id="mod-2"><div class="fn">源文件：L2_WPS与WRF.md</div><h1>L2 · WPS → WRF（把 GFS 变成三维气象场）</h1>
+<blockquote>
+<p>四段式：为什么需要 → 核心概念与输入输出 → 某区教学样例对照 → 动手练习与自测
+学习日：D8—D11 ｜ 前置：L1 ｜ 关联：</p>
+</blockquote>
+<hr />
+<h2>1. 为什么需要这一模块</h2>
+<p>GFS 是 0.25° 的全球粗网格气象，CMAQ 要的是 3 km 城市尺度、逐小时、含边界层与地表单量的三维气象场。中间必须有人<strong>定义网格、解码气象、插值、积分物理方程</strong>——这就是 WPS 与 WRF 的分工。</p>
+<p>这一步也是最容易「跑通了却算错地方」的环节：某区曾因 d03 域中心偏移约 180—200 km，使受体点落在模拟域外，白白跑完三层 WRF 与 MCIP。</p>
+<hr />
+<h2>2. 核心概念与输入输出</h2>
+<h3>2.1 WPS 三步与 WRF 两步</h3>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>程序</th>
+<th>输入</th>
+<th>输出</th>
+<th>物理/数据含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 静态地理</td>
+<td><code>geogrid.exe</code></td>
+<td>地形/土地利用静态数据、<code>&lt;code&gt;namelist.wps&lt;/code&gt;</code> 的 <code>&amp;geogrid</code></td>
+<td><code>geo_em.d01.nc</code> / <code>d02</code> / <code>d03</code></td>
+<td>定义三层嵌套网格、投影、地形高程、土地利用类别</td>
+</tr>
+<tr>
+<td>② 气象解码</td>
+<td><code>ungrib.exe</code></td>
+<td><code>.wrfready</code>（GRIB2）+ <code>Vtable.GFS</code></td>
+<td><code>FILE:YYYY-MM-DD_HH</code></td>
+<td>把 GRIB2 消息按 Vtable 映射为 WPS 中间格式；缺 2m/10m/土壤会在此或 <code>real.exe</code> 暴露</td>
+</tr>
+<tr>
+<td>③ 水平插值</td>
+<td><code>metgrid.exe</code></td>
+<td><code>geo_em.d0X</code> + <code>FILE:*</code></td>
+<td><code>met_em.d0X.YYYY-MM-DD_HH:00:00.nc</code></td>
+<td>把气象场水平插值到各嵌套域网格</td>
+</tr>
+<tr>
+<td>④ 初边界生成</td>
+<td><code>real.exe</code></td>
+<td><code>met_em.d0X_*</code> + <code>namelist.input</code></td>
+<td><code>wrfinput_d0X</code>、<code>wrfbdy_d01</code></td>
+<td>垂直插值到模式层、生成初始场与 d01 侧边界</td>
+</tr>
+<tr>
+<td>⑤ 数值积分</td>
+<td><code>wrf.exe</code></td>
+<td><code>wrfinput_d0X</code>、<code>wrfbdy_d01</code> + TBL</td>
+<td><code>wrfout_d0X_*</code>（逐时）</td>
+<td>求解大气动力与物理过程，输出三维逐时气象场</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键分工</strong>：<code>real.exe</code> 是「准备初边界」，不积分；<code>wrf.exe</code> 才是「造虚拟天气」。MCIP 只读 <code>wrfout_d03_*</code>。</p>
+<h3>2.2 <code>namelist.wps</code> 关键参数（某区样例值）</h3>
+<pre><code>&amp;share
+ max_dom = 3,  interval_seconds = 21600        ! 6 h 一帧 GFS
+&amp;geogrid
+ parent_id         = 1, 1, 2
+ parent_grid_ratio = 1, 3, 3
+ i_parent_start    = 1, 13, 36                  ! d03 必须在 36，不能是 16
+ j_parent_start    = 1, 13, 36
+ e_we              = 55, 91, 61                 ! 网格点数（格心数比它少 1）
+ e_sn              = 55, 91, 61
+ dx = dy = 27000                                ! d01 27 km；d02 9 km；d03 3 km
+ map_proj = 'lambert'
+ ref_lat = XX.XX, ref_lon = XXX.XX   # 脱敏占位
+ truelat1 = XX.XX, truelat2 = XX.XX, stand_lon = XXX.XX   # 脱敏占位
+ geog_data_path = 'GFS数据目录/WPS_GEOG/WPS_GEOG_LOW_RES'
+</code></pre>
+<h3>2.3 <code>namelist.input</code> 关键参数（某区样例值）</h3>
+<pre><code>&amp;time_control  run_hours = 60, history_interval = 60,60,60, frames_per_outfile = 1,1,1
+&amp;domains       time_step = 150, max_dom = 3, e_vert = 35,35,35, p_top_requested = 5000
+               num_metgrid_levels = 34, num_metgrid_soil_levels = 4
+               dx = 27000, 9000, 3000
+               i/j_parent_start = 1, 13, 36,  parent_grid_ratio = 1, 3, 3
+&amp;physics       physics_suite = 'CONUS'        ! 其余物理项 -1 由套件统一指定
+               radt = 27, 9, 3,  num_soil_layers = 4,  sf_urban_physics = 0,0,0
+&amp;bdy_control   specified = .true., .false., .false.;  nested = .false., .true., .true.
+</code></pre>
+<p><strong>数字辨析（容易记混）</strong>：
+- <code>e_we/e_sn = 61/61</code> 是 d03 的<strong>网格点数</strong>（60×60 格心）；MCIP 裁剪后为 <strong>58×58</strong>。启动留言蓝图中的「三层域 58×58」指 MCIP 输出，不是 WPS/WRF 的 <code>e_we/e_sn</code>。
+- <code>num_metgrid_levels = 34</code> 是 GFS 输入气压层数；<code>e_vert = 35</code> 是 WRF 模式垂直层数；MCIP 输出为 <strong>34 层</strong>。三者含义不同，不可混填。
+- <code>num_metgrid_soil_levels = 4</code> 与 <code>num_soil_layers = 4</code> 必须与 <code>.wrfready</code> 中的 4 层土壤消息一致，否则 <code>real.exe</code> 报错。</p>
+<h3>2.4 查找表（TBL）与常见报错</h3>
+<ul>
+<li><code>wrf.exe</code> 运行目录必须链接 <code>WRF/test/em_real</code> 下的 <code>ozone_plev.formatted</code> 与 RRTMG 辐射数据；缺臭氧文件会直接报缺文件而中止。</li>
+<li><code>GRIBFILE.AAA/AAB/...</code> 是 <code>ungrib</code> 生成的 GRIB 链接，必须与 <code>Vtable.GFS</code> 匹配；<code>Vtable</code> 文件名不可写错。</li>
+<li><code>rsl.error.0000</code> 是 WRF 并行运行的第一错误日志；<code>real.log</code> / <code>geogrid.log</code> / <code>metgrid.log</code> 分别记录准备阶段。</li>
+</ul>
+<hr />
+<h2>3. 某区教学样例对照</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>真实路径与数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>案例目录</td>
+<td><code>.../某区WRF-CMAQ-ISAM样板工程/cases/test_mouqu_3dom/</code></td>
+</tr>
+<tr>
+<td>配置与日志</td>
+<td><code>namelist.wps</code>、<code>namelist.input</code>、<code>geogrid.log</code>、<code>ungrib.log</code>、<code>metgrid.log</code>、<code>real.log</code>、<code>rsl.error.0000</code>、<code>run_3dom.sh</code>、<code>run_3dom_real_wrf.sh</code></td>
+</tr>
+<tr>
+<td>域中心修正</td>
+<td>d03 <code>i/j_parent_start</code> 从 <strong>16 改到 36</strong>；修正前 <code>GRIDCRO2D</code> 经纬度修正前 d03 域（坐标已脱敏），某区受体点坐标已脱敏 <strong>在域外</strong>；修正后 <code>GRIDDESC XORIG=-87000</code>，经纬度修正后 d03 域（坐标已脱敏），中心 <strong>域中心坐标已脱敏</strong>，受体点在域内</td>
+</tr>
+<tr>
+<td>样板时段</td>
+<td>2026-12-16 00:00 — 12-18 12:00（60 h），WRF 三层 61 帧；MCIP 从 01:00 起共 60 时次</td>
+</tr>
+<tr>
+<td>彩排机时</td>
+<td><code>rehearsal_pipeline.py</code> 实测：GFS 2.6 min、WPS 2.2 min、<code>real.exe</code> 通过；WRF 约 <strong>3.8 分钟/模拟小时</strong>，10 天段约 15 h</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判据</strong>：任何换城市或换时段的运行，第一步验收不是「有没有跑完」，而是<strong>用 <code>GRIDCRO2D</code> 的经纬度范围确认受体点落在 d03 内</strong>。跑完却域心偏了，等于全链白跑。</p>
+<hr />
+<h2>4. 动手练习与自测</h2>
+<p><strong>练习（在独立副本中，不执行现网脚本）</strong>
+1. 复制 <code>namelist.wps</code> 到个人练习目录，把 <code>i/j_parent_start</code> 临时改回 <code>16</code>，对照下文说明 d03 中心会向哪个方向偏移、为什么某区会落在域外。
+2. 把 <code>start_date/end_date</code> 改为另一个 60 h 窗口，列出 <code>ungrib</code> 需要的 <code>FILE:*</code> 时次（每 6 h 一帧，含 spin-up 边界）。
+3. 只读打开 <code>rsl.error.0000</code>、<code>real.log</code>，辨认正常结束与 FATAL 的差别。</p>
+<p><strong>自测</strong>
+- L2-1：<code>geogrid</code>、<code>ungrib</code>、<code>metgrid</code> 各做什么？<code>real.exe</code> 与 <code>wrf.exe</code> 的分工是什么？
+- L2-2：<code>num_metgrid_soil_levels=4</code> 与 <code>.wrfready</code> 有什么关系？为什么会报 <code>NUM_METGRID_SOIL_LEVELS=0</code>？
+- L2-3：为什么 d03 <code>i/j_parent_start</code> 必须改成 36？如何用 <code>GRIDCRO2D</code> 验收？
+- L2-4： ozone 与 RRTMG 查找表缺失会导致什么？应在哪个目录补齐链接？</p>
+<p><strong>通过标准</strong>：能逐项解释 <code>namelist.wps</code> / <code>namelist.input</code> 中上述全部参数，并能说清「61×61 网格点 → 58×58 MCIP 输出」的来龙去脉。</p>
+<blockquote>
+<p>参考答案见 <code>自测题库与答案.md</code> L2 部分。</p>
+</blockquote></section>
+<section id="mod-3"><div class="fn">源文件：L3_MCIP.md</div><h1>L3 · MCIP（WRF 气象 → CMAQ 气象驱动）</h1>
+<blockquote>
+<p>四段式：为什么需要 → 核心概念与输入输出 → 某区教学样例对照 → 动手练习与自测
+学习日：D12—D15 ｜ 前置：L2 ｜ 关联：</p>
+</blockquote>
+<hr />
+<h2>1. 为什么需要这一模块</h2>
+<p>WRF 输出的是气象学格式的 <code>wrfout</code>（netCDF，变量如 <code>T2</code>、<code>Q2</code>、<code>U10</code>、<code>PBL</code>、<code>DENS</code> 的某些派生量），而 CMAQ 只认 <strong>I/O API 规范的 netCDF</strong>（带 <code>TFLAG</code>、<code>GDNAM</code>、<code>VGLVLS</code>、<code>VAR-LIST</code> 等全局属性，变量按 <code>[TSTEP,LAY,ROW,COL]</code> 排列）。MCIP（Meteorology-Chemistry Interface Processor）就是两者之间的<strong>格式与物理量翻译器</strong>。</p>
+<p>同时，MCIP 是把「WRF 域中心是否对准受体点」这件事最终坐实的地方：所有落格、经纬度范围、边界层诊断都以 <code>GRIDCRO2D</code> 为准。</p>
+<hr />
+<h2>2. 核心概念与输入输出</h2>
+<h3>2.1 输入与输出</h3>
+<ul>
+<li><strong>输入</strong>：<code>wrfout_d03_*</code>（最内层 3 km）、<code>namelist.mcip</code>（经 <code>fort.8</code> 链接）、<code>GRIDDESC</code> 空模板（经 <code>fort.4</code> 链接）、<code>wrfout</code> 逐文件链接到 <code>fort.10+</code>。</li>
+<li><strong>输出</strong>（8 个 I/O API 文件，环境变量逐个指定）：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GRIDDESC</code></td>
+<td>网格描述：投影、原点 <code>XORIG/YORIG</code>、格距、行列数、层数</td>
+</tr>
+<tr>
+<td><code>GRIDCRO2D</code></td>
+<td>交叉点二维经纬度与地形高程 —— <strong>验收受体点落格的第一个文件</strong></td>
+</tr>
+<tr>
+<td><code>GRIDBDY2D</code> / <code>GRIDDOT2D</code></td>
+<td>边界二维 / 点阵二维网格信息</td>
+</tr>
+<tr>
+<td><code>METCRO2D</code></td>
+<td>交叉点二维气象：<code>PBL</code>、<code>WSPD10</code>、<code>WDIR10</code>、<code>TEMP2</code>、<code>HFX</code> 等</td>
+</tr>
+<tr>
+<td><code>METCRO3D</code></td>
+<td>交叉点三维气象：<code>DENS</code>（空气密度）、<code>TA</code>（温度）、风场、湿度等</td>
+</tr>
+<tr>
+<td><code>METDOT3D</code> / <code>METBDY3D</code></td>
+<td>点阵三维 / 边界三维气象</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>重要变量名辨析</strong>：MCIP 的 <code>METCRO3D</code> 空气密度变量是 <code>DENS</code>、温度是 <code>TA</code>，<strong>没有 <code>TEMP</code></strong>。本案例把 CAMS 气溶胶 kg/kg 转 μg/m³ 时按气压层匹配域平均 <code>DENS</code>，比理想气体近似更可溯源。</p>
+</blockquote>
+<h3>2.2 I/O API 头规范（为什么 <code>DESC3</code> 会报 <code>NC_ENOTATT(-43)</code>）</h3>
+<p>写 I/O API 文件必须满足：全局属性 <code>NLAYS</code>（<strong>不是 <code>NLAYERS</code></strong>）、<code>VGLVLS</code> 长度为 <code>NLAYS+1</code>、<code>GDNAM</code>（16 字符补齐）、<code>UPNAM</code>、<code>FILEDESC</code>、<code>HISTORY</code>、<code>VAR-LIST</code>（每个变量 16 字符补齐）、<code>NVARS</code> 含 <code>TFLAG</code> 之外的变量数；每个变量须有 <code>long_name</code>（16）、<code>units</code>（16）、<code>var_desc</code>（80）补齐，否则读盘报 <code>NC_ENOTATT(-43)</code>。修补脚本见 <code>scripts/fix_ioapi_header.py</code>。</p>
+<h3>2.3 <code>namelist.mcip</code> 关键项（某区样例值）</h3>
+<pre><code>&amp;USERDEFS
+ ioform = 1,           lpv = 0,  lwout = 0,  luvbout = 1
+ mcip_start = &quot;2026-12-16-01:00:00.0000&quot;
+ mcip_end   = &quot;2026-12-18-12:00:00.0000&quot;
+ intvl = 60
+ coordnam = &quot;LamCon_29N_120E&quot;
+ grdnam   = &quot;MOUQU3KM&quot;
+ btrim = 0,  wrf_lc_ref_lat = XX.XX,  makegrid = 1   # 坐标脱敏占位
+</code></pre>
+<h3>2.4 exit 103 的定位与处置（总验收 Q3）</h3>
+<p><strong>真实事故</strong>：d03 从 <code>i/j_parent_start=16</code> 修到 <code>36</code> 后重跑 WRF 成功，但 MCIP 首次重跑失败（<code>exit 103</code>）。</p>
+<ul>
+<li><strong>根因</strong>：<code>run_mcip_3dom.sh</code> 只清理 <code>fort.*</code>、<code>GRIDDESC</code>、<code>*.log</code>，<strong>没有删旧 <code>.nc</code></strong>。旧 <code>GRIDCRO2D</code> 的 <code>XORIG=-267000</code> 与新 <code>-87000</code> 冲突，程序在 <code>OUTGM3IO</code> 处中止。</li>
+<li><strong>处置</strong>：清理输出目录中旧 <code>*.nc</code>（<code>rm -f *.nc</code>）后重跑，得到 <code>NORMAL TERMINATION</code>。</li>
+<li><strong>定位顺序</strong>：① 看 <code>mcip.log</code> 末尾定位中止子程序（如 <code>OUTGM3IO</code>）；② 核对 <code>GRIDDESC</code> 的 <code>XORIG/YORIG</code> 与旧 <code>GRIDCRO2D</code> 是否一致；③ 检查是否残留旧 <code>.nc</code>；④ 确认 <code>fort.10+</code> 链接的 <code>wrfout_d03_*</code> 是否属于本次域与时段；⑤ 重跑并核对 <code>TFLAG</code> 时次与网格范围。</li>
+</ul>
+<blockquote>
+<p><strong>纪律</strong>：这是<strong>独立输出目录的临时产物清理</strong>，与 <code>GFS数据目录</code> 清理冻结是两回事；不得把「清理 MCIP 旧输出」泛化到 GFS数据目录。</p>
+</blockquote>
+<hr />
+<h2>3. 某区教学样例对照</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>真实值（来自 <code>cases/test_mouqu_3dom/mcip_out/</code> 与 <code>mcip_气象诊断结论.md</code>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>网格</td>
+<td><code>MOUQU3KM</code>，58×58，3 km，34 层；经纬度范围已脱敏</td>
+</tr>
+<tr>
+<td>GRIDDESC</td>
+<td><code>XORIG=-87000</code>（修正前 <code>-267000</code>）</td>
+</tr>
+<tr>
+<td>时次</td>
+<td>60 小时（2026-12-16 01:00 → 12-18 12:00）；输入 WRF 三层 61 帧</td>
+</tr>
+<tr>
+<td>PBL</td>
+<td>均值 322.7 m；5% 分位 47.6 m；95% 分位 755.4 m；白天均值 270.8 m、夜间 359.9 m</td>
+</tr>
+<tr>
+<td>10 m 风速</td>
+<td>均值 2.771 m/s；静风（&lt;0.5 m/s）格占比 1.86%；静风格 &gt;30% 的时次 0 小时</td>
+</tr>
+<tr>
+<td>2 m 气温</td>
+<td>均值 277.3 K（约 4.2 ℃）</td>
+</tr>
+<tr>
+<td>诊断脚本</td>
+<td><code>scripts/diag_mcip_mouqu.py</code> → <code>mcip_逐时气象诊断.csv</code>、<code>mcip_诊断汇总.json</code>、<code>mcip_气象诊断结论.md</code></td>
+</tr>
+<tr>
+<td>LUFRAC_CRO</td>
+<td>MCIP 无 <code>LUFRAC_CRO</code> 时，由 <code>scripts/build_lufrac_cro.py</code> 从 <code>DLUSE</code> 生成 40 层 one-hot 文件（头属性 <code>NLAYS=40</code>、<code>GDNAM=MOUQU3KM</code>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>注意历史文档口径</strong>：<code>mcip_气象诊断结论.md</code> 与 <code>00_总体技术方案.md</code> 中的「域中心不在某区」「排放网格 88×88 不符」等描述，对应的是 <strong>d03 修正前 / 排放网格化前</strong> 的中间状态；修正后真实状态见上表及 <code>CMAQ_ISAM某区案例_运行与诊断说明.md</code>。教学时务必按时间与证据链区分，不可把旧诊断结论当成最终结论。</p>
+<hr />
+<h2>4. 动手练习与自测</h2>
+<p><strong>练习（只读观察 / 独立副本）</strong>
+1. 只读打开 <code>cases/test_mouqu_3dom/mcip_out/GRIDDESC</code> 与 <code>GRIDCRO2D.nc</code> 的属性，核对 <code>XORIG=-87000</code> 与经纬度范围，确认某区受体点（坐标已脱敏）在域内。
+2. 读 <code>scripts/diag_mcip_mouqu.py</code>，说明它从 <code>METCRO2D</code> 读取了哪些变量、<code>PBL均值</code> 与 <code>静风格占比</code> 如何计算。
+3. 在独立副本里模拟 exit 103：保留一份旧 <code>GRIDCRO2D</code>（不同 <code>XORIG</code>）再跑同一脚本，观察冲突发生点（<strong>不得对现网目录操作</strong>）。</p>
+<p><strong>自测</strong>
+- L3-1：MCIP 的输入、输出各是什么？为什么要过 MCIP 而不能把 <code>wrfout</code> 直接给 CCTM？
+- L3-2：<code>GRIDCRO2D</code>、<code>METCRO2D</code>、<code>METCRO3D</code>、<code>LUFRAC_CRO</code> 各自的角色？
+- L3-3：一次 MCIP exit 103 怎么定位与处置？（总验收 Q3）
+- L3-4：I/O API 头中 <code>NLAYS</code>、<code>VGLVLS</code>、<code>VAR-LIST</code> 各有什么规范？<code>DESC3</code> 报 <code>NC_ENOTATT(-43)</code> 通常缺什么？</p>
+<p><strong>通过标准</strong>：能独立复述 exit 103 五步定位顺序，准确区分「MCIP 输出目录清理」与「GFS数据目录清理冻结」，并说明 <code>DENS</code>/<code>TA</code> 的变量名口径。</p>
+<blockquote>
+<p>参考答案见 <code>自测题库与答案.md</code> L3 部分。</p>
+</blockquote></section>
+<section id="mod-4"><div class="fn">源文件：L4_ICON_BCON与排放.md</div><h1>L4 · ICON/BCON 与排放（给 CCTM 备齐化学 inputs）</h1>
+<blockquote>
+<p>四段式：为什么需要 → 核心概念与输入输出 → 某区教学样例对照 → 动手练习与自测
+学习日：D16—D18 ｜ 前置：L3 ｜ 关联：</p>
+</blockquote>
+<hr />
+<h2>1. 为什么需要这一模块</h2>
+<p>CCTM 求解的是「某个网格里，某种污染物在某一小时有多少」。除了 MCIP 气象场，它还必须知道三件事：</p>
+<ol>
+<li><strong>起点</strong>：模拟开始时域内各物种浓度（<code>ICON</code>，初始条件）；</li>
+<li><strong>边界</strong>：风从域外吹进来时带进来的浓度（<code>BCON</code>，边界条件）；</li>
+<li><strong>源</strong>：域内每小时排了多少、分别是什么化学物种（网格化排放 <code>EMIS</code>）。</li>
+</ol>
+<p>三者缺一不可，且<strong>物种表必须与 CRACMM3 化学机制完全对齐</strong>。某区样板在打通这一步时，先后解决过 Lambert 反算公式、GRIB 缺测值、I/O API 头规范、292 物种全集对齐等 9 类问题。</p>
+<hr />
+<h2>2. 核心概念与输入输出</h2>
+<h3>2.1 CAMS → ICON/BCON 的四步转换</h3>
+<pre><code>CAMS ADS 三组 GRIB（gas / aero / surface）
+   │ ① 按 long_name 核对 aermr 编号；自研 239 条映射表
+   ▼
+SpecDef_CAMS_to_CRACMM3.csv（A 直接 16 / B 模态族分配 12 / C 机理默认零值 211）
+   │ ② grib_to_ioapi_cams.py：Lambert 反算 + 缺测置 NaN + 密度换算
+   ▼
+I/O API 逐 3 h 浓度场（NVARS=245 含 PRES，TFLAG 正确）
+   │ ③ fill_cracmm3_species.py + hourly_iconbc.py：按 benchmark ICON 292 物种全集对齐；线性时间插值至逐小时
+   ▼
+fix_ioapi_header.py 修补头属性 → 292 物种逐小时文件（TSTEP=10000）
+   │ ④ run_icon_bcon_mouqu.csh（ICON/BCON regrid）
+   ▼
+ICON_MOUQU3KM.nc（1 时次 × 34 层 × 246 变量；O3 0.04553 ppmV）
+BCON_MOUQU3KM.nc（60 时次 × 34 层 × 246 变量；O3 0.04966 ppmV）
+</code></pre>
+<p><strong>三个关键坑</strong>：
+- Lambert 反算时 <code>x, y</code> 必须先除以地球半径 <code>R=6371200 m</code>，否则算出纬度 −90°、插值全部越界（O₃ 出现 −568 ppmV 负值）。
+- GRIB1 缺测值 <code>3.4028e38</code> 须置 <code>NaN</code> 再插值，否则转 float32 溢出。
+- 气溶胶从 kg/kg 转 μg/m³ 时，按气压层匹配 MCIP <code>METCRO3D</code> 的域平均 <strong><code>DENS</code></strong>（不是 <code>TEMP</code>，也没有 <code>TEMP</code> 变量），比理想气体近似更可溯源。
+- 转换脚本统一在 WSL 运行：Windows 开发 Python 的 <code>netCDF4</code> 读中文路径失败。</p>
+<p><strong>I/O API 头规范</strong>：<code>NLAYS</code>（非 <code>NLAYERS</code>）、<code>VGLVLS</code> 长度 <code>NLAYS+1</code>、<code>GDNAM/UPNAM/FILEDESC/HISTORY/VAR-LIST</code>、<code>NVARS</code> 含 <code>PRES</code>，每个变量须有 <code>long_name</code>/<code>units</code>/<code>var_desc</code>（长度 16/16/80 补齐），否则 <code>DESC3</code> 报 <code>NC_ENOTATT(-43)</code>。</p>
+<h3>2.2 排放清单 → CRACMM3 网格化排放</h3>
+<p><code>build_cracmm3_emissions.py</code> 把局方清单 <strong>15 粗物种</strong>转成 CMAQ 可读的 <strong>29 物种 CRACMM3 排放文件</strong> <code>EMIS_MOUQU3KM_20261216.nc</code>：</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>处理方式</th>
+<th>单位与守恒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PM 5 类</td>
+<td>映射为 <code>POC</code>/<code>PNO3</code>/<code>PSO4</code>/<code>PEC</code>/<code>PMOTHR</code></td>
+<td>g/s，PM 质量守恒</td>
+</tr>
+<tr>
+<td><code>SO₂</code> / <code>NO</code> / <code>NO₂</code> / <code>CO</code></td>
+<td>按 <code>desid_vars.F</code> 分子量换算</td>
+<td>moles/s</td>
+</tr>
+<tr>
+<td>VOC 总量</td>
+<td>按 2025 受体侧 VOCs 类别组成分种为 <strong>22 个</strong> CRACMM3 物种</td>
+<td><strong>84.29% 映射；卤代烃 15.7% 未映射显式披露</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>换算基础</strong>：<code>排放率(g/s) = 排放量(kg/日) × 1000 / 86400</code>；文件时间分配按典型日变化曲线（机动车双峰、餐饮午晚峰、工业 24 h 或一班制、扬尘白天 8—18 时），空间分配按经纬度落网格。</p>
+<p><strong>清单缺口（R-22，必须披露）</strong>：移动源尾气与道路扬尘因缺道路长度与坐标（长度 TODO），<strong>未并入网格化排放</strong>；烟囱参数（高度、内径、出口速度、温度）为行业经验假设；VOC 分种用受体组成代替排放源谱，属于显式假设，需做敏感性分析。</p>
+<blockquote>
+<p><strong>禁止循环论证</strong>：不得用受体模型贡献反推线源再喂给 ISAM。</p>
+</blockquote>
+<hr />
+<h2>3. 某区教学样例对照</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>真实路径与值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>映射表</td>
+<td><code>.../某区WRF-CMAQ-ISAM样板工程/data/cams_icbc/SpecDef_CAMS_to_CRACMM3.csv</code>（239 条）</td>
+</tr>
+<tr>
+<td>映射脚本</td>
+<td><code>scripts/build_cams_cracmm3_mapping.py</code>、<code>scripts/grib_to_ioapi_cams.py</code>、<code>scripts/fill_cracmm3_species.py</code>、<code>scripts/hourly_iconbc.py</code>、<code>scripts/fix_ioapi_header.py</code></td>
+</tr>
+<tr>
+<td>排放脚本</td>
+<td><code>scripts/grid_emissions_58x58.py</code>（15 物种 g/s，73 源在域内）、<code>scripts/build_cracmm3_emissions.py</code>（29 物种）</td>
+</tr>
+<tr>
+<td>方法学依据</td>
+<td><code>03_排放清单方法学与依据.md</code>：点源 3 高架 + 17 工业；移动源 12 条道路；道路扬尘 12 条；工地 12、堆场 17、加油站 3、汽修 2、餐饮 37</td>
+</tr>
+<tr>
+<td>运行顺序</td>
+<td>见 <code>CMAQ_ISAM某区案例_运行与诊断说明.md</code> 第五节（复现顺序 1—4）</td>
+</tr>
+<tr>
+<td>案例边界</td>
+<td>本个例 IC/BC 与排放用于 <strong>2026-12-16—18 技术链路验证</strong>；2025 彩排沿用这套边界与排放属<strong>占位</strong>，化学评估仅作工程彩排，不进正式报告结论</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. 动手练习与自测</h2>
+<p><strong>练习（只读观察 / 独立副本）</strong>
+1. 只读打开 <code>SpecDef_CAMS_to_CRACMM3.csv</code>，数出 A/B/C 三类映射条数，指出 <code>aermr09</code> 与 <code>aermr10</code> 对应的物种及其 <code>long_name</code> 依据。
+2. 读 <code>scripts/fix_ioapi_header.py</code>，列出它修补的 8 个全局属性与 3 个变量属性。
+3. 在独立副本中把 <code>build_cracmm3_emissions.py</code> 的 VOC 映射比例打印出来，核对 84.29% 与 15.7% 的披露口径。</p>
+<p><strong>自测</strong>
+- L4-1：ICON 与 BCON 分别是什么？数据来源是什么？为什么不能用 GFS 代替？
+- L4-2：CAMS 全球预报的 <code>aermr</code> 编号为什么必须按 <code>long_name</code> 核对？239 条映射的三类含义是什么？
+- L4-3：I/O API 头报 <code>NC_ENOTATT(-43)</code> 如何定位？<code>NLAYS</code>、<code>VGLVLS</code>、<code>VAR-LIST</code> 的规范是什么？
+- L4-4：15 粗物种如何转成 29 种 CRACMM3 排放？为什么 ANTH 标签会显著低于 ICO/BCO？</p>
+<p><strong>通过标准</strong>：能画出 CAMS→ICON/BCON 四步与清单→CRACMM3 排放两条支路，并准确说明「84.29% 映射、卤代烃 15.7% 未映射」「缺移动源道路线源」两项必须披露的边界。</p>
+<blockquote>
+<p>参考答案见 <code>自测题库与答案.md</code> L4 部分。</p>
+</blockquote></section>
+<section id="mod-5"><div class="fn">源文件：L5_CCTM与ISAM.md</div><h1>L5 · CCTM + ISAM（化学传输与来源染色）</h1>
+<blockquote>
+<p>四段式：为什么需要 → 核心概念与输入输出 → 某区教学样例对照 → 动手练习与自测
+学习日：D19—D22 ｜ 前置：L4 ｜ 关联：</p>
+</blockquote>
+<hr />
+<h2>1. 为什么需要这一模块</h2>
+<p>到 L4 为止，MCIP 气象、ICON/BCON 化学边界与 CRACMM3 排放三类输入都已就位。CCTM 负责把它们<strong>在三维网格上按物理与化学方程推进</strong>：平流、扩散、气相化学、气溶胶动力学与热力学、云过程、干湿沉降，输出每个网格每小时的物种浓度。</p>
+<p>ISAM 则在此基础上给指定来源「染色」：对每一个标签复制一套示踪物种，与总物种经历相同过程，但排放只加在指定来源上。于是可以回答「监测点的 O₃、NO₂、一次 PM 里，本地排放 / 边界输入 / 初始场 / 其余过程各占多少」。<strong>标签闭合偏差是判断 ISAM 运行是否可信的核心硬指标</strong>（总验收 Q5）。</p>
+<hr />
+<h2>2. 核心概念与输入输出</h2>
+<h3>2.1 CCTM 运行配置（<code>run_cctm_mouqu.csh</code> 关键项）</h3>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>某区样例值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>机制与可执行</td>
+<td><code>MECH=cracmm3</code>、<code>BLD_CCTM_v6_ISAM_gcc_cracmm3/CCTM_v6_ISAM.exe</code></td>
+<td>CMAQ v6.0 + CRACMM3 + ISAM 版</td>
+</tr>
+<tr>
+<td>网格</td>
+<td><code>GRID_NAME=MOUQU3KM</code>、<code>NX=NY=58</code>、<code>NZ=34</code>、<code>3 km</code></td>
+<td>与 <code>GRIDDESC</code> 严格一致</td>
+</tr>
+<tr>
+<td>并行与输出</td>
+<td><code>NPROCS=8</code>、<code>NPCOL_NPROW="4 2"</code>、<code>OUTDIR=/home/ubuntu/data/cctm_out_mouqu</code></td>
+<td>输出置于 WSL 本地盘，避免跨文件系统写盘瓶颈；主时间步 21.9 s → 9.1 s</td>
+</tr>
+<tr>
+<td>时段</td>
+<td><code>START_DATE=2026-12-16</code>、<code>STTIME=010000</code>、<code>NSTEPS=600000</code>、<code>TSTEP=010000</code>、<code>NEW_START=TRUE</code></td>
+<td>60 h、逐小时输出</td>
+</tr>
+<tr>
+<td>物种输出</td>
+<td><code>CONC_SPCS="ALL"</code>、<code>AVG_CONC_SPCS="ALL"</code>、<code>ACONC_BLEV_ELEV="1 1"</code></td>
+<td><strong>不支持 <code>PM25_TOT</code></strong>，必须写 <code>ALL</code></td>
+</tr>
+<tr>
+<td>显式关闭</td>
+<td><code>CTM_BIOGEMIS_BE/MG=N</code>、<code>CTM_WB_DUST=N</code>、<code>CTM_LNO_ONLINE=N</code>、<code>CTM_ABFLUX=N</code>、<code>CTM_USE_STAGE=N</code>、<code>KZMIN=N</code></td>
+<td>无对应中国区地表输入，显式关闭；<code>KZMIN=N</code> 避开 PURB</td>
+</tr>
+<tr>
+<td>边界/排放</td>
+<td><code>INIT_CONC_1=ICON_MOUQU3KM.nc</code>、<code>BNDY_CONC_1=BCON_MOUQU3KM.nc</code>、<code>GR_EMIS_001=EMIS_MOUQU3KM_20261216.nc</code>、<code>GR_EMIS_LAB_001=GRIDDED_EMIS</code></td>
+<td>排放流标签必须与 ISAM 控制文件逐字一致</td>
+</tr>
+<tr>
+<td>数值稳定</td>
+<td><code>NH3=0.1 ppb</code> 清洁背景、<code>NETCDF4_CLASSIC</code></td>
+<td>避免 CMAQ v6.0_alpha1 CKSUMMER 在 <code>NR_CKSUM=0</code> 时误判 NaN、避免 2 GB 限制</td>
+</tr>
+<tr>
+<td>输出清理</td>
+<td>执行前 <code>rm -f CCTM_*.nc CCTM_BUDGET_*.txt CTM_LOG_???.*</code></td>
+<td>日志须在 <code>$OUTDIR</code> 生成，防止旧文件污染</td>
+</tr>
+</tbody>
+</table>
+<h3>2.2 ISAM 标签机制与控制文件</h3>
+<p><code>cases/test_mouqu_3dom/isam_control_mouqu.txt</code> 真实内容：</p>
+<pre><code>TAG CLASSES     |ALL
+
+TAG NAME        |ANTH
+REGION(S)       |EVERYWHERE
+EMIS STREAM(S)  |GRIDDED_EMIS
+
+ENDLIST eof
+</code></pre>
+<ul>
+<li><strong>四类标签含义</strong>：<code>ANTH</code> = 本地人为排放（网格化清单，缺移动线源）；<code>BCO</code> = CAMS 边界输入；<code>ICO</code> = CAMS 初始输入；<code>OTH</code> = 其余过程。后三类由 ISAM 自动补齐。</li>
+<li><strong>v5.3+ 双处注册</strong>：<code>isam_control</code> 中标签 + 运行脚本 <code>CTM_ISAM=Y</code>、<code>SA_IOLIST</code>、<code>ISAM_REGIONS</code>、<code>ISAM_NEW_START</code>；同时区域名必须在 <code>CMAQ_Control.nml</code> 的 <code>&amp;Desid_RegionDef</code> 注册（如 <code>'ALL','ISAM_REGIONS','ALL'</code>）。仅设 <code>ISAM_REGIONS</code> 环境变量不生效，会报 <code>ISAM_STREAMS ... region not found in available emissions regions</code>（旧讲义第 6.4 节同一坑）。</li>
+<li><strong>输入流对应</strong>：<code>EMIS STREAM(S)</code> 必须与运行脚本 <code>GR_EMIS_LAB_xxx</code> / <code>STK_EMIS_LAB_xxx</code> 完全一致；本案 <code>GRIDDED_EMIS</code> 与 <code>GR_EMIS_LAB_001</code> 对应。</li>
+<li><strong>区域掩码与地表文件</strong>：<code>build_isam_regions.py</code> 生成单变量 <code>ALL=1</code> 全域 <code>GRIDMASK_MOUQU3KM.nc</code>；<code>build_lufrac_cro.py</code> 由 <code>DLUSE</code> 生成 40 层 one-hot <code>LUFRAC_CRO.nc</code>。两者都须随 <code>GRIDDESC</code> 重生成。</li>
+<li><strong>输出文件</strong>：<code>CCTM_ACONC</code>（逐时平均总浓度）、<code>CCTM_SA_ACONC</code>（逐时平均标签浓度，变量形如 <code>&lt;物种&gt;_&lt;标签&gt;</code>）、<code>CONC</code>/<code>SA_CONC</code>、<code>CGRID</code>/<code>SA_CGRID</code>、<code>DRYDEP</code>/<code>WETDEP</code> 及对应 SA 文件。气体单位 ppmV，气溶胶 μg/m³。</li>
+</ul>
+<h3>2.3 标签闭合偏差怎么验（总验收 Q5）</h3>
+<p>以 <code>scripts/diag_cctm_mouqu.py</code> 的算法为准：</p>
+<ol>
+<li>从 <code>ACONC</code> 取总浓度 <code>tot</code>（层 1）；</li>
+<li>从 <code>SA_ACONC</code> 取四类标签 <code>&lt;sp&gt;_ANTH</code> + <code>&lt;sp&gt;_BCO</code> + <code>&lt;sp&gt;_ICO</code> + <code>&lt;sp&gt;_OTH</code> 求和 <code>sm</code>；</li>
+<li>对一次 PM 组分，先按 <code>PM_SPECS</code> 15 个物种（<code>ASO4I/J</code>、<code>ANO3I/J</code>、<code>ANH4I/J</code>、<code>AECI/J</code>、<code>APOCI/J</code>、<code>AOTHRJ/I</code>、<code>ASOATJ</code>、<code>AHOMJ</code>、<code>AORGCJ</code>）分别求标签和，再与 15 物种总浓度之和比较；</li>
+<li>计算相对偏差 <code>rel_diff_pct = 100 × mean(sm − tot) / max(1e-12, mean(tot))</code>，并检查 <code>ACONC</code> 与 <code>SA_ACONC</code> 全变量 <code>NaN=0、Inf=0</code>。</li>
+</ol>
+<p><strong>判读</strong>：闭合偏差接近 0 说明 ISAM 质量守恒链路成立；但<strong>闭合成立 ≠ 结论可用</strong>，还必须过「清单完备 + 边界真实 + 性能评估达标」三关。</p>
+<hr />
+<h2>3. 某区教学样例对照</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>真实结果（<code>CMAQ_ISAM某区案例_运行结果核验.md</code>、<code>cctm_mouqu_diag.json</code>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>运行</td>
+<td>8 MPI + WSL 本地盘，4 h 59 m；有效逐时 <strong>59 小时</strong>（<code>2026350:010000</code> → <code>2026352:110000</code>），CONC/SA_CONC 含末时次 12:00，ACONC/SA_ACONC 至 11:00</td>
+</tr>
+<tr>
+<td>末步越界</td>
+<td><code>retrieve_time_de</code> 读 <code>MET_CRO_3D</code> 越界：MCIP 仅覆盖至 12-18 12:00，CCTM 写末个平均步需 13:00 气象场，属<strong>时段边界而非计算失败</strong></td>
+</tr>
+<tr>
+<td>有限值</td>
+<td>ACONC NaN=0、Inf=0；SA_ACONC NaN=0、Inf=0</td>
+</tr>
+<tr>
+<td>受体落格</td>
+<td>某区坐标已脱敏 → <code>row=29, col=30</code>，格心格心坐标已脱敏</td>
+</tr>
+<tr>
+<td>层 1 全域均值</td>
+<td>O₃ 0.017413 ppmV、NO₂ 0.013909 ppmV、SO₂ 0.001255 ppmV、CO 0.462148 ppmV；一次 PM 组分合计 3.269785 μg/m³；ASO4J 0.364531、ANO3J 0.327435、APOCJ 1.712757 μg/m³</td>
+</tr>
+<tr>
+<td>ISAM 标签（全域均值）</td>
+<td>O₃：ANTH 0.000710 / BCO 0.010556 / ICO 0.002975 / OTH 0.003172，偏差 <strong>−0.0000%</strong>；NO₂：0.000356 / 0.010351 / 0.001511 / 0.001692，偏差 <strong>+0.0000%</strong>；一次 PM：ANTH <strong>0.016463</strong> / BCO <strong>3.007858</strong> / ICO 0.227524 / OTH 0.017422，偏差 <strong>−0.0159%</strong></td>
+</tr>
+<tr>
+<td>判读</td>
+<td>ANTH 一次 PM 仅 0.016463 μg/m³、BCO 3.007858 μg/m³，与「清单仅含 5 类源、缺移动源道路线源、总排放约 9.5 g/s」一致；<strong>不得用 ANTH 占比评价真实移动源贡献，不得写入 2026 主报告来源结论</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>早期 benchmark 对照：<code>CMAQ_ISAM/benchmark/isam_out/isam_summary.md</code>（2022-07-01 单日、8 进程 4,203.6 s、SA_ACONC 103 物种×5 标签 = 515 变量，61/102 物种完全闭合、87/102 &lt;0.01%）。可用于理解标签原理，但<strong>不是某区结论</strong>。</p>
+</blockquote>
+<hr />
+<h2>4. 动手练习与自测</h2>
+<p><strong>练习（只读观察 / 独立副本）</strong>
+1. 只读打开 <code>run_cctm_mouqu.csh</code> 与 <code>isam_control_mouqu.txt</code>，逐项核对 <code>GR_EMIS_LAB_001=GRIDDED_EMIS</code> 与 <code>EMIS STREAM(S) |GRIDDED_EMIS</code> 的对应关系。
+2. 读 <code>scripts/diag_cctm_mouqu.py</code>，用自己的语言复述 15 物种 <code>PM_SPECS</code> 的标签求和与闭合偏差算法。
+3. 在独立副本中用 <code>cctm_mouqu_diag.json</code> 的实数手算一次 PM 的四类标签之和与相对偏差，核对是否得到 −0.0159%。</p>
+<p><strong>自测</strong>
+- L5-1：ISAM 标签 <code>ANTH/BCO/ICO/OTH</code> 分别代表什么？为什么 <code>ANTH</code> 不等于「全部本地排放」？
+- L5-2：ISAM 控制文件与运行脚本、区域定义之间有哪些必须一致的地方？
+- L5-3：闭合偏差怎么验？为什么 O3/NO2 偏差为 0.0000%、PM 为 −0.0159%？
+- L5-4：末步 <code>retrieve_time_de</code> 越界是不是计算失败？为什么？</p>
+<p><strong>通过标准</strong>：能准确复述闭合偏差计算步骤与真实数值（总验收 Q5 前半），并解释为何闭合通过仍不能解读定量来源贡献。</p>
+<blockquote>
+<p>参考答案见 <code>自测题库与答案.md</code> L5 部分。</p>
+</blockquote></section>
+<section id="mod-6"><div class="fn">源文件：L6_CALPUFF体系.md</div><h1>L6 · CALPUFF 体系（近场、逐源、非定常烟团）</h1>
+<blockquote>
+<p>四段式：为什么需要 → 核心概念与输入输出 → 某区教学样例对照 → 动手练习与自测
+学习日：D23—D25 ｜ 前置：L0 ｜ 关联：CALPUFF 某区 2025 案例 README</p>
+</blockquote>
+<hr />
+<h2>1. 为什么需要这一模块</h2>
+<p>CMAQ-ISAM 能算区域与二次化学，但当你只关心「<strong>这 3 家窑炉类点源 + 4 家工业点源，在静稳转风时会不会扫过监测站、峰值多大、落在哪个下风侧</strong>」，用 58×58×34 的三维网格模型去算 7 根烟囱既不经济也不必要。CALPUFF 体系正是为这类<strong>近场、少数源、复杂地形、非定常风</strong>的问题准备的。</p>
+<p>它也提供了一个极好的教学对照：把 7 个点源放进模型、结果只有观测的 0.66%，直观说明「过程模型的输入决定它能回答什么」，从而理解为什么主口径必须是受体模型。</p>
+<hr />
+<h2>2. 核心概念与输入输出</h2>
+<h3>2.1 三模块链条</h3>
+<pre><code>气象观测(地面站+探空+降水) + 地形DEM + 土地利用
+        └─→ CALMET（诊断三维逐时气象场）─→ calmet.dat（本案 78.8 MB / 96 h）
+                                                  ↓
+                     排放清单（点/面/体/线）+ CALPUFF.INP
+                                                  ↓
+                         CALPUFF（非定常高斯烟团）─→ conc.dat（1,554,483 B）
+                                                  ↓
+                         CALPOST（统计与合规后处理）─→ calpost.lst（92 KB）
+</code></pre>
+<p>可执行程序：<code>CALMET.EXE</code>、<code>CALPUFF.EXE</code>、<code>CALPOST.EXE</code>、<code>READ62.EXE</code>（探空解码，无真实探空时不用），归档于 <code>05_源模型_增强项/CALPUFF/bin/</code>。</p>
+<h3>2.2 CALMET：五类输入与七步诊断</h3>
+<table>
+<thead>
+<tr>
+<th>输入</th>
+<th>内容</th>
+<th>某区案例来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GEO.DAT</code></td>
+<td>网格参数、土地利用类别、地形高程、6 个建模选项 <code>IOPT2—7</code></td>
+<td>SRTM 3″ DEM + ESA WorldCover 10 m 重投影到 61×61、UTM50N、1 km</td>
+</tr>
+<tr>
+<td><code>SURF.DAT</code></td>
+<td>逐时地面观测（风速、风向、气温 K、相对湿度 %、气压 hPa、云高、总云量、降水码）</td>
+<td>2025 某区气象小时值；缺 9 h 线性插值；云量/云高无观测→假设晴空 <code>(250, 0)</code></td>
+</tr>
+<tr>
+<td><code>UP.DAT</code></td>
+<td>探空（气压、高度、温度、风向、风速），每 12 h 一条</td>
+<td><strong>合成探空</strong>：地面 + 6.5 K/km 递减率 + 幂律风廓线（α=0.15），共 12 条</td>
+</tr>
+<tr>
+<td><code>PRECIP.DAT</code></td>
+<td>逐时降水率（mm/h）</td>
+<td>窗口无降水，全 0</td>
+</tr>
+<tr>
+<td><code>CALMET.INP</code></td>
+<td>时间、时区、投影、网格、垂直层、开关</td>
+<td>模板生成，IBTZ=8、IRLG=96</td>
+</tr>
+</tbody>
+</table>
+<p><strong>七步诊断流程</strong>：初始猜测场 → 地形动力调整（斜坡流/阻塞）→ 观测同化（O'Brien 权重）→ 质量守恒（散度最小化）→ 平滑 → 微气象诊断（辐射、通量、<code>u*</code>、Monin-Obukhov 长度 L、混合层高度 Zi、<code>Kz</code>）→ 降水场。</p>
+<h3>2.3 CALPUFF：烟团而非烟羽</h3>
+<p>稳态高斯烟羽假设风定常均匀；真实风场随时空变化，烟羽被「切」成一个个<strong>烟团（puff）</strong>，每小时排放一组，各自随风漂移、扩散、变形，允许复杂地形、化学与沉降。</p>
+<ul>
+<li>高斯烟团浓度：<code>C(x,y,z) = Q/(2π σx σy σz) · exp(−y²/2σy²) · {exp(−(z−He)²/2σz²) + exp(−(z+He)²/2σz²)}</code>，<code>He = 烟囱几何高度 + 烟羽抬升 Δh</code>，第二项为地面镜像反射。</li>
+<li><code>Δh</code> 用 Briggs 公式（浮力/动量主导）；建筑物下洗本案未启用。</li>
+<li><strong>源类型</strong>：POINT（x,y、H、D、V、T、下洗标志、g/s）、AREA（顶点、面积、g/m²/s）、VOLUME（中心、初始 σ、g/s）、LINE（端点、线宽、高度、g/m/s）。</li>
+<li><strong>单位</strong>：清单 kg/d → g/s 为 <code>×1000/86400</code>；1 kg/d = 0.01157 g/s；<code>conc.dat</code> 数值单位 g/m³，×1e6 得 μg/m³。</li>
+<li><strong>关键开关</strong>：<code>METFM=1</code>（读 calmet.dat）、<code>MCHEM=0</code>（无化学）、<code>IDRY=0</code>、<code>IWET=0</code>、<code>MREG=0</code>（法规模式，设 1 会与 MWET/MDRY 冲突 FATAL）、<code>IPRTU=1</code>、<code>AVET=60</code>、<code>PGTIME=60</code>、<code>XBTZ=8</code>、<code>IRLG=96</code>。</li>
+</ul>
+<h3>2.4 CALPOST：统计与合规后处理</h3>
+<p><code>GROUP 0—3</code> 控制输入输出、时段、物种、层、单位与统计表。本案 <code>METRUN=1</code>（按文件内实际时段处理，避免 <code>METRUN=0</code> 结束时间越界报 <code>FATAL: End time extends beyond data! NPER=96</code>）、<code>ASPEC=PM10</code>、<code>ILAYER=1</code>、<code>LG=T</code>、<code>LD=T</code>、<code>IPRTU=3</code>（μg/m³）、<code>L1HR=T</code>、<code>L24HR=T</code>、<code>LT50=T</code>。<code>BTZONE</code> 必须与 CALPUFF 的 <code>XBTZ</code> 一致。</p>
+<hr />
+<h2>3. 某区教学样例对照</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>真实值（<code>CALPUFF/mouqu_2025_case/README.md</code>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时间与网格</td>
+<td>2025-12-28 00:00 — 12-31 23:00（96 h，UTC+8）；UTM50N（EPSG:32650），61×61 @ 1 km，<code>XORIGKM=<脱敏></code>、<code>YORIGKM=<脱敏></code>；CALMET 11 层 ZFACE=0…3000 m，CALPUFF 单层地面输出</td>
+</tr>
+<tr>
+<td>地形与土地</td>
+<td>高程 24.3—1101.6 m（均值 184.0 m）；WorldCover 城市 392、农田 725、草地 93、林地 2338、水域 103、湿地 70 像元</td>
+</tr>
+<tr>
+<td>排放源</td>
+<td>7 个点源（砖瓦隧道窑 3 + 工业涂装/铸造/电器 4），PM 合计 424.62 kg/d = <strong>4.915 g/s</strong>；烟囱参数为行业经验假设</td>
+</tr>
+<tr>
+<td>受体</td>
+<td>1 个离散受体 = 某区空气监测站（761.369, 3222.356 km，地面高程 43.7 m）</td>
+</tr>
+<tr>
+<td>运行耗时</td>
+<td>CALMET ~11 s、CALPUFF ~12 s、CALPOST &lt;5 s、Python 解析 &lt;5 s</td>
+</tr>
+<tr>
+<td>模型结果</td>
+<td>受体逐时 PM10 峰值 <strong>7.47 μg/m³</strong>（12-28 14:00）、均值 0.55、中位 0.34；网格逐时最大 <strong>11.42 μg/m³</strong>（12-30 23:00，格点 35,36）；域平均 0.013</td>
+</tr>
+<tr>
+<td>同期观测</td>
+<td>PM2.5 均值 66.8（61 有效时次）、PM10 均值 83.6（49 有效时次）；模型均值/观测 PM10 = <strong>0.66%</strong>，峰值比 9.8%，逐时相关 −0.04（PM10）/ +0.03（PM2.5）</td>
+</tr>
+<tr>
+<td>交叉校验</td>
+<td>CALPOST Top-50 1 h 表中离散受体 7.47、网格最大 11.42，与自写 <code>scripts/parse_conc.py</code> 独立二进制解析一致</td>
+</tr>
+</tbody>
+</table>
+<p><strong>能说明 / 不能说明</strong>：能说明 CALPUFF 5.8.5 四模块在本机可用、数据接口齐、点源在静稳—转风过程中的影响方位与量级；<strong>不能用于定量归因</strong>（缺面源/移动源/扬尘/餐饮/区域背景、无沉降与二次化学、单站气象与合成探空、烟羽参数假设、相关系数 ~0）。报告中只写「空间/机理佐证的演示算例」，不写贡献百分比。</p>
+<p><strong>与 CMAQ-ISAM 的适用边界（总验收 Q4）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>问题类型</th>
+<th>选择</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单根或少数高架点源、1—10 km 近场、静稳小风、复杂地形、烟囱抬升、逐源贡献</td>
+<td>CALPUFF</td>
+</tr>
+<tr>
+<td>区域传输、二次硫酸盐/硝酸盐/SOA、O₃ 前体、多源类别标签、季节与年尺度、减排情景</td>
+<td>CMAQ-ISAM</td>
+</tr>
+<tr>
+<td>各类源占 PM₂.₅ 的百分比</td>
+<td>均不选，回 PMF/CMB</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. 动手练习与自测</h2>
+<p><strong>练习（仅在独立副本中，不覆盖现网案例）</strong>
+1. 复制 <code>mouqu_2025_case</code> 到个人练习目录，按 README 第 3 节跑一遍 CALMET→CALPUFF→CALPOST，复现受体 7.47、网格 11.42、域均值 0.013。
+2. 改时间窗口（如缩短为 48 h）或把 7 个源强统一乘以 2，观察受体曲线与网格峰值是否呈线性响应，记录峰值变化。
+3. 打开 <code>outputs/receptor_pm10_vs_obs.csv</code>，找出 12-28 14:00 峰值附近的风向，解释「尖峰型」曲线的物理成因。</p>
+<p><strong>自测</strong>
+- L6-1：CALMET 五类输入是什么？为什么合成探空与晴空假设是本案最大气象不确定性？
+- L6-2：为什么叫「烟团」而不是「烟羽」？<code>MREG=1</code> 为什么会 FATAL？
+- L6-3：<code>conc.dat</code> 的单位是什么？如何与 CALPOST 的 μg/m³ 对上？
+- L6-4：某高架源群对监测站的小时影响与「二次硫酸盐归根是谁」各选哪个模型？</p>
+<p><strong>通过标准</strong>：能回答 Q4，并能解释「模型均值/观测 0.66% 不是模型算错，而是秤上只放了 7 根烟囱」。</p>
+<blockquote>
+<p>参考答案见 <code>自测题库与答案.md</code> L6 部分。</p>
+</blockquote></section>
+<section id="mod-7"><div class="fn">源文件：L7_评估核验与迁移.md</div><h1>L7 · 评估、核验与迁移</h1>
+<blockquote>
+<p>四段式：为什么需要 → 核心概念与输入输出 → 某区教学样例对照 → 动手练习与自测
+学习日：D26—D27 ｜ 前置：L2—L6 ｜ 关联：A67/R-22</p>
+</blockquote>
+<hr />
+<h2>1. 为什么需要这一模块</h2>
+<p>模型「跑完了」不等于「可信」，更不等于「可以写进验收报告」。L7 解决三个决定结论能否落笔的问题：</p>
+<ol>
+<li><strong>数值核验</strong>：输出有没有 NaN/Inf、标签是否守恒、浓度落格是否正确；</li>
+<li><strong>性能评估</strong>：与样例观测比，误差与相关如何量化；</li>
+<li><strong>使用边界</strong>：哪些结果可直接采信、哪些只是工程彩排、换城市要改什么。</li>
+</ol>
+<hr />
+<h2>2. 核心概念与输入输出</h2>
+<h3>2.1 统计评估指标（<code>scripts/eval_2025_performance.py</code>）</h3>
+<p>对观测 <code>o</code> 与模拟 <code>p</code>（共同有限样本 <code>N</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>公式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MB</code></td>
+<td><code>mean(p − o)</code></td>
+<td>平均偏差，正偏高、负偏低</td>
+</tr>
+<tr>
+<td><code>ME</code></td>
+<td><code>mean(|p − o|)</code></td>
+<td>平均绝对误差</td>
+</tr>
+<tr>
+<td><code>RMSE</code></td>
+<td><code>sqrt(mean((p − o)²))</code></td>
+<td>均方根误差，对大偏差敏感</td>
+</tr>
+<tr>
+<td><code>R</code></td>
+<td><code>corrcoef(o, p)</code></td>
+<td>相关系数，衡量同步变化</td>
+</tr>
+<tr>
+<td><code>IOA</code></td>
+<td><code>1 − Σ(p−o)² / Σ(|p−ō|+|o−ō|)²</code></td>
+<td>Willmott 一致度指数，0—1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>风向特殊处理</strong>：风向按 circular difference <code>diff = ((m − o + 180) % 360) − 180</code>，输出 <code>MB_circ_deg</code>、<code>ME_circ_deg</code>，不能直接用普通线性差（0° 与 360° 相邻）。</p>
+<p><strong>两条评估线</strong>：
+- <strong>A 气象性能</strong>：WRF d03 的 <code>T2</code>、<code>Q2</code>+<code>PSFC</code> 推算湿度、<code>U10/V10</code> 推算风速风向、<code>PSFC/100</code> 气压，与 <code>_met_hourly.csv</code> 比对。<strong>由真实 2025 GFS 驱动，结果可直接采信</strong>。
+- <strong>B 化学性能</strong>：<code>CCTM_ACONC</code> 的 O₃、NO₂、SO₂、CO（ppmV→mg/m³ ×1000）与 15 物种一次 PM 之和，与 <code>_aq_hourly.csv</code> 比对。<strong>若 <code>timing.json</code> 中 IC/BC 或排放指向样板个例占位，须标注「工程彩排，不得写入正式报告结论」</strong>。</p>
+<h3>2.2 结果核验三道关</h3>
+<table>
+<thead>
+<tr>
+<th>关</th>
+<th>判据</th>
+<th>工具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>落格核查</td>
+<td>受体点经纬度落在 <code>GRIDCRO2D</code> 范围内，记录 row/col 与格心坐标</td>
+<td><code>diag_mcip_mouqu.py</code>、<code>diag_cctm_mouqu.py</code></td>
+</tr>
+<tr>
+<td>有限值核查</td>
+<td><code>ACONC</code>、<code>SA_ACONC</code> 全变量 NaN=0、Inf=0</td>
+<td><code>diag_cctm_mouqu.py</code></td>
+</tr>
+<tr>
+<td>质量守恒</td>
+<td>Σ(ANTH+BCO+ICO+OTH) 与 ACONC 总量相对偏差接近 0（本案 O3/NO2 0.0000%、一次 PM −0.0159%）</td>
+<td><code>diag_cctm_mouqu.py</code></td>
+</tr>
+</tbody>
+</table>
+<h3>2.3 「工程彩排」与「可进正式报告」的界线</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>判定</th>
+<th>某区当前状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025 气象评估、长周期机时与帧完整性、ISAM 守恒链路、CALPUFF 点源影响演示</td>
+<td><strong>可采信 / 可作佐证</strong></td>
+<td>真实 2025 GFS 驱动；<code>auto_rehearsal_controller.py</code> 按六项判据自主推进四季彩排</td>
+</tr>
+<tr>
+<td>2025 化学评估与 ISAM 标签占比</td>
+<td><strong>仅工程彩排，不进正式结论</strong></td>
+<td>IC/BC（CAMS 2026-12 边界）与排放沿用样板占位；清单缺移动源道路线源；VOC 分种为受体组成显式假设</td>
+</tr>
+<tr>
+<td>2026 正式结论</td>
+<td><strong>待数据到位与性能评估达标</strong></td>
+<td>2026 全年观测（含 VOCs 115 物种）未到位；A67 建议局方 2027 补移动源线源基础资料</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>口径纪律</strong>：不得用 ANTH 占比评价真实移动源贡献；不得用受体贡献反推线源再喂给 ISAM（循环论证）；不得把占位结果写成定量结论。</p>
+</blockquote>
+<h3>2.4 换城市要改什么（《多城市启用清单.md》）</h3>
+<p>三条硬规则：<strong>只复制 schema</strong>（脚本、规范、门禁、配置模板；城市参数集中到 <code>city_config.json</code>）；<strong>口径不继承</strong>（因子数、命名、归属权重、MDL、标准分段、VOCs 判读、贡献结论全部重判）；<strong>边界先于建模</strong>（数据边界、排放基准年、性能评估状态先登记）。</p>
+<p>模型侧 10 项变更要点：</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>变更项</th>
+<th>某区样板值</th>
+<th>新城市动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1</td>
+<td>GFS 数据</td>
+<td><code>0p25_f000</code> WRF-ready</td>
+<td>确认时段覆盖；按 <code>.idx</code> 动态补 25 类消息、<code>--audit</code> 核查；禁用旧 <code>.anl</code> 与固定偏移</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>WPS/WRF 域中心</td>
+<td><code>ref_lat=XX.XX, ref_lon=XXX.XX（脱敏占位）</code>；27/9/3 km；<code>parent_start=1,13,36</code>；<code>e_vert=35</code></td>
+<td>重设中心与 parent_start；用 <code>GRIDCRO2D</code> 核对受体点在 d03 内</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td>静态地理数据</td>
+<td><code>WPS_GEOG_LOW_RES</code></td>
+<td>确认地形与土地利用覆盖</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>流水线入口</td>
+<td><code>rehearsal_pipeline.py</code> 的 <code>CONFIG</code></td>
+<td>复制脚本改 <code>CONFIG</code>；先测 10 天段机时</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>排放映射</td>
+<td>29 物种、VOC 分种 22 类 84.29%</td>
+<td>按新清单重建映射、核对质量守恒与未映射披露</td>
+</tr>
+<tr>
+<td>2.6</td>
+<td>IC/BC</td>
+<td>CAMS→239 条映射→292 物种</td>
+<td>按新时段重下 CAMS、核对 aermr 与 long_name</td>
+</tr>
+<tr>
+<td>2.7</td>
+<td>ISAM 区域掩码</td>
+<td><code>ALL=1</code> 全域 <code>GRIDMASK_MOUQU3KM.nc</code></td>
+<td>随新 GRIDDESC 重生成；核对 <code>ISAM_REGIONS</code> 文件名</td>
+</tr>
+<tr>
+<td>2.8</td>
+<td>机制与诊断</td>
+<td>CRACMM3、<code>NH3=0.1 ppb</code>、<code>NETCDF4_CLASSIC</code></td>
+<td>保持 I/O API 头规范；用 <code>diag_cctm_mouqu.py</code> 同款核验</td>
+</tr>
+<tr>
+<td>2.9</td>
+<td>性能评估</td>
+<td><code>eval_2025_performance.py</code>（MB/ME/RMSE/R/IOA）</td>
+<td>用新城市样例观测评估；未达标前仅作工程彩排</td>
+</tr>
+<tr>
+<td>2.10</td>
+<td>补帧脚本</td>
+<td><code>fetch_gfs_tail.py</code></td>
+<td>按新时段改起止日期</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. 某区教学样例对照</h2>
+<ul>
+<li><strong>示例作业控制器</strong>：<code>scripts/auto_rehearsal_controller.py</code> 仅推进 2025 四季彩排（<code>20250101_10d</code>、<code>20250401_10d</code>、<code>20250701_10d</code>、<code>20251001_10d</code>，各 240 h），六项判据留痕 <code>GFS数据目录/auto_rehearsal.log</code>：① 无并发彩排进程；② 所需 GFS 帧齐备（含边界回退）；③ 逐帧只读 <code>wgrib2 -s</code> 校验 <code>NEEDED_KEYS</code> 25/25；④ 磁盘余量（WSL 根 ≥100 GB / D 盘 ≥200 GB）；⑤ 前一段验收通过；⑥ 本段未完成。任一不满足即 HOLD 并写原因，不强行启动；PASS 后拉起流水线、验收 <code>.stage.cctm.done</code>+<code>timing.json</code>+ACONC、自动评估；四段全过写 <code>REHEARSAL_ALL_DONE.json</code>。<strong>不启动 2026 正式建模、不删 GFS数据目录、不碰正式结论</strong>。</li>
+<li><strong>A67 建议局方</strong>：2026 报告末尾「结论与防控建议」增设建议局方小节，按「本年度结论不受影响—现有线源缺口—2027 年补充项—预期成效」成文；补测道路长度/坐标、分车型构成与逐时车流量、道路积尘负荷实测、加油站回收级别与餐饮源坐标。本年度移动源结论由受体侧独立归属。</li>
+<li><strong>观测文件</strong>：<code>.../源解析报告工程/观测样例/_aq_hourly.csv</code>、<code>_met_hourly.csv</code>（8760 行）。</li>
+</ul>
+<hr />
+<h2>4. 动手练习与自测</h2>
+<p><strong>练习（只读）</strong>
+1. 只读打开 <code>eval_2025_performance.py</code>，逐项写出 <code>stats()</code> 的六个指标公式；说明风向为什么单独算 circular difference。
+2. 对照 <code>多城市启用清单.md</code> 第 2 节，写一份「换到某新城市时，模型侧 10 项各自要改什么」的清单草稿。
+3. 只读查看 <code>GFS数据目录/auto_rehearsal.log</code> 的 PASS/HOLD 决策记录（如存在），辨认六项判据的痕迹；<strong>不得干预进程</strong>。</p>
+<p><strong>自测</strong>
+- L7-1：MB、ME、RMSE、R、IOA 各衡量什么？风向误差如何处理？
+- L7-2：2025 气象评估与化学评估的采信边界分别是什么？为什么？
+- L7-3：换城市时，哪些东西「只复制 schema、不继承」？模型侧 10 项中最容易漏的三项是什么？
+- L7-4：<code>auto_rehearsal_controller.py</code> 的六项判据与自治边界是什么？</p>
+<p><strong>通过标准</strong>：能结合清单与真实案例，明确说出「哪些结果可进正式报告、哪些只能标工程彩排」，并独立列出换城市模型侧 10 项。</p>
+<blockquote>
+<p>参考答案见 <code>自测题库与答案.md</code> L7 部分。</p>
+</blockquote></section>
+<section id="mod-8"><div class="fn">源文件：L8_综合实操与考核.md</div><h1>L8 · 综合实操与考核（某区最小闭环）</h1>
+<blockquote>
+<p>四段式：为什么需要 → 核心概念与输入输出 → 某区教学样例对照 → 动手练习与自测
+学习日：D28—D30 ｜ 前置：L0—L7 ｜ 配套：<code>某区案例实操手册.md</code>、<code>自测题库与答案.md</code>、<code>00_课程验收清单.md</code></p>
+</blockquote>
+<hr />
+<h2>1. 为什么需要这一模块</h2>
+<p>前八个模块是拆开讲的；真实项目里它们是一条<strong>互相制约的链</strong>：GFS 帧不完整 → WRF <code>real.exe</code> 失败；d03 域心偏了 → MCIP 输出虽正常但受体点在域外；MCIP 旧 <code>.nc</code> 没清 → exit 103；排放网格与物种表没对齐 → CCTM 起不来；标签闭合通过但清单缺线源 → 仍不能写来源结论。</p>
+<p>L8 要求你<strong>按证据链从头指认一次完整闭环</strong>，并完成 5 个可验证练习与闭卷考核。</p>
+<hr />
+<h2>2. 核心概念与输入输出：最小闭环的 10 个证据点</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>环节</th>
+<th>必须指认的真实文件</th>
+<th>验收判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>GFS 制备</td>
+<td><code>GFS数据目录/0p25_f000/YYYYMMDD/HH/*.wrfready</code>（只读）</td>
+<td>带 <code>.complete</code>；<code>--audit</code> 不完整 0；25 类 <code>NEEDED_KEYS</code> 命中</td>
+</tr>
+<tr>
+<td>2</td>
+<td>WPS 静态域</td>
+<td><code>cases/test_mouqu_3dom/namelist.wps</code>、<code>geo_em.d03.nc</code></td>
+<td><code>ref_lat=XX.XX/ref_lon=XXX.XX（脱敏占位）</code>、<code>i/j_parent_start=36</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>WPS 气象</td>
+<td><code>FILE:*</code>、<code>met_em.d01—d03.*.nc</code></td>
+<td>时次连续、无缺测</td>
+</tr>
+<tr>
+<td>4</td>
+<td>WRF 初边界</td>
+<td><code>namelist.input</code>、<code>wrfinput_d03</code>、<code>wrfbdy_d01</code></td>
+<td><code>num_metgrid_soil_levels=4</code> 与 <code>.wrfready</code> 一致</td>
+</tr>
+<tr>
+<td>5</td>
+<td>WRF 积分</td>
+<td><code>wrfout_d03_*</code>、TBL 与查找表</td>
+<td>61 帧、逐时连续、零 FATAL</td>
+</tr>
+<tr>
+<td>6</td>
+<td>MCIP</td>
+<td><code>mcip_out/GRIDDESC</code>、<code>GRIDCRO2D.nc</code>、<code>METCRO2D.nc</code>、<code>METCRO3D.nc</code>、<code>LUFRAC_CRO.nc</code></td>
+<td><code>XORIG=-87000</code>、58×58×34、60 时次、<code>NORMAL TERMINATION</code>；受体点在域内</td>
+</tr>
+<tr>
+<td>7</td>
+<td>ICON/BCON</td>
+<td><code>icbc/ICON_MOUQU3KM.nc</code>、<code>BCON_MOUQU3KM.nc</code></td>
+<td>292 物种对齐、<code>TSTEP=10000</code>、I/O API 头合规</td>
+</tr>
+<tr>
+<td>8</td>
+<td>排放</td>
+<td><code>emissions/gridded/EMIS_MOUQU3KM_20261216.nc</code></td>
+<td>29 物种、PM 质量守恒、VOC 84.29% 映射与 15.7% 披露</td>
+</tr>
+<tr>
+<td>9</td>
+<td>CCTM+ISAM</td>
+<td><code>run_cctm_mouqu.csh</code>、<code>isam_control_mouqu.txt</code>、<code>GRIDMASK_MOUQU3KM.nc</code>、<code>ACONC</code>/<code>SA_ACONC</code></td>
+<td>59 h 输出、零 NaN/Inf、闭合偏差 ≤0.016%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>评估与边界</td>
+<td><code>diag_cctm_mouqu.py</code>、<code>eval_2025_performance.py</code>、<code>CMAQ_ISAM某区案例_运行结果核验.md</code></td>
+<td>明确「工程彩排 vs 正式结论」界线，不误用 ANTH 占比</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. 某区教学样例对照：四季彩排与正式链路的关系</h2>
+<ul>
+<li><strong>样板个例（2026-12-16—18，60 h）</strong>：用于打通全链与核验 ISAM 闭合，不进正式报告。</li>
+<li><strong>2025 四季代表时段彩排</strong>：<code>20250101_10d</code>、<code>20250401_10d</code>、<code>20250701_10d</code>、<code>20251001_10d</code>，各 240 模拟小时；由 <code>rehearsal_pipeline.py</code> 分段执行（每阶段 <code>.stage.*.done</code> 断点续跑、<code>timing.json</code> 计时），由 <code>auto_rehearsal_controller.py</code> 只读自检、按六项判据自主决策。<strong>2025 气象评估可采信；化学评估因 IC/BC 与排放占位仅工程彩排</strong>。</li>
+<li><strong>2026 正式建模</strong>：待 2026 全年观测（含 VOCs 115 物种）、排放清单与 CAMS IC/BC 到位后按《多城市启用清单.md》逐项签收；<strong>不得由彩排控制器自动启动</strong>。</li>
+</ul>
+<hr />
+<h2>4. 动手练习与考核</h2>
+<h3>4.1 五个可验证练习</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>练习</th>
+<th>执行方式</th>
+<th>验证方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>换时间窗口：CALPUFF 案例由 96 h 改为 48 h 重跑</td>
+<td><strong>独立副本</strong></td>
+<td>CALPOST Top-50 与新窗口时段一致；受体峰值位于新窗口内</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>改源强：CALPUFF 7 点源统一 ×2</td>
+<td><strong>独立副本</strong></td>
+<td>受体与网格峰值约 ×2（无沉降/无化学时线性响应）</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>核对标签闭合：用 <code>cctm_mouqu_diag.json</code> 手算一次 PM 四类标签之和</td>
+<td><strong>只读</strong></td>
+<td>得到 −0.0159% 量级，与 <code>运行结果核验.md</code> 一致</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>解释一次真实报错：从 <code>rsl.error.0000</code> / <code>mcip.log</code> / <code>auto_rehearsal.log</code> 任选一条</td>
+<td><strong>只读</strong></td>
+<td>说清「现象—根因—定位—处置—是否触及禁区」五段</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>换城市域中心：把 <code>namelist.wps</code> 的 <code>ref_lat/ref_lon</code> 换到新城市并重算 <code>i/j_parent_start</code> 思路</td>
+<td><strong>独立副本</strong></td>
+<td>列出 10 项模型侧改动与 3 条硬规则，结论不可继承</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>所有练习均<strong>不覆盖现网脚本、不停止后台进程、不删除或移动 <code>GFS数据目录</code> 任何文件</strong>。</p>
+</blockquote>
+<h3>4.2 闭卷考核（总验收映射）</h3>
+<ol>
+<li>画一张全链图，标注 GFS / GDAS / CAMS 的去向与不可混用理由（对应 Q1）。</li>
+<li>解释 <code>.anl</code> 不能直接驱动 WRF 的原因与 <code>.idx</code> 补帧的严格等价验证（对应 Q2）。</li>
+<li>写出一次 MCIP exit 103 的五步定位顺序（对应 Q3）。</li>
+<li>给出「高架点源静稳影响」与「二次硫酸盐前体溯源」的模型选择与理由（对应 Q4）。</li>
+<li>写出 ISAM 四类标签闭合偏差的计算步骤，并说明闭合通过为何仍不得解读定量来源贡献（对应 Q5）。</li>
+</ol>
+<p><strong>通过标准</strong>：<code>自测题库与答案.md</code> 闭卷得分 ≥ 85 分，五道考核题无口径混用；能按 <code>某区案例实操手册.md</code> 在独立副本复现最小闭环；<code>00_课程验收清单.md</code> 全部打勾。</p></section>
+<footer>依据磁盘真实资产与项目核验记录编写；如与早期讲义冲突，以 GFS数据目录说明.md、运行结果核验.md 与项目核验记录为准。</footer>
+</main>
+</div>
+</body>
+</html>

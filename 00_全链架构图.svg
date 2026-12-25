@@ -1,0 +1,167 @@
+<svg viewBox="0 0 1000 1290" width="1000" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>源模型全链与数据产品分工图（某区案例）</title>
+<desc>展示受体侧与源侧分工、GFS/GDAS/CAMS三种数据产品的唯一去向、WPS→WRF→MCIP→ICON/BCON→CCTM→ISAM正向链、CALPUFF近场链以及结论使用边界。全部数值来自某区教学样例。</desc>
+<style>
+text{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.tt{font-size:20px;font-weight:600;fill:#1f2328}
+.ts{font-size:12px;fill:#57606a}
+.lbl{font-size:14px;font-weight:600;fill:#1f2328}
+.bt{font-size:13px;font-weight:600;fill:#1f2328}
+.bd{font-size:11px;fill:#57606a}
+.wt{font-size:13px;font-weight:600;fill:#0b4f8a}
+.wd{font-size:11px;fill:#334155}
+.gt{font-size:13px;font-weight:600;fill:#0f6b4f}
+.gd{font-size:11px;fill:#334155}
+.ot{font-size:13px;font-weight:600;fill:#8a4b08}
+.od{font-size:11px;fill:#334155}
+.arr{stroke:#8c959f;stroke-width:1.6;fill:none;marker-end:url(#ah)}
+.arrb{stroke:#4c7dd0;stroke-width:1.6;fill:none;marker-end:url(#ahb)}
+.arrg{stroke:#2f8f6b;stroke-width:1.6;fill:none;marker-end:url(#ahg)}
+</style>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#4c7dd0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#2f8f6b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<text class="tt" x="40" y="44">PM₂.₅ 源解析：受体侧与源侧工具链总览</text>
+<text class="ts" x="960" y="44" text-anchor="end">某区教学样例 · 2026-12-25</text>
+<line x1="40" y1="60" x2="960" y2="60" stroke="#d0d7de" stroke-width="1"/>
+
+<text class="lbl" x="40" y="90">① 两条答题路线：受体侧反推占比，源侧正算浓度场</text>
+<rect x="40" y="104" width="440" height="132" rx="10" fill="#eef4ff" stroke="#4c7dd0" stroke-width="1"/>
+<text class="bt" x="60" y="130">受体侧（主口径 · 给百分比）</text>
+<text class="bd" x="60" y="154">PMF：由监测站化学组分反推因子与贡献比例</text>
+<text class="bd" x="60" y="176">CMB：以源成分谱对账，交叉验证</text>
+<text class="bd" x="60" y="198">输入是实测组分；输出为各类源占比（%）</text>
+<text class="bd" x="60" y="220">强项：定量归属；局限：无空间场、无二次前体溯源</text>
+
+<rect x="520" y="104" width="440" height="132" rx="10" fill="#eaf7f1" stroke="#2f8f6b" stroke-width="1"/>
+<text class="bt" x="540" y="130">源侧（辅助佐证 · 给 μg/m³ 与过程证据）</text>
+<text class="bd" x="540" y="154">CALPUFF 系：近场、逐源、非定常烟团</text>
+<text class="bd" x="540" y="176">CMAQ-ISAM 系：区域、多源、完整化学 + 标签示踪</text>
+<text class="bd" x="540" y="198">输入是排放清单 + 气象场；输出为时空浓度场</text>
+<text class="bd" x="540" y="220">只做空间佐证、二次来源、不确定性边界，不改主口径</text>
+
+<text class="lbl" x="40" y="272">② 三种数据产品：来源、规格与唯一去向（不可混用）</text>
+<rect x="40" y="286" width="290" height="122" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="1"/>
+<text class="wt" x="58" y="312">GFS 0.25° · 6 h</text>
+<text class="wd" x="58" y="336">来源：NOAA 全球预报 f000 分析场</text>
+<text class="wd" x="58" y="358">去向：WPS → WRF 三维气象驱动</text>
+<text class="wd" x="58" y="380">要点：.anl 缺 2m/10m 与 4 层土壤</text>
+<text class="wd" x="58" y="400">须按 .idx 逐帧补 25 类消息为 wrfready</text>
+
+<rect x="355" y="286" width="290" height="122" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="1"/>
+<text class="gt" x="373" y="312">GDAS1 1° · 3 h</text>
+<text class="gd" x="373" y="336">来源：NOAA 全球资料同化系统</text>
+<text class="gd" x="373" y="358">去向：HYSPLIT 后向轨迹 → PSCF/CWT</text>
+<text class="gd" x="373" y="380">参数：48 h；100/500/1000 m；每日 4 次</text>
+<text class="gd" x="373" y="400">不驱动 WRF，也不生成 CMAQ 边界</text>
+
+<rect x="670" y="286" width="290" height="122" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="1"/>
+<text class="ot" x="688" y="312">CAMS 全球大气成分预报</text>
+<text class="od" x="688" y="336">来源：Copernicus ADS（gas/aero/surface）</text>
+<text class="od" x="688" y="358">去向：CAMS→CRACMM3 映射 → ICON/BCON</text>
+<text class="od" x="688" y="380">要点：239 条映射；292 物种对齐</text>
+<text class="od" x="688" y="400">逐小时插值 TSTEP=10000；不是气象场</text>
+
+<text class="lbl" x="40" y="448">③ CMAQ-ISAM 正向链（区域 · 58×58@3 km · 34 层 · 60 h）</text>
+<rect x="40" y="464" width="205" height="76" rx="8" fill="#e7f0fe" stroke="#4c7dd0" stroke-width="0.8"/>
+<text class="bt" x="142" y="492" text-anchor="middle">GFS wrfready</text>
+<text class="bd" x="142" y="514" text-anchor="middle">0p25_f000 · 635 条消息</text>
+<text class="bd" x="142" y="530" text-anchor="middle">中国区裁剪 · 87 MB/帧</text>
+
+<line class="arrb" x1="248" y1="502" x2="282" y2="502"/>
+<rect x="285" y="464" width="205" height="76" rx="8" fill="#e7f0fe" stroke="#4c7dd0" stroke-width="0.8"/>
+<text class="bt" x="387" y="492" text-anchor="middle">WPS 三步</text>
+<text class="bd" x="387" y="514" text-anchor="middle">geogrid → ungrib → metgrid</text>
+<text class="bd" x="387" y="530" text-anchor="middle">输出 met_em.d01—d03</text>
+
+<line class="arrb" x1="493" y1="502" x2="527" y2="502"/>
+<rect x="530" y="464" width="205" height="76" rx="8" fill="#e7f0fe" stroke="#4c7dd0" stroke-width="0.8"/>
+<text class="bt" x="632" y="492" text-anchor="middle">WRF 4.6</text>
+<text class="bd" x="632" y="514" text-anchor="middle">real.exe → wrf.exe</text>
+<text class="bd" x="632" y="530" text-anchor="middle">27/9/3 km · 35 层 · 61 帧</text>
+
+<line class="arrb" x1="738" y1="502" x2="772" y2="502"/>
+<rect x="775" y="464" width="185" height="76" rx="8" fill="#e7f0fe" stroke="#4c7dd0" stroke-width="0.8"/>
+<text class="bt" x="867" y="492" text-anchor="middle">MCIP 6.0</text>
+<text class="bd" x="867" y="514" text-anchor="middle">wrfout → I/O API</text>
+<text class="bd" x="867" y="530" text-anchor="middle">GRID/MET/LUFRAC</text>
+
+<text class="ts" x="40" y="572">三类输入在 CCTM 汇合：MCIP 气象场 + CAMS 化学边界 + 网格化排放清单</text>
+<rect x="40" y="584" width="280" height="70" rx="8" fill="#fff7ea" stroke="#d29922" stroke-width="0.8"/>
+<text class="ot" x="180" y="610" text-anchor="middle">ICON / BCON</text>
+<text class="od" x="180" y="632" text-anchor="middle">CAMS → CRACMM3 · 292 物种</text>
+<text class="od" x="180" y="646" text-anchor="middle">ICON 1 时次 / BCON 60 时次</text>
+
+<rect x="360" y="584" width="280" height="70" rx="8" fill="#fff7ea" stroke="#d29922" stroke-width="0.8"/>
+<text class="ot" x="500" y="610" text-anchor="middle">网格化排放</text>
+<text class="od" x="500" y="632" text-anchor="middle">15 粗物种 → 29 物种 CRACMM3</text>
+<text class="od" x="500" y="646" text-anchor="middle">VOC 分种 22 类（84.29% 映射）</text>
+
+<rect x="680" y="584" width="280" height="70" rx="8" fill="#e7f0fe" stroke="#4c7dd0" stroke-width="0.8"/>
+<text class="wt" x="820" y="610" text-anchor="middle">MCIP 气象输入</text>
+<text class="wd" x="820" y="632" text-anchor="middle">GRIDCRO2D / METCRO2D / METCRO3D</text>
+<text class="wd" x="820" y="646" text-anchor="middle">PBL 均值 322.7 m · 风速 2.771 m/s</text>
+
+<line class="arr" x1="180" y1="656" x2="180" y2="684"/>
+<line class="arr" x1="500" y1="656" x2="500" y2="684"/>
+<line class="arrb" x1="820" y1="656" x2="820" y2="684"/>
+
+<rect x="40" y="688" width="920" height="72" rx="10" fill="#eef4ff" stroke="#4c7dd0" stroke-width="1.2"/>
+<text class="bt" x="500" y="716" text-anchor="middle">CCTM v6.0 + CRACMM3 + ISAM（8 MPI · 主步长 9.1 s）</text>
+<text class="bd" x="500" y="738" text-anchor="middle">标签：ANTH（本地人为排放） / BCO（边界） / ICO（初始） / OTH（其余过程）；TAG CLASSES |ALL</text>
+
+<line class="arrb" x1="500" y1="762" x2="500" y2="790"/>
+<rect x="40" y="794" width="920" height="70" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="1"/>
+<text class="bt" x="500" y="820" text-anchor="middle">输出核验：ACONC / SA_ACONC · 59 小时逐时 · 零 NaN/Inf</text>
+<text class="bd" x="500" y="842" text-anchor="middle">受体点 row=29, col=30；闭合偏差 O3/NO2 0.0000%、一次 PM -0.0159%（≤0.016%）</text>
+
+<text class="lbl" x="40" y="910">④ CALPUFF 近场链（局地 0.1—100 km · 逐源可分辨 · 简化化学）</text>
+<rect x="40" y="926" width="205" height="76" rx="8" fill="#eaf7f1" stroke="#2f8f6b" stroke-width="0.8"/>
+<text class="bt" x="142" y="954" text-anchor="middle">CALMET</text>
+<text class="bd" x="142" y="976" text-anchor="middle">诊断三维逐时气象场</text>
+<text class="bd" x="142" y="992" text-anchor="middle">61×61@1 km · 11 层 · 96 h</text>
+<line class="arrg" x1="248" y1="964" x2="282" y2="964"/>
+<rect x="285" y="926" width="205" height="76" rx="8" fill="#eaf7f1" stroke="#2f8f6b" stroke-width="0.8"/>
+<text class="bt" x="387" y="954" text-anchor="middle">CALPUFF</text>
+<text class="bd" x="387" y="976" text-anchor="middle">非定常高斯烟团</text>
+<text class="bd" x="387" y="992" text-anchor="middle">7 点源 · 4.915 g/s</text>
+<line class="arrg" x1="493" y1="964" x2="527" y2="964"/>
+<rect x="530" y="926" width="205" height="76" rx="8" fill="#eaf7f1" stroke="#2f8f6b" stroke-width="0.8"/>
+<text class="bt" x="632" y="954" text-anchor="middle">CALPOST</text>
+<text class="bd" x="632" y="976" text-anchor="middle">统计与合规后处理</text>
+<text class="bd" x="632" y="992" text-anchor="middle">Top-50 · 1 h / 24 h</text>
+<line class="arrg" x1="738" y1="964" x2="772" y2="964"/>
+<rect x="775" y="926" width="185" height="76" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="0.8"/>
+<text class="bt" x="867" y="954" text-anchor="middle">结果量级</text>
+<text class="bd" x="867" y="976" text-anchor="middle">受体峰值 7.47 μg/m³</text>
+<text class="bd" x="867" y="992" text-anchor="middle">仅 7 源，不作归因</text>
+
+<text class="lbl" x="40" y="1040">⑤ 结论使用边界（评审口径）</text>
+<rect x="40" y="1054" width="440" height="168" rx="10" fill="#eaf7f1" stroke="#2f8f6b" stroke-width="1"/>
+<text class="bt" x="60" y="1082">可直接采信 / 可用于佐证</text>
+<text class="bd" x="60" y="1108">1. 2025 真实 GFS 驱动的气象性能评估（WRF d03 vs 小时观测）</text>
+<text class="bd" x="60" y="1132">2. 长周期运行工程验证：机时、帧完整性、零 NaN/Inf</text>
+<text class="bd" x="60" y="1156">3. ISAM 标签质量守恒核验（闭合偏差 ≤0.016%）</text>
+<text class="bd" x="60" y="1180">4. CALPUFF 点源影响的空间方位与量级演示</text>
+<text class="bd" x="60" y="1204">5. 受体模型 PMF/CMB 给出的来源占比（主口径）</text>
+
+<rect x="520" y="1054" width="440" height="168" rx="10" fill="#fff1f0" stroke="#cf222e" stroke-width="1"/>
+<text class="bt" x="540" y="1082">仅作工程彩排 / 禁止写入正式结论</text>
+<text class="bd" x="540" y="1108">1. 2025 化学评估：IC/BC 与排放沿用 2026-12 样板占位</text>
+<text class="bd" x="540" y="1132">2. ISAM ANTH 占比：清单缺移动源道路线源（长度 TODO）</text>
+<text class="bd" x="540" y="1156">3. VOC 分种假设（84.29% 映射、卤代烃 15.7% 未映射）</text>
+<text class="bd" x="540" y="1180">4. CALPUFF 7 点源结果与观测的比值（0.66%）不作贡献比例</text>
+<text class="bd" x="540" y="1204">5. 性能评估未达标前的任何定量来源贡献解读</text>
+
+<line x1="40" y1="1246" x2="960" y2="1246" stroke="#d0d7de" stroke-width="1"/>
+<text class="ts" x="40" y="1268">硬约束：GFS数据目录全目录清理冻结；不得干扰后台任务；教学练习只读观察或在独立副本执行。</text>
+</svg>

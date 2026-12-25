@@ -1,0 +1,120 @@
+<svg viewBox="0 0 1400 670" width="1400" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>某区 60 小时全链样例时间线</title>
+<desc>以 2026-12-16 至 12-18 样板个例为场景，按八步串联 GFS、WPS/WRF、MCIP、CAMS 映射、ICON/BCON、排放、CCTM+ISAM 与核验输出的真实文件与数值，并标明工程彩排边界。</desc>
+<style>
+text{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.tt{font-size:20px;font-weight:600;fill:#1f2328}
+.ts{font-size:12px;fill:#57606a}
+.bt{font-size:13px;font-weight:600;fill:#0b4f8a}
+.bo{font-size:13px;font-weight:600;fill:#8a4b08}
+.bg{font-size:13px;font-weight:600;fill:#0f6b4f}
+.d1{font-size:11px;fill:#334155}
+.d2{font-size:11px;fill:#57606a}
+.num{font-size:13px;font-weight:600;fill:#ffffff}
+.br{font-size:12px;font-weight:600;fill:#a40e26}
+.arr{stroke:#4c7dd0;stroke-width:2;fill:none;marker-end:url(#ah)}
+.arrb{stroke:#8c959f;stroke-width:1.8;fill:none;marker-end:url(#ahx)}
+</style>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#4c7dd0" stroke-width="1.6" stroke-linecap="round"/>
+</marker>
+<marker id="ahx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-linecap="round"/>
+</marker>
+</defs>
+
+<text class="tt" x="40" y="38">60 小时全链样例时间线：从气象数据到来源标签</text>
+<text class="ts" x="1360" y="38" text-anchor="end">某区样板个例 · 2026-12-16—18 · 技术链路验证</text>
+<line x1="40" y1="54" x2="1360" y2="54" stroke="#d0d7de"/>
+
+<!-- 第一行 1-4 -->
+<rect x="40" y="80" width="300" height="196" rx="10" fill="#e7f0fe" stroke="#4c7dd0"/>
+<circle cx="66" cy="106" r="14" fill="#0b4f8a"/><text class="num" x="66" y="111" text-anchor="middle">1</text>
+<text class="bt" x="88" y="111">GFS 气象原料</text>
+<text class="d1" x="56" y="142">0.25° / 6 h；.anl 610 条</text>
+<text class="d1" x="56" y="164">按 .idx 补 25 类消息 → 635 条</text>
+<text class="d2" x="56" y="190">产出：0p25_f000 wrfready</text>
+<text class="d2" x="56" y="212">中国区裁剪，约 87 MB/帧</text>
+<text class="d2" x="56" y="248">只驱动 WRF，不供化学边界</text>
+<line class="arr" x1="344" y1="178" x2="364" y2="178"/>
+
+<rect x="370" y="80" width="300" height="196" rx="10" fill="#e7f0fe" stroke="#4c7dd0"/>
+<circle cx="396" cy="106" r="14" fill="#0b4f8a"/><text class="num" x="396" y="111" text-anchor="middle">2</text>
+<text class="bt" x="418" y="111">WPS → WRF</text>
+<text class="d1" x="386" y="142">geogrid → ungrib → metgrid</text>
+<text class="d1" x="386" y="164">real.exe → wrf.exe</text>
+<text class="d2" x="386" y="190">27 / 9 / 3 km 三层嵌套，35 层</text>
+<text class="d2" x="386" y="212">d03 i/j_parent_start = 36</text>
+<text class="d2" x="386" y="248">产出：met_em.d01—d03、wrfout 61 帧</text>
+<line class="arr" x1="674" y1="178" x2="694" y2="178"/>
+
+<rect x="700" y="80" width="300" height="196" rx="10" fill="#e7f0fe" stroke="#4c7dd0"/>
+<circle cx="726" cy="106" r="14" fill="#0b4f8a"/><text class="num" x="726" y="111" text-anchor="middle">3</text>
+<text class="bt" x="748" y="111">MCIP 气象适配</text>
+<text class="d1" x="716" y="142">wrfout → I/O API 气象场</text>
+<text class="d1" x="716" y="164">GRIDCRO2D / METCRO3D / METBDY3D</text>
+<text class="d2" x="716" y="190">d03：58×58 格点 @ 3 km，34 层</text>
+<text class="d2" x="716" y="212">PBL 均值 322.7 m，风速 2.771 m/s</text>
+<text class="d2" x="716" y="248">先用 GRIDCRO2D 确认站点在域内</text>
+<line class="arr" x1="1004" y1="178" x2="1024" y2="178"/>
+
+<rect x="1030" y="80" width="330" height="196" rx="10" fill="#fff7ea" stroke="#d29922"/>
+<circle cx="1056" cy="106" r="14" fill="#8a4b08"/><text class="num" x="1056" y="111" text-anchor="middle">4</text>
+<text class="bo" x="1078" y="111">CAMS 化学边界原料</text>
+<text class="d1" x="1046" y="142">ADS 全球预报：gas / aero / surface</text>
+<text class="d1" x="1046" y="164">按 long_name 核对 aermr 编号</text>
+<text class="d2" x="1046" y="190">SpecDef 映射 239 条 → CRACMM3</text>
+<text class="d2" x="1046" y="212">292 物种对齐，3 h → 1 h 插值</text>
+<text class="d2" x="1046" y="248">不是气象场，不能替代 GFS</text>
+
+<!-- 回折箭头 -->
+<path class="arrb" d="M1195 280 L1195 308 L190 308 L190 340"/>
+<text class="ts" x="700" y="302" text-anchor="middle">气象场与化学边界、排放清单在下一步汇合</text>
+
+<!-- 第二行 5-8 -->
+<rect x="40" y="346" width="300" height="196" rx="10" fill="#fff7ea" stroke="#d29922"/>
+<circle cx="66" cy="372" r="14" fill="#8a4b08"/><text class="num" x="66" y="377" text-anchor="middle">5</text>
+<text class="bo" x="88" y="377">ICON / BCON 生成</text>
+<text class="d1" x="56" y="408">ICON_v6.exe / BCON_v6.exe（regrid）</text>
+<text class="d1" x="56" y="430">以 MCIP 目标网格与边界重网格</text>
+<text class="d2" x="56" y="456">ICON_MOUQU3KM.nc：1 时次</text>
+<text class="d2" x="56" y="478">BCON_MOUQU3KM.nc：60 时次</text>
+<text class="d2" x="56" y="514">246 变量；O3 初始 0.04553 ppmV</text>
+<line class="arr" x1="344" y1="444" x2="364" y2="444"/>
+
+<rect x="370" y="346" width="300" height="196" rx="10" fill="#fff7ea" stroke="#d29922"/>
+<circle cx="396" cy="372" r="14" fill="#8a4b08"/><text class="num" x="396" y="377" text-anchor="middle">6</text>
+<text class="bo" x="418" y="377">网格化排放 EMIS</text>
+<text class="d1" x="386" y="408">局方清单 15 粗物种 → 29 物种</text>
+<text class="d1" x="386" y="430">PM 质量守恒，气态按分子量换算</text>
+<text class="d2" x="386" y="456">VOC 分种 22 类（84.29% 映射）</text>
+<text class="d2" x="386" y="478">卤代烃 15.7% 未映射显式披露</text>
+<text class="d2" x="386" y="514">缺移动源道路线源（长度 TODO）</text>
+<line class="arr" x1="674" y1="444" x2="694" y2="444"/>
+
+<rect x="700" y="346" width="300" height="196" rx="10" fill="#eef4ff" stroke="#4c7dd0" stroke-width="1.3"/>
+<circle cx="726" cy="372" r="14" fill="#0b4f8a"/><text class="num" x="726" y="377" text-anchor="middle">7</text>
+<text class="bt" x="748" y="377">CCTM + CRACMM3 + ISAM</text>
+<text class="d1" x="716" y="408">8 MPI，主步长 9.1 s</text>
+<text class="d1" x="716" y="430">四类标签：ANTH / BCO / ICO / OTH</text>
+<text class="d2" x="716" y="456">有效逐时 59 小时，零 NaN/Inf</text>
+<text class="d2" x="716" y="478">输出 ACONC / SA_ACONC</text>
+<text class="d2" x="716" y="514">WSL 本地盘运行，4 h 59 m</text>
+<line class="arr" x1="1004" y1="444" x2="1024" y2="444"/>
+
+<rect x="1030" y="346" width="330" height="196" rx="10" fill="#eaf7f1" stroke="#2f8f6b"/>
+<circle cx="1056" cy="372" r="14" fill="#0f6b4f"/><text class="num" x="1056" y="377" text-anchor="middle">8</text>
+<text class="bg" x="1078" y="377">闭合核验与观测评估</text>
+<text class="d1" x="1046" y="408">受体点 row=29, col=30</text>
+<text class="d1" x="1046" y="430">O3/NO2 闭合偏差 0.0000%</text>
+<text class="d2" x="1046" y="456">一次 PM 闭合偏差 −0.0159%</text>
+<text class="d2" x="1046" y="478">性能评估用 MB/ME/RMSE/R/IOA</text>
+<text class="d2" x="1046" y="514">输出仅作空间佐证，不替换 PMF</text>
+
+<!-- 底部边界 -->
+<rect x="40" y="566" width="1320" height="80" rx="10" fill="#fff1f0" stroke="#cf222e"/>
+<text class="br" x="60" y="592">结论使用边界：本个例用于技术链路验证；2025 四季彩排沿用此 IC/BC 与排放属占位，化学评估仅作工程彩排，不进正式报告结论。</text>
+<text class="d1" x="60" y="618">2025 真实 GFS 驱动的气象性能评估、长周期机时与帧完整性、ISAM 质量守恒核验可采信；不得用 ANTH 占比评价真实移动源贡献。</text>
+<text class="d2" x="60" y="638">硬约束：GFS数据目录全目录清理冻结；不得干扰后台任务；教学练习只读观察或在独立副本执行。</text>
+</svg>

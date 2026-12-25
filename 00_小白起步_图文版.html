@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L-1 小白起步篇 · 某区源模型系统课程</title>
+<style>
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#1f2328;background:#fff;margin:0;line-height:1.8;font-size:14px}
+header{background:#0b4f8a;color:#fff;padding:24px 40px}
+header h1{margin:0 0 6px;font-size:23px}
+header p{margin:0;font-size:13px;color:#dbe9f8}
+main{max-width:1080px;margin:0 auto;padding:24px 40px 60px}
+h1{font-size:21px;color:#0b4f8a;border-bottom:2px solid #4c7dd0;padding-bottom:8px}
+h2{font-size:17px;margin:30px 0 12px;padding-left:10px;border-left:3px solid #4c7dd0}
+h3{font-size:14px;margin:18px 0 8px}
+p{margin:10px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:13px}
+th,td{border:1px solid #d0d7de;padding:7px 10px;vertical-align:top;text-align:left}
+th{background:#f6f8fa;font-weight:600}
+code{font-family:Consolas,monospace;font-size:12px;background:#f6f8fa;padding:1px 4px;border-radius:3px;color:#0550ae}
+img{display:block;width:100%;height:auto;max-width:100%;margin:16px auto 6px;border:1px solid #d0d7de;border-radius:6px;background:#fff}
+blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid #4c7dd0;background:#f6f8fa;color:#57606a}
+.warn{background:#fff1f0;border-left:4px solid #cf222e;padding:12px 16px;border-radius:4px;margin:16px 0;font-size:13px}
+.nav{margin:18px 0;padding:10px 14px;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;font-size:13px}
+.nav a{color:#0550ae;text-decoration:none;margin-right:16px}
+.nav a:hover{text-decoration:underline}
+footer{margin-top:40px;border-top:1px solid #d0d7de;padding-top:12px;font-size:12px;color:#57606a}
+@media(max-width:820px){main{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+<h1>L-1 · 小白起步篇：从空气站的一个读数开始</h1>
+<p>零基础起点 · 图文结合 · 六张某区样例场景图 · 2026-12-25</p>
+</header>
+<main>
+<div class="nav">配套：<a href="L0_总览与术语地图.md">L0 总览与术语地图</a><a href="某区源模型系统课程_HTML汇总版.html">L0—L8 汇总版</a><a href="00_总览与术语地图.html">总览一页版</a><a href="00_课程验收清单.md">课程验收清单</a></div>
+<div class="warn"><b>硬规则与禁区：</b>GFS数据目录全目录清理冻结；不得干扰后台任务；教学练习只读观察或在独立副本执行；2025 化学评估因 IC/BC 与排放占位仅作工程彩排，不进正式报告结论（气象评估可采信真实 2025 GFS 驱动结果）；2025 来源占比为某区教学样例专属，不迁移其他城市。</div>
+<h1>L-1 · 小白起步篇：从空气站的一个读数开始</h1>
+<blockquote>
+<p>学习日：D0（预备日，位于 L0 之前）｜ 前置：无 ｜ 配套：<code>00_小白起步_图文版.html</code>、<code>图/</code> 目录 6 张样例场景图
+本篇不要求任何大气科学、化学或数值模式基础。所有概念都从某区真实的监测读数与模拟输出出发，先建立可观察的场景，再引入术语。</p>
+</blockquote>
+<hr />
+<h2>1. 从一个真实数字开始：106.0 μg/m³</h2>
+<p>打开样例观测图：</p>
+<p><img alt="某区空气监测站的一天（2025-02-13 样例逐时观测）" src="图/图1_监测站的一天_样例观测.png" /></p>
+<p>2025 年 2 月 13 日，某区空气监测站的 PM2.5 日均浓度是 <strong>106.0 μg/m³</strong>，当天 24 小时全部有效，最高 124 μg/m³（09:00），最低 88 μg/m³（18:00）；同一天 O3 从凌晨 16 μg/m³ 升到午后 117 μg/m³（16:00）；全天偏北风，风速 1.1—3.8 m/s。</p>
+<p>这个数字包含三层意思，先把它们分开：</p>
+<table>
+<thead>
+<tr>
+<th>要素</th>
+<th>含义</th>
+<th>本篇对应的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PM2.5</strong></td>
+<td>空气动力学当量直径 ≤ 2.5 微米的细颗粒物，能进入肺泡</td>
+<td>测到的是「颗粒有多少」，不是「颗粒是谁排的」</td>
+</tr>
+<tr>
+<td><strong>106.0 μg/m³</strong></td>
+<td>每立方米空气含 106.0 微克细颗粒物；1 μg = 百万分之一克</td>
+<td>单位与量级：μg/m³ 用于颗粒物与多数气体，CO 用 mg/m³</td>
+</tr>
+<tr>
+<td><strong>日均</strong></td>
+<td>一天 24 个小时浓度的算术平均；按规范需足够有效小时数</td>
+<td>小时值看过程，日均值看水平与达标</td>
+</tr>
+</tbody>
+</table>
+<p><strong>第一个关键区分</strong>：106.0 μg/m³ 是<strong>监测站测出来的结果</strong>，它回答「空气有多脏」；而「其中多少来自机动车、多少来自工业、多少是外地飘来的」是另一个问题，测浓度本身回答不了。整门课程就是围绕这两个问题的衔接展开的。</p>
+<hr />
+<h2>2. 空气站到底测了什么</h2>
+<p>某区空气站逐小时给出<strong>常规六参</strong>：PM2.5、PM10、SO2、NO2、O3、CO（CO 单位为 mg/m³，其余为 μg/m³）。此外，在组分站还会对滤膜样品做更细的化学分析：有机碳（OC）、元素碳（EC）、水溶性离子（硫酸根、硝酸根、铵根等）、金属元素，共约 <strong>40 个物种</strong>。</p>
+<p>六参与组分的分工见下图：</p>
+<p><img alt="从空气站采样到来源占比：五步真实流程" src="图/图4_从监测站到来源占比_五步场景.svg" /></p>
+<ul>
+<li><strong>六参</strong>用于描述空气质量水平、达标判定、日变化与超标过程，是报告第四、八、九章的统计基础；其中 PM2.5 在 PMF 计算中只作为总变量参与核对，不参与因子分解。</li>
+<li><strong>组分</strong>回答「这些颗粒的化学成分是什么」，是来源解析的原料。PMF（正定矩阵因子分解）正是利用不同来源具有不同化学「指纹」这一事实，把 40 个物种的逐时变化拆成若干因子，再结合因子谱与辅助证据识别为移动源、工业源、民用源、扬尘四大类。</li>
+</ul>
+<p>2025 年某区 PMF 定版给出的占比为 <strong>移动源 41.2%、工业源 26.9%、民用源 18.9%、扬尘 13.0%</strong>（四项合计 100%，差额单列未解析量，不强行配平）。这组数字是<strong>某区教学样例专属结果</strong>，换城市必须重新判读，不得继承。</p>
+<hr />
+<h2>3. 为什么「测到 PM2.5」不等于「知道谁排的」</h2>
+<p>看这张某区样例场景图：</p>
+<p><img alt="一次污染与二次污染：某区样例场景示意" src="图/图2_一次与二次污染_样例场景.svg" /></p>
+<p>图里同时出现了两类污染：</p>
+<ol>
+<li><strong>一次污染</strong>：污染源直接排出的颗粒与气体。例如机动车尾气里的 NOx 与一次颗粒、砖瓦隧道窑烟囱排出的粉尘、施工与道路扬尘。它们能指到具体的道路或烟囱。</li>
+<li><strong>二次污染</strong>：SO2、NOx、VOCs 等气态物质进入大气后，在太阳辐射与氧化剂作用下反应生成硫酸盐、硝酸盐、二次有机气溶胶。它们在烟囱口并不存在，无法指到单根烟囱，却常常构成 PM2.5 的主要部分。</li>
+</ol>
+<p>图 1 中 2025-02-13 的 O3 午后升高到 117 μg/m³，正是光化学活动增强的信号；同一时段 PM2.5 从上午高位逐步回落，说明当天的浓度变化是<strong>排放、气象输送、化学转化与边界层变化共同作用</strong>的结果，而不是某一台源单独决定的。</p>
+<p>因此要回答「谁贡献了多少」，需要两套互补的方法。</p>
+<hr />
+<h2>4. 两条路线：反推占比，还是正算浓度场</h2>
+<table>
+<thead>
+<tr>
+<th>路线</th>
+<th>代表方法</th>
+<th>输入</th>
+<th>输出</th>
+<th>回答什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>受体侧（主口径）</strong></td>
+<td>PMF、CMB</td>
+<td>空气站实测组分、源成分谱</td>
+<td>各类源对 PM2.5 的占比（%）</td>
+<td>「各类源占百分之几」</td>
+</tr>
+<tr>
+<td><strong>源侧（辅助佐证）</strong></td>
+<td>CALPUFF、CMAQ-ISAM</td>
+<td>排放清单 + 气象场 + 化学边界</td>
+<td>时空浓度场（μg/m³）与源标签份额</td>
+<td>「某根烟囱影响多大」「二次盐与区域传输从哪来」</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判断口诀</strong>：问「哪根烟囱」，用 CALPUFF；问「二次盐归根是谁、区域传输占多少」，用 CMAQ-ISAM；问「各类源占 PM2.5 百分之几」，始终回到 PMF。</p>
+<p>两条路线的关系不是竞争，而是分工：源模型提供空间方位、过程证据与不确定性边界，<strong>不替换 PMF 给出的来源占比主口径</strong>。图 4 底部与图 6 底部都标明了这条口径纪律。</p>
+<hr />
+<h2>5. 近场实跑长什么样：CALPUFF 的 7 根烟囱</h2>
+<p><img alt="CALPUFF 近场样例场景：点源排放颗粒物的输送路径" src="图/图3_烟囱烟团扩散_CALPUFF实跑.png" /></p>
+<p>CALPUFF 把每根烟囱当作一个会随风移动的<strong>烟团（puff）</strong>，逐小时计算它被风吹到哪、抬升多高、稀释到多少。某区 2025-12-28—31 的 96 小时实跑中：</p>
+<ul>
+<li>输入是 <strong>7 个高架/工业点源</strong>（3 座砖瓦隧道窑 + 4 家工业企业），合计 PM10 排放率 <strong>4.915 g/s</strong>，烟囱高度 15—35 m；</li>
+<li>受体点取某区空气监测站；受体逐时 PM10 模拟峰值 <strong>7.47 μg/m³</strong>（12-28 14:00），61×61 网格逐时最大 <strong>11.42 μg/m³</strong>（12-30 23:00）；</li>
+<li>49 个有效对时次上，7 点源模拟总量与空气站 PM10 实测总量之比为 <strong>0.65%</strong>。</li>
+</ul>
+<p>这个 0.65% 不能解释为「这 7 家企业只占 0.65%」：清单里没有移动源、扬尘、民用源，也没有区域背景，CALPUFF 只算了这 7 个点源的一次 PM10 影响。它的用途是<strong>判断点源影响的空间方位与量级</strong>，不是做全域来源归因。</p>
+<hr />
+<h2>6. 为什么需要「网格」和「模型」</h2>
+<p><img alt="某区计算域与样例点位：点监测与网格模拟的空间关系" src="图/图5_58x58网格与点位_某区.png" /></p>
+<p>空气站只是一个地面点位（坐标已脱敏）。要算「风把污染物从哪吹来、区域内每个地方浓度分别是多少」，必须把空间切成网格：某区样板采用 <strong>3 km × 3 km、58×58 个水平格点、垂向 34 层</strong>（d03 域），每个格子里逐小时求解 292 个化学物种的输送与反应。</p>
+<ul>
+<li>图 5 左面板是完整 58×58 计算域，空气站落在 <code>row=29, col=30</code> 格点（格心坐标已脱敏，与站点相距约 1.4 km）；</li>
+<li>右面板放大了站点周边，7 个 CALPUFF 点源集中在站点东北方向 3—8 km。</li>
+</ul>
+<p><strong>网格的意义</strong>：把「一个点的实测」扩展为「整片区域的浓度场」，并把外来背景、本地排放、气象输送和化学反应放在同一套坐标里计算。</p>
+<hr />
+<h2>7. 一次完整运行长什么样</h2>
+<p><img alt="60 小时全链样例时间线：从气象数据到来源标签" src="图/图6_60小时全链过关_样例时间线.svg" /></p>
+<p>以 2026-12-16—18 的某区样板个例为例，完整链路有八步：</p>
+<ol>
+<li><strong>GFS 气象原料</strong>：0.25°/6 h 全球预报，<code>.anl</code> 610 条 + <code>.idx</code> 补 25 类消息 = 635 条 wrfready；</li>
+<li><strong>WPS → WRF</strong>：geogrid/ungrib/metgrid 三步预处理，real.exe → wrf.exe 跑 27/9/3 km 三层嵌套；</li>
+<li><strong>MCIP</strong>：把 WRF 输出转成 CMAQ 可读的 I/O API 气象场（58×58×34）；</li>
+<li><strong>CAMS 化学边界原料</strong>：Copernicus ADS 全球大气成分预报，239 条物种映射、292 物种对齐；</li>
+<li><strong>ICON / BCON</strong>：CMAQ 官方程序生成初始场（1 时次）与边界场（60 时次）；</li>
+<li><strong>EMIS 排放</strong>：局方清单 15 粗物种转为 29 物种 CRACMM3 网格排放；</li>
+<li><strong>CCTM + CRACMM3 + ISAM</strong>：8 MPI 运行 60 h，输出 59 小时逐时 ACONC/SA_ACONC，零 NaN/Inf，并打上 <code>ANTH / BCO / ICO / OTH</code> 四类源标签；</li>
+<li><strong>核验</strong>：ISAM 四类标签闭合偏差 O3/NO2 0.0000%、一次 PM −0.0159%（≤0.016%）；再用观测做 MB/ME/RMSE/R/IOA 性能评估。</li>
+</ol>
+<p><strong>必须记住的边界</strong>：本个例用于技术链路验证；2025 四季彩排沿用这套 IC/BC 与排放属于占位，因此 <strong>2025 化学评估仅作工程彩排，不进正式报告结论</strong>；2025 真实 GFS 驱动的气象性能评估与长周期运行工程验证可采信。</p>
+<hr />
+<h2>8. 起步阶段最常见的六处混淆</h2>
+<table>
+<thead>
+<tr>
+<th>混淆</th>
+<th>正确口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「GFS、GDAS1、CAMS 都是气象数据」</td>
+<td>GFS 只驱动 WRF；GDAS1 只驱动 HYSPLIT 后向轨迹；CAMS 是化学场，只供 ICON/BCON。三者去向唯一，不可互换</td>
+</tr>
+<tr>
+<td>「ICON/BCON 是空气站测的」</td>
+<td>ICON/BCON 由 CAMS 全球化学模式预报经映射、插值、重网格计算得到；空气站是地面实测，只用于评估，不充当 IC/BC</td>
+</tr>
+<tr>
+<td>「CAMS 里有 O3、NO2，就能替空气站做评价」</td>
+<td>CAMS 是粗网格区域背景，空气站是局地点实测；两者时空尺度与用途不同，差异由评估指标量化</td>
+</tr>
+<tr>
+<td>「模型给了百分比，就能改 PMF 主口径」</td>
+<td>源模型只作空间佐证与二次来源解释，不替换 PMF/CMB 主口径</td>
+</tr>
+<tr>
+<td>「跑完了就能写结论」</td>
+<td>需先核对受体点在域内、性能评估达标、IC/BC 与排放非占位；未达标前仅作工程彩排</td>
+</tr>
+<tr>
+<td>「把 6 参浓度直接当组分做 PMF」</td>
+<td>PMF 用约 40 个化学组分；六参中的 PM2.5 仅作总变量核对，不参与因子分解</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>9. 起步自测（进入 L0 前完成）</h2>
+<ol>
+<li>2025-02-13 某区空气站 PM2.5 日均是多少？当天 O3 峰值出现在几时、是多少？（图 1）</li>
+<li>常规六参是哪六项？CO 的单位与其他五项有何不同？（第 2 节）</li>
+<li>一次污染与二次污染的区别是什么？为什么不能用六参浓度直接回答「谁排的」？（图 2）</li>
+<li>受体侧与源侧各自回答什么问题？PMF 与 CALPUFF/CMAQ-ISAM 是什么关系？（第 4 节）</li>
+<li>CALPUFF 实跑中 0.65% 为什么不能写成「7 家企业的贡献率」？（图 3）</li>
+<li>某区 d03 网格是多少格、每格多大、垂向多少层？监测站落在哪个格点？（图 5）</li>
+</ol>
+<p>完成以上六题后进入 <code>L0_总览与术语地图.md</code>，用 <code>L0_2.3_全链缩写地图.svg</code> 把全部缩写串成体系。</p>
+<hr />
+<blockquote>
+<p>数据与纪律：本篇所有数字均取自某区教学样例观测（<code>观测样例/_aq_hourly.csv</code>、<code>_met_hourly.csv</code>）、CALPUFF 实跑（<code>CALPUFF/mouqu_2025_case/</code>）与 WRF-CMAQ-ISAM 样板工程核验文件；2025 来源占比为某区教学样例专属、不迁移其他城市。GFS数据目录全目录清理冻结，不得干扰后台任务；所有练习只读观察或在独立副本执行。</p>
+</blockquote>
+<footer>依据某区教学样例观测、CALPUFF 实跑与 WRF-CMAQ-ISAM 样板工程核验文件编写；场景图可由 <code>图/生成场景图.py</code> 从原始数据复现。</footer>
+</main>
+</body>
+</html>
